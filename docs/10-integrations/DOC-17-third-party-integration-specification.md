@@ -26,7 +26,7 @@
 | Purpose | Map display (apps, admin), place search, reverse geocoding, route distance/duration for pricing, ETA, polyline display |
 | APIs | Maps SDK for Android / iOS (apps), Maps JavaScript API (admin, public tracking page), Places API (New) Autocomplete + Place Details (via backend proxy), Geocoding API (reverse), Routes API `computeRoutes` (quotes, ETA) and `computeRouteMatrix` (pickup ETA for top candidates, optional) |
 | Travel mode per vehicle class | `DRIVE` for all classes at MVP. Two-wheeler routing (`TWO_WHEELER`) for motorcycles **[TO VERIFY]** — availability and quality in Ethiopia to be tested in Phase 6; until verified, motorcycle quotes use `DRIVE` distance (fare basis) and ETA. |
-| Authentication | API keys: (a) Android key restricted by package name + SHA-1 (`et.telalaki.customer`, `et.telalaki.driver`); (b) web key restricted by HTTP referrer (`admin.telalaki.et`, `track.telalaki.et`); (c) server key restricted by egress IP, only Places/Geocoding/Routes enabled |
+| Authentication | API keys: (a) Android key restricted by package name + SHA-1 (`et.haqegna.customer`, `et.haqegna.driver`); (b) web key restricted by HTTP referrer (`admin.haqegna.et`, `track.haqegna.et`); (c) server key restricted by egress IP, only Places/Geocoding/Routes enabled |
 | Cost control | Places Autocomplete with **session tokens**; cache reverse-geocode results by rounded coordinate (≈ 11 m, 7 days); one `computeRoutes` call per quote request (all categories share the route); ETA during trip computed from straight-line distance + average speed, refreshed with Routes at most every 2 min per active trip; driver navigation via **deep link to the Google Maps app** (no Navigation SDK); daily quota caps and budget alerts in Google Cloud console |
 | Costs to investigate | Current per-SKU pricing and monthly free usage caps for each API above; Navigation SDK licensing if ever needed |
 | Limitations [TO VERIFY in field test] | Street-address and POI coverage in Addis Ababa may be incomplete → UX relies on pin-drop + landmark notes + saved places; Routes traffic data quality locally |
@@ -71,15 +71,15 @@
 **[VERIFIED-PUBLIC]** Safaricom M-PESA Mobile Financial Services PLC operates M-PESA in Ethiopia and has announced an open API programme for Ethiopian developers. API products, onboarding and fees **[TO VERIFY]**. May be reachable via Chapa if Chapa adds it.
 
 ### 4.4 Payment security requirements
-No card data touches Telalaki systems (hosted checkout only → minimal PCI DSS scope, SAQ A-type posture). Amounts always from server records, never from client. See DOC-18 §8.
+No card data touches Haqegna systems (hosted checkout only → minimal PCI DSS scope, SAQ A-type posture). Amounts always from server records, never from client. See DOC-18 §8.
 
 ## 5. SMS and OTP
 | Aspect | Specification |
 |---|---|
 | Primary | **AfroMessage** — **[VERIFIED-PUBLIC]** Ethiopian A2P SMS platform, reported as integrated with both Ethio telecom and Safaricom Ethiopia; REST API for single/bulk SMS and an OTP challenge/verify API; SDKs exist. |
-| Design decision | Telalaki **generates and verifies OTPs itself** (hashed in `otp_challenges`) and uses the provider only to *send* SMS — keeps the auth logic provider-independent. |
+| Design decision | Haqegna **generates and verifies OTPs itself** (hashed in `otp_challenges`) and uses the provider only to *send* SMS — keeps the auth logic provider-independent. |
 | Uses | OTP, receiver tracking link + delivery code, trip notifications to receiver, payment reminders, account alerts |
-| Authentication | API token (Bearer) server-side; registered **sender ID "TELALAKI"** (Q-16) |
+| Authentication | API token (Bearer) server-side; registered **sender ID "HAQEGNA"** (Q-16) |
 | Costs to investigate | Per-SMS price per operator, sender-ID registration fee, Amharic (Unicode) messages use more segments — keep templates ≤ 70 Unicode chars per segment where possible |
 | Failure handling | Retry once after 10 s; failover to secondary provider if primary fails twice or DLR failure rate > 20 % in 10 min; user can request voice/alternate OTP later (post-MVP) |
 | Alternatives / secondary | Another local aggregator (e.g., HahuCloud SMS — capabilities [TO VERIFY]); international providers (Twilio, Infobip, Sinch) — delivery rates and sender-ID rules for Ethiopia [TO VERIFY] |
@@ -101,7 +101,7 @@ No card data touches Telalaki systems (hosted checkout only → minimal PCI DSS 
 |---|---|
 | Purpose | Admin invitations, password reset, report exports links, optional customer receipts |
 | Provider | In-country SMTP relay (preferred for residency) or a transactional email provider (SES, Mailgun, Postmark) subject to legal approval |
-| Requirements | SPF, DKIM, DMARC on `telalaki.et`; bounce handling; no sensitive data in body (links to authenticated pages) |
+| Requirements | SPF, DKIM, DMARC on `haqegna.et`; bounce handling; no sensitive data in body (links to authenticated pages) |
 | Failure handling | Queue retries for 24 h; admin-visible failure status |
 
 ## 8. Cloud / object storage
@@ -109,7 +109,7 @@ No card data touches Telalaki systems (hosted checkout only → minimal PCI DSS 
 |---|---|
 | Purpose | Documents, photos, signatures, receipts, exports |
 | Technology | S3-compatible API: MinIO cluster in-country (default) or provider object storage |
-| Buckets | `telalaki-{env}-private` (all user files, no public access), `telalaki-{env}-public` (vehicle category icons, static) |
+| Buckets | `haqegna-{env}-private` (all user files, no public access), `haqegna-{env}-public` (vehicle category icons, static) |
 | Security | Server-side encryption (SSE-S3/KMS), bucket versioning, pre-signed PUT (10 min) and GET (5 min) URLs, content-type and size enforced in policy, malware scanning (ClamAV worker) before `CLEAN` |
 | Lifecycle | Non-attached uploads deleted after 24 h; retention per DOC-04 §5.3 |
 | Failure handling | Upload failure → client retries with new URL; storage down → booking can continue without cargo photos (optional), driver pickup/delivery photos queued offline |

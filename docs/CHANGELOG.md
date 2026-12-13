@@ -1,10 +1,10 @@
-# Telalaki Documentation — Change Log
+# Haqegna Documentation — Change Log
 
 ## 1.2.0 — 2026-12-05 — Multi-vehicle goods marketplace (CR-001)
 Implements change request [CR-001](change-requests/CR-001-multi-vehicle-goods-marketplace.md), approved by the Project Owner on 2026-12-05.
 
 ### Scope
-- Telalaki is repositioned as an on-demand, **multi-vehicle goods delivery and transportation marketplace** for individuals and businesses, for goods from a single document to furniture. It is explicitly not passenger ride-hailing (D-13).
+- Haqegna is repositioned as an on-demand, **multi-vehicle goods delivery and transportation marketplace** for individuals and businesses, for goods from a single document to furniture. It is explicitly not passenger ride-hailing (D-13).
 - Eight configurable **service types** and a **multi-item goods model** with size presets; weight stored in grams (D-14).
 - **Goods-to-vehicle fit rules F1–F7**, checked at quote time and at offer time against the driver's own vehicle (D-15, ADR-016).
 - Vehicle classes from motorcycle to medium truck. Pilot categories: motorcycle, sedan, SUV/wagon, cargo three-wheeler and pickup; trucks built but inactive; large trucks reserved (D-17).
@@ -45,7 +45,7 @@ Approved by the Project Sponsor, who delegated the remaining decisions to the do
 - Q-13 brand and colour palette approved.
 - Q-14 Ethiopian-calendar display moved to R2.
 - Q-15 masked calling moved to R2.
-- Q-16 SMS sender ID "TELALAKI".
+- Q-16 SMS sender ID "HAQEGNA".
 
 ### Remaining external confirmations (pilot launch gate, not development blockers)
 - Q-01 and Q-02 licensing.
@@ -59,4 +59,4 @@ Approved by the Project Sponsor, who delegated the remaining decisions to the do
 - Action items ACT-01…ACT-06 added (REG-01 §5).
 
 ## 1.0.0 — 2026-12-05 — Initial package
-- Complete package DOC-01…DOC-28 with the README, index, glossary, diagrams, schema, API inventory, test plans and traceability matrix. The project was renamed from DRY-Cargo to Telalaki.
+- Complete package DOC-01…DOC-28 with the README, index, glossary, diagrams, schema, API inventory, test plans and traceability matrix. The project was renamed from DRY-Cargo to Haqegna.

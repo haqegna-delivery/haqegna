@@ -9,7 +9,7 @@
 | Owner | Business Analyst |
 | Related | DOC-02 (BR), DOC-10 (API), DOC-11/12/13 (screens), DOC-15 (workflows), DOC-16 (pricing rules), RTM |
 
-> **v1.2.0 (CR-001):** Telalaki is a multi-vehicle goods delivery and transportation marketplace (D-13). New and changed requirements: FR-CUS-05…08, 10, 22, 30, 31…33; FR-DRV-03, 07, 10; FR-ADM-PRC-01, 06, 07; FR-ADM-CFG-02, 03, 07, 08; FR-ADM-TRP-01; FR-SYS-01, 02, 11, 16, 17; §6.
+> **v1.2.0 (CR-001):** Haqegna is a multi-vehicle goods delivery and transportation marketplace (D-13). New and changed requirements: FR-CUS-05…08, 10, 22, 30, 31…33; FR-DRV-03, 07, 10; FR-ADM-PRC-01, 06, 07; FR-ADM-CFG-02, 03, 07, 08; FR-ADM-TRP-01; FR-SYS-01, 02, 11, 16, 17; §6.
 
 This document is the **canonical list of functional requirements**. Screen documents (DOC-11/12/13) describe *how* each requirement is presented; DOC-10 describes the API that implements it. Priority: M (MVP), S (MVP if capacity), C (later).
 

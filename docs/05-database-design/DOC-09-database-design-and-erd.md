@@ -138,10 +138,10 @@ Field-level rules are listed in DOC-05 §6 and enforced in three layers: (1) cli
 ## 9. Access control in the database
 | DB role | Privileges |
 |---|---|
-| `telalaki_migrator` | DDL (used only by migration job) |
-| `telalaki_app` | DML on all tables except UPDATE/DELETE on `audit_logs`, `ledger_entries`, `ledger_transactions` |
-| `telalaki_readonly` | SELECT on replica for reporting/BI, excluding restricted columns via views |
-| `telalaki_backup` | Replication/backup |
+| `haqegna_migrator` | DDL (used only by migration job) |
+| `haqegna_app` | DML on all tables except UPDATE/DELETE on `audit_logs`, `ledger_entries`, `ledger_transactions` |
+| `haqegna_readonly` | SELECT on replica for reporting/BI, excluding restricted columns via views |
+| `haqegna_backup` | Replication/backup |
 No human has standing write access to production; break-glass access via approved, time-boxed credentials (DOC-18 §12).
 
 ## 10. Migration strategy

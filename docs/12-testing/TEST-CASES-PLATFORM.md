@@ -122,7 +122,7 @@ Status for all cases: **Not run**.
 | TC-PRC-003 | Rule version immutability | Quote created on v1 | Publish v2; complete trip | Trip priced with v1 | P1 | FR-SYS-02 |
 | TC-PRC-004 | Routes API down fallback | Mock failure | Request quote | Straight-line × 1.35 with `distance_source=ESTIMATED` | P2 | FR-SYS-02 |
 | TC-PRC-005 | Worked example A reproduction | Placeholder rule set v1 loaded | Quote DOC-16 §14.1 inputs | Every line and total equal the documented values (negative rounding to platform revenue) | P1 | FR-SYS-02 |
-| TC-PRC-006 | Placeholder guard | `TELALAKI_ENV=production`; active set placeholder | Publish placeholder set; request quote | Publish 409 and quote 503 `PRICING_NOT_APPROVED`; no configuration switch disables the guard | P1 | FR-SYS-17 |
+| TC-PRC-006 | Placeholder guard | `HAQEGNA_ENV=production`; active set placeholder | Publish placeholder set; request quote | Publish 409 and quote 503 `PRICING_NOT_APPROVED`; no configuration switch disables the guard | P1 | FR-SYS-17 |
 | TC-PRC-007 | Service-type adjustments and fees are versioned | Quote on v1 | Publish v2 with new adjustment and fee item; complete trip | Trip priced with v1 adjustment and fees | P1 | FR-SYS-02, FR-ADM-PRC-07 |
 | TC-JOB-001 | Scheduler single instance | 2 scheduler pods | Run 10 min | Each periodic job executes once per schedule | P1 | FR-SYS-07 |
 | TC-JOB-002 | Unpaid trip reminders | Delivered unpaid trip | Advance time 1 h, 6 h, 23 h | Reminders sent per DOC-16 §8 | P2 | FR-SYS-07 |

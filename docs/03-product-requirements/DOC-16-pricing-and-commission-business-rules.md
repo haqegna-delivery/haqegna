@@ -128,7 +128,7 @@ Collection: the fee becomes an **outstanding balance** (`CUSTOMER_RECEIVABLE`); 
 - Payout execution: Chapa Transfers API where available for the destination (bank/wallet), otherwise manual bank transfer file with confirmation upload. Failed payouts reverse to wallet with notification.
 
 ## 11. Ledger postings (ADR-011)
-Convention: **positive = debit, negative = credit**. Driver wallet is credit-normal: displayed balance = −Σ entries (positive means Telalaki owes the driver).
+Convention: **positive = debit, negative = credit**. Driver wallet is credit-normal: displayed balance = −Σ entries (positive means Haqegna owes the driver).
 
 | Event | Entries |
 |---|---|
@@ -222,7 +222,7 @@ Other values: commission 15 % and service fee 0 (**approved**, D-09); cancellati
 
 ## 17. Placeholder price control (D-16)
 1. `price_rule_sets.is_placeholder` defaults to `true` and covers everything versioned with the rule set (price rules, service-type adjustments, fee items); seed data is always placeholder.
-2. When `TELALAKI_ENV = production`, the backend **refuses to publish or activate** a placeholder rule set or fee item (`PRICING_NOT_APPROVED`, 409). It also **refuses to issue quotes** while the active rule set of the pickup city is a placeholder (`PRICING_NOT_APPROVED`, 503); the customer app shows "Booking is not yet available in this city".
+2. When `HAQEGNA_ENV = production`, the backend **refuses to publish or activate** a placeholder rule set or fee item (`PRICING_NOT_APPROVED`, 409). It also **refuses to issue quotes** while the active rule set of the pickup city is a placeholder (`PRICING_NOT_APPROVED`, 503); the customer app shows "Booking is not yet available in this city".
 3. In non-production environments, Admin shows a persistent red banner "Placeholder prices — not for production" on all pricing screens, and receipts carry a "TEST" watermark.
 4. Marking a rule set `is_placeholder = false` requires permission `pricing.approve`, a reason referencing the Owner's approval, and a checker different from the maker; the action is audited.
 5. The guard can be relaxed only by a code change reviewed by two approvers; there is no configuration switch to disable it.

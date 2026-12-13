@@ -12,10 +12,10 @@
 
 ---
 
-## Part A — Telalaki Customer Guide
+## Part A — Haqegna Customer Guide
 
 ### A1. Getting started
-1. Install **Telalaki** from Google Play.
+1. Install **Haqegna** from Google Play.
 2. Choose your language (አማርኛ or English).
 3. Enter your mobile number and the 6-digit code we send by SMS.
 4. Enter your name and accept the Terms and Privacy Notice.
@@ -25,7 +25,7 @@
 1. **Pickup:** search for a place, drag the map pin to the exact spot, or choose a saved place. Add a landmark note (e.g., "green gate next to the pharmacy") — drivers rely on it.
 2. **Drop-off:** same as pickup.
 3. **Your goods:** add one line per kind of item — for example "Envelope", "3 medium boxes" or "Sofa 180 × 85 × 80 cm". Choose a size (Envelope, Small box, Medium box, Large box) or enter the measurements, the weight per piece, and special handling (fragile, keep upright, keep dry, needs two people). For furniture and large appliances, a photo is required. Confirm the goods are not on the prohibited list.
-4. **Vehicle:** Telalaki shows only vehicles that can carry your goods safely — from motorcycle to pickup — and the **total price before you book**. A greyed-out vehicle tells you why it doesn't fit. Tap "Price details" to see how the price is calculated. For large goods, add helpers and the number of floors without a lift. Shops can add their own **order number**.
+4. **Vehicle:** Haqegna shows only vehicles that can carry your goods safely — from motorcycle to pickup — and the **total price before you book**. A greyed-out vehicle tells you why it doesn't fit. Tap "Price details" to see how the price is calculated. For large goods, add helpers and the number of floors without a lift. Shops can add their own **order number**.
 5. **Receiver & payment:** tell us who will receive the goods (they get an SMS) and choose **Cash** or **Digital** (telebirr, CBE Birr, cards via Chapa). You pay **after delivery**.
 6. Tap **Book now**.
 
@@ -59,21 +59,21 @@ We share your pickup details and phone number with your driver only for the acti
 
 ---
 
-## Part B — Telalaki Driver Guide
+## Part B — Haqegna Driver Guide
 
 ### B1. Requirements [subject to legal confirmation]
 Android smartphone with mobile data and GPS; valid national ID or passport; driving licence for your vehicle class; vehicle libre; valid insurance and annual inspection; owner authorisation letter if you are not the owner.
 
 ### B2. Registering
-1. Install **Telalaki Driver**, choose language, verify your phone.
+1. Install **Haqegna Driver**, choose language, verify your phone.
 2. Fill in personal details and take a **live selfie**.
 3. Photograph your documents clearly (no glare, all corners visible).
-4. Add your vehicle type, plate number and load capacity, and **measure your cargo space** (the app shows how for your vehicle type). Take the photos the app asks for — they depend on your vehicle (for example the carrier box for a motorcycle, the trunk for a car, the cargo bed for a pickup). Telalaki jobs are for goods only — never passengers.
+4. Add your vehicle type, plate number and load capacity, and **measure your cargo space** (the app shows how for your vehicle type). Take the photos the app asks for — they depend on your vehicle (for example the carrier box for a motorcycle, the trunk for a car, the cargo bed for a pickup). Haqegna jobs are for goods only — never passengers.
 5. Review and **Submit**. We review within [48 hours]. If something needs fixing, the app tells you exactly what.
 
 ### B3. Going online
-Tap **Go online**. Keep the app open in the background; Telalaki shows a notification while you are online. If you cannot go online, the app shows why (expired document, wallet balance, vehicle not approved).
-Tip: open Settings → Battery guide to stop your phone from closing Telalaki in the background.
+Tap **Go online**. Keep the app open in the background; Haqegna shows a notification while you are online. If you cannot go online, the app shows why (expired document, wallet balance, vehicle not approved).
+Tip: open Settings → Battery guide to stop your phone from closing Haqegna in the background.
 
 ### B4. Accepting jobs
 A job offer shows your **earning**, distance to pickup, trip distance, the type of delivery, the items (number of pieces, total weight, largest item, handling needs), helpers, and payment type. You only receive jobs whose goods fit your registered vehicle; if the goods at pickup differ from the booking, you may refuse without penalty. You have [20] seconds to accept. Missing [3] offers in a row sets you offline.
@@ -94,7 +94,7 @@ No network? Continue — the app saves your steps and sends them when the networ
 - Emergency: press and hold **SOS** for 2 seconds.
 
 ### B7. Money
-- **Earnings** shows each trip's fare, Telalaki commission ([15]%), and your net amount.
+- **Earnings** shows each trip's fare, Haqegna commission ([15]%), and your net amount.
 - **Wallet:** digital trip earnings are added; for cash trips, the commission you owe is subtracted. If your balance goes below [−1,500 ETB] you are warned; below [−2,000 ETB] you cannot go online until you **Top up**.
 - **Payouts:** every Monday for balances above [ETB 500] to your bank or mobile wallet. New payout accounts are usable after [24 hours] for your security.
 

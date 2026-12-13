@@ -13,14 +13,14 @@
 1. Purpose · 2. Background · 3. Vision and mission · 4. Objectives · 5. Scope · 6. Stakeholders · 7. Deliverables · 8. Milestones · 9. Constraints · 10. Success criteria · 11. Governance · 12. Assumptions and open items · 13. Approval
 
 ## 1. Purpose
-This charter authorises the Telalaki project, defines its scope and objectives, and is the entry point to the documentation package (see `docs/INDEX.md`).
+This charter authorises the Haqegna project, defines its scope and objectives, and is the entry point to the documentation package (see `docs/INDEX.md`).
 
-> **Name change.** The project was originally specified as "DRY-Cargo". It is now named **Telalaki** (ተላላኪ). All documents, package identifiers and domains use the new name. See A-01, Q-13.
+> **Name change.** The project was originally specified as "DRY-Cargo". It is now named **Haqegna** (ሀቀኛ). All documents, package identifiers and domains use the new name. See A-01, Q-13.
 
 ## 2. Background
-In Ethiopian cities, sending goods typically relies on personal contacts, street-side brokers, informal vehicle parks and phone calls. This applies to a document across town, a supermarket order to a hotel, a sofa from a furniture shop to a home, or stock between shops. Prices are negotiated ad hoc, vehicle suitability is unknown in advance, and there is no tracking or proof of delivery. Shops and other businesses have no simple, reliable way to deliver to their customers. **[CONFIRMED]** The brief positions Telalaki as an "Uber-like" experience for goods.
+In Ethiopian cities, sending goods typically relies on personal contacts, street-side brokers, informal vehicle parks and phone calls. This applies to a document across town, a supermarket order to a hotel, a sofa from a furniture shop to a home, or stock between shops. Prices are negotiated ad hoc, vehicle suitability is unknown in advance, and there is no tracking or proof of delivery. Shops and other businesses have no simple, reliable way to deliver to their customers. **[CONFIRMED]** The brief positions Haqegna as an "Uber-like" experience for goods.
 
-> **Scope (D-13, v1.2.0).** Telalaki is an on-demand, **multi-vehicle goods delivery and transportation marketplace**. It serves individuals and businesses (supermarkets, retail shops, furniture stores, hotels and other merchants), for goods from a single document to furniture and household items. Vehicles range from motorcycles and ordinary passenger cars (when the goods fit safely inside) to SUVs/station wagons, cargo three-wheelers, pickups and, later, trucks. **Telalaki is not a passenger ride-hailing platform.**
+> **Scope (D-13, v1.2.0).** Haqegna is an on-demand, **multi-vehicle goods delivery and transportation marketplace**. It serves individuals and businesses (supermarkets, retail shops, furniture stores, hotels and other merchants), for goods from a single document to furniture and household items. Vehicles range from motorcycles and ordinary passenger cars (when the goods fit safely inside) to SUVs/station wagons, cargo three-wheelers, pickups and, later, trucks. **Haqegna is not a passenger ride-hailing platform.**
 
 ## 3. Vision and mission
 - **Vision:** Make moving any goods in Ethiopia, from a document to a sofa, as simple, transparent and trusted as tapping a button.

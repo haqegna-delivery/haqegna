@@ -6,12 +6,12 @@ Hosting is **provider-agnostic**. Default target (D-03): in-country data centre/
 
 ```mermaid
 flowchart TB
-    U[Users: apps & browsers] --> DNS[DNS<br/>api / ws / admin / track .telalaki.et]
+    U[Users: apps & browsers] --> DNS[DNS<br/>api / ws / admin / track .haqegna.et]
     DNS --> LB[Public load balancer<br/>TLS termination optional]
 
     subgraph Primary["Primary site — Production (in-country)"]
         LB --> ING[NGINX Ingress Controller<br/>cert-manager · rate limits]
-        subgraph K8s["Kubernetes cluster — namespace telalaki-prod"]
+        subgraph K8s["Kubernetes cluster — namespace haqegna-prod"]
             ING --> APIP[api ×2-6<br/>HPA]
             ING --> RTP[realtime ×2-4]
             ING --> ADW[admin-web ×2]

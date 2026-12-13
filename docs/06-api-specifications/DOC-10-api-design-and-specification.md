@@ -21,8 +21,8 @@
 ## 2. Base URLs and versioning
 | Environment | REST | WebSocket |
 |---|---|---|
-| Production | `https://api.telalaki.et/v1` | `wss://ws.telalaki.et/v1/ws` |
-| Staging | `https://api.staging.telalaki.et/v1` | `wss://ws.staging.telalaki.et/v1/ws` |
+| Production | `https://api.haqegna.et/v1` | `wss://ws.haqegna.et/v1/ws` |
+| Staging | `https://api.staging.haqegna.et/v1` | `wss://ws.staging.haqegna.et/v1/ws` |
 Domains assume A-01 (domain ownership unverified).
 
 **Versioning:** major version in path (`/v1`). Additive changes (new optional fields, new endpoints, new enum values documented as "clients must ignore unknown values") are non-breaking. Breaking changes → `/v2`, with `/v1` supported ≥ 6 months. Response header `Deprecation` and `Sunset` used for deprecated endpoints. Mobile apps send `X-App-Version`; backend returns `426 Upgrade Required` with code `APP_VERSION_UNSUPPORTED` when below `min_supported_version` (from `/v1/catalog/app-config`).
@@ -60,7 +60,7 @@ A customer token cannot call driver endpoints and vice-versa (`app` claim enforc
 ## 6. Errors — RFC 9457 Problem Details
 ```json
 {
-  "type": "https://docs.telalaki.et/errors/quote-expired",
+  "type": "https://docs.haqegna.et/errors/quote-expired",
   "title": "Quote expired",
   "status": 409,
   "code": "QUOTE_EXPIRED",
@@ -223,7 +223,7 @@ Response `200` with updated Trip (driver view). Invalid transition → `409 INVA
 
 ### 10.6 Payment (I)
 ```http
-POST /v1/trips/{id}/payments          { "provider": "CHAPA", "return_url": "telalaki://payments/return" }
+POST /v1/trips/{id}/payments          { "provider": "CHAPA", "return_url": "haqegna://payments/return" }
 → 201 { "payment_id": "…", "status": "PENDING", "checkout_url": "https://checkout.chapa.co/…", "expires_at": "…" }
 GET  /v1/payments/{payment_id}        → { "status": "SUCCEEDED", … }   // server verifies with provider before SUCCEEDED
 ```
@@ -235,7 +235,7 @@ GET  /v1/payments/{payment_id}        → { "status": "SUCCEEDED", … }   // se
 4. File IDs referenced in subsequent requests; only `CLEAN` files are attached/visible.
 
 ## 11. WebSocket protocol
-- Connect: `wss://ws.telalaki.et/v1/ws?ticket=<one-time ticket>`; ticket from `POST /v1/ws/ticket` (mobile, bearer auth) or `POST /v1/admin/ws/ticket` (admin BFF). Ticket valid 60 s, single use.
+- Connect: `wss://ws.haqegna.et/v1/ws?ticket=<one-time ticket>`; ticket from `POST /v1/ws/ticket` (mobile, bearer auth) or `POST /v1/admin/ws/ticket` (admin BFF). Ticket valid 60 s, single use.
 - Messages: JSON envelope `{ "type": "...", "id": "uuid", "ts": "...", "data": { … } }`.
 - Heartbeat: server `ping` every 25 s; client must `pong` within 10 s; client reconnects with exponential back-off (1, 2, 4 … max 30 s + jitter) and re-subscribes.
 
@@ -261,7 +261,7 @@ Delivery is best-effort; state is always recoverable via REST (`GET /v1/trips/{i
 ## 13. API documentation and client generation
 - FastAPI generates OpenAPI 3.1 at `/v1/openapi.json` (staging only publicly; production behind admin auth).
 - Docs rendered with Redoc in the developer portal (staging).
-- Dart client (`telalaki_core/api`) generated with `openapi-generator` (dart-dio) in CI; TypeScript types for admin generated with `openapi-typescript`. Contract tests (Schemathesis) run against staging nightly.
+- Dart client (`haqegna_core/api`) generated with `openapi-generator` (dart-dio) in CI; TypeScript types for admin generated with `openapi-typescript`. Contract tests (Schemathesis) run against staging nightly.
 - Every endpoint documents: summary, permissions, request/response schema, error codes, rate limit, idempotency, example.
 
 ## 14. Acceptance criteria

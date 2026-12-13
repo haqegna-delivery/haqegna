@@ -43,7 +43,7 @@ Format: Context → Decision → Alternatives → Consequences. New ADRs are app
 ## ADR-002 — Flutter for customer and driver apps
 **Status:** Accepted (2026-12-05).  
 **Context.** Two mobile apps, Android-first with iOS later, low/mid-range devices, Amharic rendering, maps and background location.
-**Decision.** Flutter with shared Dart packages (`telalaki_core`, `telalaki_ui`); Riverpod for state; go_router for navigation; drift for offline storage.
+**Decision.** Flutter with shared Dart packages (`haqegna_core`, `haqegna_ui`); Riverpod for state; go_router for navigation; drift for offline storage.
 **Alternatives.** React Native; native Kotlin/Swift (see DOC-07 §2.1).
 **Consequences.** + One language and design system for both apps; + consistent rendering; − background-location behaviour must be tested per Android OEM (battery optimisers).
 
@@ -128,7 +128,7 @@ Format: Context → Decision → Alternatives → Consequences. New ADRs are app
 ## ADR-017 — Placeholder price guard enforced in code
 **Status:** Accepted (2026-12-05, CR-001).
 **Context.** Prices are not yet approved (Q-19). Placeholder values must never reach real customers by accident.
-**Decision.** Rule sets carry `is_placeholder` (default true). When `TELALAKI_ENV=production`, the `pricing` service refuses to publish placeholder sets and refuses quotes from them (`PRICING_NOT_APPROVED`). There is **no setting or flag** to switch the guard off; clearing the placeholder status needs `pricing.approve`, a reason and a different checker, and is audited.
+**Decision.** Rule sets carry `is_placeholder` (default true). When `HAQEGNA_ENV=production`, the `pricing` service refuses to publish placeholder sets and refuses quotes from them (`PRICING_NOT_APPROVED`). There is **no setting or flag** to switch the guard off; clearing the placeholder status needs `pricing.approve`, a reason and a different checker, and is audited.
 **Consequences.** + Safe by default; + test environments keep working with placeholders; − production go-live requires the Owner-approved price list (DOC-16 §17).
 
 ## ADR-018 — Merchant model: order reference now, accounts later

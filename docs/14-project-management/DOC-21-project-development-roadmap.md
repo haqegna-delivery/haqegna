@@ -29,7 +29,7 @@
 gantt
     dateFormat YYYY-MM-DD
     axisFormat %d %b
-    title Telalaki delivery plan (indicative; kick-off assumed 2027-01-04 = W0)
+    title Haqegna delivery plan (indicative; kick-off assumed 2027-01-04 = W0)
     section Foundation
     Phase 1 Foundation :p1, 2027-01-04, 28d
     section Build
@@ -69,7 +69,7 @@ gantt
 | Roles | 2 Backend, Architect, QA |
 
 ### Phase 3 — Customer app (W8–W20)
-Objectives: CS-01…CS-30 with en/am. Deliverables: shared `telalaki_core`/`telalaki_ui`, service tiles, item list editor with size presets, booking flow, tracking, payments (sandbox), history, support. Acceptance: TP-CUS P1 cases pass on reference devices; accessibility checks. Effort ≈ 25 person-weeks (+3 for CR-001). Roles: 1–2 Flutter, UX, QA. Risks: map/places quality (R-TEC-03).
+Objectives: CS-01…CS-30 with en/am. Deliverables: shared `haqegna_core`/`haqegna_ui`, service tiles, item list editor with size presets, booking flow, tracking, payments (sandbox), history, support. Acceptance: TP-CUS P1 cases pass on reference devices; accessibility checks. Effort ≈ 25 person-weeks (+3 for CR-001). Roles: 1–2 Flutter, UX, QA. Risks: map/places quality (R-TEC-03).
 
 ### Phase 4 — Driver app (W8–W21)
 Objectives: DS-01…DS-31. Deliverables: onboarding with class-specific document/photo capture and measured cargo space, online/offline, offers with item summary, offers, offline-first trip execution, background location, earnings/wallet/payouts. Acceptance: TP-DRV P1 cases pass incl. offline (TC-DRV-030) and battery tests. Effort ≈ 26 person-weeks (+2 for CR-001). Risks: OEM background restrictions (R-TEC-02).
