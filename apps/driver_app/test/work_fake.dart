@@ -44,11 +44,18 @@ class FakeGps implements FixSource {
 
   @override
   Future<void> ensurePermission() async {
+    asked++;
     final f = failure;
     if (f == FixFailure.denied || f == FixFailure.serviceOff) {
       throw FixException(f!);
     }
   }
+
+  int asked = 0;
+
+  @override
+  Future<bool> permitted() async =>
+      failure != FixFailure.denied && failure != FixFailure.serviceOff;
 
   @override
   Future<Fix> current() async {

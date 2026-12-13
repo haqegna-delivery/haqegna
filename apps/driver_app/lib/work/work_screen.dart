@@ -84,6 +84,10 @@ class WorkScreen extends ConsumerStatefulWidget {
 class _WorkScreenState extends ConsumerState<WorkScreen>
     with WidgetsBindingObserver {
   bool _online = false;
+
+  /// Reopened on a job but could not go online again (e.g. location refused):
+  /// tried again when the app is back in front.
+  bool _restoreFailed = false;
   bool _busy = false;
   bool _onJob = false;
   bool _ticking = false;
@@ -112,8 +116,11 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && _online && mounted) {
+    if (state != AppLifecycleState.resumed || !mounted) return;
+    if (_online) {
       unawaited(_location.restartIfFailed(_trackingNotice(context)));
+    } else if (_restoreFailed) {
+      unawaited(_retryRestore());
     }
   }
 
@@ -186,10 +193,29 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
   Future<void> _resumeJob() async {
     try {
       final job = await _api.activeJob();
-      if (job != null && mounted) await _openJob(job);
+      if (job == null || !mounted) return;
+      if (!_online) await _restoreOnline();
+      if (mounted) await _openJob(job);
     } on Object catch (e) {
       if (mounted) setState(() => _error = workErrorText(context, e));
     }
+  }
+
+  /// A driver only has a job while online, and closing or losing the app is not
+  /// going offline: after Android ended the app, an update or a crash, sharing
+  /// resumes with the consent already given. Before this the A54 sent no positions
+  /// for two hours after a restart while the trip was in transit.
+  Future<void> _restoreOnline() async {
+    await _toggle(true, restoring: true);
+    _restoreFailed = !_online;
+  }
+
+  /// Back in front after a failed restore: only when location is now allowed (in
+  /// the phone's settings). Never asks: closing the permission prompt also brings
+  /// the app back, and asking again there repeated the prompt (A54).
+  Future<void> _retryRestore() async {
+    if (_busy || !await ref.read(fixSourceProvider).permitted()) return;
+    if (mounted) await _restoreOnline();
   }
 
   Future<void> _openJob(Job job) async {
@@ -201,7 +227,7 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
     if (mounted && _online) unawaited(_tick());
   }
 
-  Future<void> _toggle(bool online) async {
+  Future<void> _toggle(bool online, {bool restoring = false}) async {
     setState(() {
       _busy = true;
       _error = null;
@@ -261,6 +287,8 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
         }
       });
     } on Object catch (e) {
+      // Shown on the job screen too, which covers this one.
+      if (restoring && e is FixException) _location.problem.value = e;
       if (mounted) setState(() => _error = workErrorText(context, e));
     } finally {
       if (mounted) setState(() => _busy = false);

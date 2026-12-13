@@ -176,6 +176,9 @@ class FixException implements Exception {
 abstract class FixSource {
   /// Location on and permission granted (asking if needed), without waiting for a fix.
   Future<void> ensurePermission();
+
+  /// Location on and allowed, checked without asking.
+  Future<bool> permitted();
   Future<Fix> current();
 }
 
@@ -194,6 +197,13 @@ class DeviceFixSource implements FixSource {
         permission == LocationPermission.deniedForever) {
       throw const FixException(FixFailure.denied);
     }
+  }
+
+  @override
+  Future<bool> permitted() async {
+    if (!await Geolocator.isLocationServiceEnabled()) return false;
+    final p = await Geolocator.checkPermission();
+    return p == LocationPermission.whileInUse || p == LocationPermission.always;
   }
 
   @override

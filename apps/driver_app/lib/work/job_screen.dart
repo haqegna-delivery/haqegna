@@ -9,6 +9,7 @@ import 'package:telalaki_ui/telalaki_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../onboarding/capture.dart';
+import 'location.dart';
 import 'outbox.dart';
 import 'work_api.dart';
 import 'work_screen.dart';
@@ -434,6 +435,19 @@ class _JobScreenState extends ConsumerState<JobScreen> {
         child: ListView(
           padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
           children: [
+            // Location not shared (refused, GPS off): the customer's map stops.
+            ValueListenableBuilder<FixException?>(
+              valueListenable: ref.read(locationReporterProvider).problem,
+              builder: (context, p, _) => p == null
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      key: const Key('job-gps-problem'),
+                      padding: const EdgeInsets.only(
+                        bottom: TelalakiSpacing.md,
+                      ),
+                      child: ErrorMessage(workErrorText(context, p)),
+                    ),
+            ),
             Text(
               jobStatusLabel(l10n, _status),
               key: const Key('job-status'),

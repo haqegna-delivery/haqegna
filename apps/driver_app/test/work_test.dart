@@ -604,6 +604,66 @@ void main() {
     await _close(tester);
   });
 
+  // A54, 2026-12-09: after the app was reopened on a job (update, Android ending
+  // it), no position reached the server for two hours; the trip was in transit.
+  testWidgets('reopened on a job: online again and sharing location', (
+    tester,
+  ) async {
+    final env = await _launch(tester);
+    await _online(tester, env);
+    await _acceptOffer(tester, env);
+    await _close(tester);
+    env.work.online = false; // as the server would after the missed heartbeats
+    final starts = env.tracker.starts;
+    await _start(tester, env);
+    await _settle(tester);
+    expect(await _status(tester), isNotNull, reason: 'the job is open');
+    expect(env.work.online, isTrue);
+    expect(env.tracker.starts, starts + 1);
+    expect(env.tracker.notice!.title, 'Telalaki: you are online');
+    final sent = env.work.pings.length;
+    env.tracker.emit(9.0104, 38.7104);
+    await tester.pump(workTick);
+    await _settle(tester);
+    expect(env.work.pings.length, greaterThan(sent));
+    expect(find.byKey(const Key('job-gps-problem')), findsNothing);
+    await _close(tester);
+  });
+
+  testWidgets('reopened on a job with location refused: shown, then recovers', (
+    tester,
+  ) async {
+    final env = await _launch(tester);
+    await _online(tester, env);
+    await _acceptOffer(tester, env);
+    await _close(tester);
+    env.gps.failure = FixFailure.denied;
+    final starts = env.tracker.starts;
+    await _start(tester, env);
+    await _settle(tester);
+    expect(find.byKey(const Key('job-gps-problem')), findsOneWidget);
+    expect(env.tracker.starts, starts);
+
+    // Closing the permission prompt brings the app back: not asked again.
+    final asked = env.gps.asked;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await _settle(tester);
+    expect(env.gps.asked, asked);
+
+    // Allowed again in the phone's settings, then back to the app.
+    env.gps.failure = null;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await _settle(tester);
+    expect(env.tracker.starts, starts + 1);
+    expect(env.work.online, isTrue);
+    env.tracker.emit(9.0104, 38.7104);
+    await _settle(tester);
+    expect(find.byKey(const Key('job-gps-problem')), findsNothing);
+    await _close(tester);
+  });
+
   testWidgets('a saved step the server refuses is shown with support', (
     tester,
   ) async {
