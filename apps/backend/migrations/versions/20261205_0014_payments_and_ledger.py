@@ -14,8 +14,8 @@ from collections.abc import Sequence
 import sqlalchemy as sa
 from alembic import op
 
-from telalaki.core.config import get_settings
-from telalaki.core.db_grants import APPEND_ONLY_TABLES, app_table_grants_sql
+from haqegna.core.config import get_settings
+from haqegna.core.db_grants import APPEND_ONLY_TABLES, app_table_grants_sql
 
 revision: str = "0014"
 down_revision: str | None = "0013"

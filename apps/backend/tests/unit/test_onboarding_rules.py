@@ -3,8 +3,8 @@
 import pytest
 from pydantic import ValidationError
 
-from telalaki.modules.drivers.onboarding_schemas import DriverDocumentIn, DriverProfilePatch
-from telalaki.modules.fleet.onboarding_schemas import VehicleIn
+from haqegna.modules.drivers.onboarding_schemas import DriverDocumentIn, DriverProfilePatch
+from haqegna.modules.fleet.onboarding_schemas import VehicleIn
 
 BASE = {
     "category_code": "PICKUP", "make": "Toyota", "model": "Hilux", "colour": "White",

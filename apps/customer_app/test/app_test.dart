@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_customer/main.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_customer/main.dart';
 
 import 'booking_fake.dart';
 
@@ -17,7 +17,7 @@ Future<FakeBackend> _launch(
 }) async {
   final fake = backend ?? FakeBackend();
   if (fake.extra == null) BookingFake(fake);
-  final store = TokenStore(fake.kv, TelalakiApp.customer);
+  final store = TokenStore(fake.kv, HaqegnaApp.customer);
   if (language != null) await store.writeLanguage(language);
   if (signedIn) {
     await store.writeTokens(
@@ -28,7 +28,7 @@ Future<FakeBackend> _launch(
       ),
     );
   }
-  final controller = fake.controller(TelalakiApp.customer);
+  final controller = fake.controller(HaqegnaApp.customer);
   await tester.pumpWidget(
     CustomerApp(config: _config, controller: controller, locale: locale),
   );
@@ -93,10 +93,7 @@ void main() {
     await _tapAndSettle(tester, find.byTooltip('Log out'));
     expect(find.text('Enter your phone number'), findsOneWidget);
     expect(fake.paths, contains('POST /v1/auth/logout'));
-    expect(
-      await TokenStore(fake.kv, TelalakiApp.customer).readTokens(),
-      isNull,
-    );
+    expect(await TokenStore(fake.kv, HaqegnaApp.customer).readTokens(), isNull);
   });
 
   testWidgets('Amharic is the language screen default text', (tester) async {

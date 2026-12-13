@@ -80,13 +80,13 @@ TEMPLATES = {
     ),
     "application.approved": (
         (PUSH, SMS, INBOX),
-        ("Application approved", "Welcome to Telalaki! You can now go online."),
-        ("ማመልከቻዎ ጸድቋል", "እንኳን ወደ ተላላኪ በደህና መጡ! አሁን መስመር ላይ መግባት ይችላሉ።"),
+        ("Application approved", "Welcome to Haqegna! You can now go online."),
+        ("ማመልከቻዎ ጸድቋል", "እንኳን ወደ ሀቀኛ በደህና መጡ! አሁን መስመር ላይ መግባት ይችላሉ።"),
     ),
     "application.changes_requested": (
         (PUSH, SMS, INBOX),
-        ("Changes needed", "Please update your application in the Telalaki Driver app."),
-        ("ማስተካከያ ያስፈልጋል", "እባክዎ በተላላኪ ሹፌር መተግበሪያ ማመልከቻዎን ያስተካክሉ።"),
+        ("Changes needed", "Please update your application in the Haqegna Driver app."),
+        ("ማስተካከያ ያስፈልጋል", "እባክዎ በሀቀኛ ሹፌር መተግበሪያ ማመልከቻዎን ያስተካክሉ።"),
     ),
     "application.rejected": (
         (PUSH, SMS, INBOX),
@@ -100,14 +100,14 @@ TEMPLATES = {
         (PUSH, SMS, INBOX),
         (
             "Account suspended",
-            "Your Telalaki account is suspended. Open the app for the reason and how to appeal.",
+            "Your Haqegna account is suspended. Open the app for the reason and how to appeal.",
         ),
-        ("አካውንትዎ ታግዷል", "የተላላኪ አካውንትዎ ታግዷል። ምክንያቱንና ይግባኝ የሚጠይቁበትን መንገድ በመተግበሪያው ይመልከቱ።"),
+        ("አካውንትዎ ታግዷል", "የሀቀኛ አካውንትዎ ታግዷል። ምክንያቱንና ይግባኝ የሚጠይቁበትን መንገድ በመተግበሪያው ይመልከቱ።"),
     ),
     "account.reactivated": (
         (PUSH, SMS, INBOX),
-        ("Account active again", "Your Telalaki account is active again."),
-        ("አካውንትዎ እንደገና ተከፍቷል", "የተላላኪ አካውንትዎ እንደገና ተከፍቷል።"),
+        ("Account active again", "Your Haqegna account is active again."),
+        ("አካውንትዎ እንደገና ተከፍቷል", "የሀቀኛ አካውንትዎ እንደገና ተከፍቷል።"),
     ),
     "wallet.below_warning": (
         (PUSH, INBOX),

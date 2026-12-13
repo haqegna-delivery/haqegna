@@ -4,6 +4,6 @@
 set -eu
 psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --no-psqlrc \
   -v db="$POSTGRES_DB" \
-  -v migrator_pw="$TELALAKI_MIGRATOR_PASSWORD" \
-  -v app_pw="$TELALAKI_APP_PASSWORD" \
-  -f /telalaki-db/bootstrap-roles.sql
+  -v migrator_pw="$HAQEGNA_MIGRATOR_PASSWORD" \
+  -v app_pw="$HAQEGNA_APP_PASSWORD" \
+  -f /haqegna-db/bootstrap-roles.sql

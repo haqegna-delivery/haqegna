@@ -9,7 +9,7 @@
 | Owner | Business Analyst / Solution Architect |
 | Related | DOC-05 (FR), DOC-16 (money rules), DOC-10 (API), `diagrams/*-journey.md` |
 
-All timing values are **[BASELINE]** system settings (DOC-13 §11). From v1.2.0, waiting and stuck-trip times are set **per service type** and are [PLACEHOLDER — NOT FOR PRODUCTION] until pilot calibration. Telalaki carries **goods only**, never passengers (D-13).
+All timing values are **[BASELINE]** system settings (DOC-13 §11). From v1.2.0, waiting and stuck-trip times are set **per service type** and are [PLACEHOLDER — NOT FOR PRODUCTION] until pilot calibration. Haqegna carries **goods only**, never passengers (D-13).
 
 ## Table of contents
 1. Customer registration · 2. Driver registration and verification · 3. Trip status model · 4. Vehicle approval · 5. Transport request and price calculation · 6. Driver matching · 7. Driver acceptance · 8. Pickup and cargo loading · 9. Transport tracking · 10. Delivery confirmation · 11. Payment processing · 12. Earnings and commission · 13. Driver payout · 14. Cancellation and refund · 15. Delivery failure and return · 16. Exception scenarios · 17. Complaints and disputes · 18. Incident (damage/loss) handling · 19. Driver suspension and performance management · 20. Document expiry

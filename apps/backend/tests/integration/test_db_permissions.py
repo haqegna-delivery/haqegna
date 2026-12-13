@@ -13,7 +13,7 @@ from collections.abc import AsyncIterator
 import asyncpg
 import pytest
 
-from telalaki.core.db_grants import (
+from haqegna.core.db_grants import (
     ALL_TABLE_PRIVILEGES,
     expected_app_privileges,
     grants_sql,
@@ -21,8 +21,8 @@ from telalaki.core.db_grants import (
 
 pytestmark = pytest.mark.integration
 BACKEND = pathlib.Path(__file__).resolve().parents[2]
-APP_ROLE = "telalaki_app"
-MIGRATOR_ROLE = "telalaki_migrator"
+APP_ROLE = "haqegna_app"
+MIGRATOR_ROLE = "haqegna_migrator"
 INSUFFICIENT_PRIVILEGE = "42501"
 
 
@@ -183,7 +183,7 @@ def test_alembic_refuses_to_run_as_app_role() -> None:
         check=False,
     )
     assert result.returncode != 0
-    assert "Refusing to migrate as 'telalaki_app'" in result.stderr
+    assert "Refusing to migrate as 'haqegna_app'" in result.stderr
 
 
 @pytest.mark.parametrize(

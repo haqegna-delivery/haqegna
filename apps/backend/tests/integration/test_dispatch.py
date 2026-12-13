@@ -15,9 +15,9 @@ from typing import Any
 import httpx
 import pytest
 
-from telalaki.core.config import Settings
-from telalaki.modules.dispatch.api import tick
-from telalaki.modules.media.api import build_media_static
+from haqegna.core.config import Settings
+from haqegna.modules.dispatch.api import tick
+from haqegna.modules.media.api import build_media_static
 from tests.integration.auth_helpers import AuthEnv, make_auth_env
 from tests.integration.test_driver_onboarding import Driver, _new_driver, _pickup
 from tests.integration.test_quotes import MERKATO, _customer

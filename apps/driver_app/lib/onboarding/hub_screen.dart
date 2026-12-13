@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../money/money_screens.dart';
@@ -167,10 +167,10 @@ class _HubState extends ConsumerState<OnboardingHubScreen> {
             : RefreshIndicator(
                 onRefresh: _load,
                 child: ListView(
-                  padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+                  padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
                   children: [
                     _StatusBanner(checklist: checklist),
-                    const SizedBox(height: TelalakiSpacing.lg),
+                    const SizedBox(height: HaqegnaSpacing.lg),
                     if (checklist.status == 'ACTIVE')
                       const _Welcome()
                     else ...[
@@ -181,7 +181,7 @@ class _HubState extends ConsumerState<OnboardingHubScreen> {
                           onTap: checklist.editable ? () => _open(step) : null,
                         ),
                       if (checklist.editable) ...[
-                        const SizedBox(height: TelalakiSpacing.lg),
+                        const SizedBox(height: HaqegnaSpacing.lg),
                         PrimaryButton(
                           key: const Key('review-submit'),
                           label: l10n.reviewAndSubmit,
@@ -190,7 +190,7 @@ class _HubState extends ConsumerState<OnboardingHubScreen> {
                         if (!checklist.canSubmit)
                           Padding(
                             padding: const EdgeInsets.only(
-                              top: TelalakiSpacing.sm,
+                              top: HaqegnaSpacing.sm,
                             ),
                             child: Text(l10n.completeStepsFirst),
                           ),
@@ -213,12 +213,12 @@ class _Retry extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: Padding(
-      padding: const EdgeInsets.all(TelalakiSpacing.xl),
+      padding: const EdgeInsets.all(HaqegnaSpacing.xl),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(message, textAlign: TextAlign.center),
-          const SizedBox(height: TelalakiSpacing.lg),
+          const SizedBox(height: HaqegnaSpacing.lg),
           OutlinedButton(
             onPressed: onRetry,
             child: Text(AppLocalizations.of(context).retry),
@@ -254,19 +254,19 @@ class _StatusBanner extends ConsumerWidget {
       key: Key('status-${checklist.status}'),
       color: Theme.of(context).colorScheme.primaryContainer,
       child: Padding(
-        padding: const EdgeInsets.all(TelalakiSpacing.lg),
+        padding: const EdgeInsets.all(HaqegnaSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title, style: text.titleLarge),
-            const SizedBox(height: TelalakiSpacing.sm),
+            const SizedBox(height: HaqegnaSpacing.sm),
             Text(body),
             if (checklist.status == 'REJECTED' && code != null) ...[
-              const SizedBox(height: TelalakiSpacing.sm),
+              const SizedBox(height: HaqegnaSpacing.sm),
               Text(reasonText(l10n, code), style: text.titleSmall),
             ],
             if (note != null && checklist.status != 'ACTIVE') ...[
-              const SizedBox(height: TelalakiSpacing.sm),
+              const SizedBox(height: HaqegnaSpacing.sm),
               Text(note),
             ],
             if (support != null &&
@@ -275,7 +275,7 @@ class _StatusBanner extends ConsumerWidget {
                   'SUSPENDED',
                   'DEACTIVATED',
                 }.contains(checklist.status)) ...[
-              const SizedBox(height: TelalakiSpacing.sm),
+              const SizedBox(height: HaqegnaSpacing.sm),
               Text(l10n.supportContact(support)),
             ],
           ],
@@ -331,7 +331,7 @@ class _StepCard extends StatelessWidget {
         ? l10n.addVehicleFirst
         : itemStatusText(l10n, status == 'PENDING' ? 'PROVIDED' : status);
     return Card(
-      margin: const EdgeInsets.only(bottom: TelalakiSpacing.sm),
+      margin: const EdgeInsets.only(bottom: HaqegnaSpacing.sm),
       child: ListTile(
         key: Key('step-${step.name}'),
         leading: StatusIcon(status),
@@ -367,7 +367,7 @@ class _Welcome extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(l10n.trainingTitle, style: text.titleMedium),
-        const SizedBox(height: TelalakiSpacing.sm),
+        const SizedBox(height: HaqegnaSpacing.sm),
         for (final line in [
           l10n.trainingGoodsOnly,
           l10n.trainingSafety,
@@ -379,7 +379,7 @@ class _Welcome extends StatelessWidget {
             leading: const Icon(Icons.check),
             title: Text(line),
           ),
-        const SizedBox(height: TelalakiSpacing.lg),
+        const SizedBox(height: HaqegnaSpacing.lg),
         PrimaryButton(
           key: const Key('go-to-work'),
           label: l10n.goToWork,
@@ -387,7 +387,7 @@ class _Welcome extends StatelessWidget {
             context,
           ).push(MaterialPageRoute<void>(builder: (_) => const WorkScreen())),
         ),
-        const SizedBox(height: TelalakiSpacing.md),
+        const SizedBox(height: HaqegnaSpacing.md),
         const AccountMenu(),
       ],
     );
@@ -434,7 +434,7 @@ class _ReviewState extends ConsumerState<ReviewScreen> {
       appBar: AppBar(title: Text(l10n.reviewTitle)),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+          padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
           children: [
             for (final item in widget.checklist.items)
               if (item.required)
@@ -462,11 +462,11 @@ class _ReviewState extends ConsumerState<ReviewScreen> {
               onChanged: (v) => setState(() => _goodsOnly = v ?? false),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: TelalakiSpacing.sm),
+              padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.sm),
               child: Text(l10n.commissionTermsLater),
             ),
             ErrorMessage(_error),
-            const SizedBox(height: TelalakiSpacing.lg),
+            const SizedBox(height: HaqegnaSpacing.lg),
             PrimaryButton(
               key: const Key('submit-application'),
               label: l10n.submitApplication,

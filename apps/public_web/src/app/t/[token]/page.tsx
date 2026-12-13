@@ -7,7 +7,7 @@ import { FINAL, etaMinutes, fetchTrack, statusText } from "@/lib/track";
 import { Refresher } from "./refresher";
 
 export const metadata: Metadata = {
-  title: "Track your delivery — Telalaki",
+  title: "Track your delivery — Haqegna",
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };
@@ -86,7 +86,7 @@ async function Track({ params }: { params: Promise<{ token: string }> }) {
 export default function TrackPage({ params }: PageProps<"/t/[token]">) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-3 p-6">
-      <p className="font-semibold">Telalaki — ተላላኪ</p>
+      <p className="font-semibold">Haqegna — ሀቀኛ</p>
       <Suspense fallback={<p>Loading… / በመጫን ላይ…</p>}>
         <Track params={params} />
       </Suspense>

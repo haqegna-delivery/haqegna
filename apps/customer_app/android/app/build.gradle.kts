@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "et.telalaki.customer"
+    namespace = "et.haqegna.customer"
     // At least 37: permission_handler_android requires it. Only the compile-time API level;
     // targetSdk (runtime behaviour) and minSdk (supported devices) are unchanged.
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
@@ -27,7 +27,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "et.telalaki.customer"
+        applicationId = "et.haqegna.customer"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -41,9 +41,9 @@ android {
     }
 
     // Release signing (DOC-20 §12). The upload key never enters the repository: it comes from
-    // android/key.properties (git-ignored) or, in CI, from TELALAKI_UPLOAD_* environment
+    // android/key.properties (git-ignored) or, in CI, from HAQEGNA_UPLOAD_* environment
     // variables filled from the secret store. Without a key a release build fails, unless
-    // TELALAKI_ALLOW_DEBUG_SIGNING=true is set for a local device-test build (never uploadable
+    // HAQEGNA_ALLOW_DEBUG_SIGNING=true is set for a local device-test build (never uploadable
     // to Play: debug-signed).
     val keyProps = Properties().apply {
         val f = rootProject.file("key.properties")
@@ -51,16 +51,16 @@ android {
     }
     fun signing(name: String, env: String): String? =
         keyProps.getProperty(name) ?: System.getenv(env)
-    val storeFilePath = signing("storeFile", "TELALAKI_UPLOAD_KEYSTORE")
-    val allowDebug = System.getenv("TELALAKI_ALLOW_DEBUG_SIGNING") == "true"
+    val storeFilePath = signing("storeFile", "HAQEGNA_UPLOAD_KEYSTORE")
+    val allowDebug = System.getenv("HAQEGNA_ALLOW_DEBUG_SIGNING") == "true"
 
     signingConfigs {
         if (storeFilePath != null) {
             create("upload") {
                 storeFile = file(storeFilePath)
-                storePassword = signing("storePassword", "TELALAKI_UPLOAD_STORE_PASSWORD")
-                keyAlias = signing("keyAlias", "TELALAKI_UPLOAD_KEY_ALIAS")
-                keyPassword = signing("keyPassword", "TELALAKI_UPLOAD_KEY_PASSWORD")
+                storePassword = signing("storePassword", "HAQEGNA_UPLOAD_STORE_PASSWORD")
+                keyAlias = signing("keyAlias", "HAQEGNA_UPLOAD_KEY_ALIAS")
+                keyPassword = signing("keyPassword", "HAQEGNA_UPLOAD_KEY_PASSWORD")
             }
         }
     }
@@ -78,15 +78,15 @@ android {
 
 val releaseSigningReady =
     rootProject.file("key.properties").exists() ||
-        System.getenv("TELALAKI_UPLOAD_KEYSTORE") != null ||
-        System.getenv("TELALAKI_ALLOW_DEBUG_SIGNING") == "true"
+        System.getenv("HAQEGNA_UPLOAD_KEYSTORE") != null ||
+        System.getenv("HAQEGNA_ALLOW_DEBUG_SIGNING") == "true"
 
 gradle.taskGraph.whenReady {
     val releaseTask = allTasks.any { it.project == project && it.name.contains("Release") }
     if (releaseTask && !releaseSigningReady) {
         throw GradleException(
-            "No upload key: add android/key.properties or TELALAKI_UPLOAD_* variables " +
-                "(or TELALAKI_ALLOW_DEBUG_SIGNING=true for a local device-test build).",
+            "No upload key: add android/key.properties or HAQEGNA_UPLOAD_* variables " +
+                "(or HAQEGNA_ALLOW_DEBUG_SIGNING=true for a local device-test build).",
         )
     }
 }

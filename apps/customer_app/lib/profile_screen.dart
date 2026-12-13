@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import 'l10n/app_localizations.dart';
 
@@ -115,7 +115,7 @@ class _CustomerProfileScreenState extends ConsumerState<CustomerProfileScreen> {
             border: const OutlineInputBorder(),
           ),
         ),
-        const SizedBox(height: TelalakiSpacing.md),
+        const SizedBox(height: HaqegnaSpacing.md),
         TextField(
           key: const Key('email-field'),
           controller: _emailField,
@@ -127,7 +127,7 @@ class _CustomerProfileScreenState extends ConsumerState<CustomerProfileScreen> {
             border: const OutlineInputBorder(),
           ),
         ),
-        const SizedBox(height: TelalakiSpacing.md),
+        const SizedBox(height: HaqegnaSpacing.md),
         if (!published)
           Text(l10n.legalNotPublished)
         else
@@ -140,7 +140,7 @@ class _CustomerProfileScreenState extends ConsumerState<CustomerProfileScreen> {
             onChanged: (v) => setState(() => _accepted = v ?? false),
           ),
         ErrorMessage(_error),
-        const SizedBox(height: TelalakiSpacing.xl),
+        const SizedBox(height: HaqegnaSpacing.xl),
         PrimaryButton(
           label: l10n.startButton,
           busy: _busy,

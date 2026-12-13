@@ -20,10 +20,10 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: public-web
-          image: telalaki-public-web
+          image: haqegna-public-web
           env:
-            - {name: TELALAKI_ENV, valueFrom: {configMapKeyRef: {name: telalaki-config, key: TELALAKI_ENV}}}
-            - {name: PUBLIC_API_URL, valueFrom: {configMapKeyRef: {name: telalaki-web-config, key: PUBLIC_API_URL}}}
+            - {name: HAQEGNA_ENV, valueFrom: {configMapKeyRef: {name: haqegna-config, key: HAQEGNA_ENV}}}
+            - {name: PUBLIC_API_URL, valueFrom: {configMapKeyRef: {name: haqegna-web-config, key: PUBLIC_API_URL}}}
           ports:
             - {name: http, containerPort: 3001}
           readinessProbe:

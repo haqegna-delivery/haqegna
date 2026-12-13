@@ -7,9 +7,9 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:http/http.dart' as http;
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_driver/work/location.dart';
-import 'package:telalaki_driver/work/work_api.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_driver/work/location.dart';
+import 'package:haqegna_driver/work/work_api.dart';
 
 const offerId = '0193a6f0-0000-7000-8000-00000000f001';
 const jobId = '0193a6f0-0000-7000-8000-00000000a001';

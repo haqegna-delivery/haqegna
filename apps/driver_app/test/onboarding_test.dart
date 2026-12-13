@@ -2,11 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_driver/main.dart';
-import 'package:telalaki_driver/onboarding/capture.dart';
-import 'package:telalaki_driver/onboarding/onboarding_api.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_driver/main.dart';
+import 'package:haqegna_driver/onboarding/capture.dart';
+import 'package:haqegna_driver/onboarding/onboarding_api.dart';
 
 import 'onboarding_fake.dart';
 
@@ -32,7 +32,7 @@ Future<_Env> _launch(
   final fake = OnboardingFake(backend);
   setup?.call(fake);
   final env = _Env(backend, fake, FakeCamera())..blurryShots = blurryShots;
-  final store = TokenStore(backend.kv, TelalakiApp.driver);
+  final store = TokenStore(backend.kv, HaqegnaApp.driver);
   await store.writeLanguage('en');
   await store.writeTokens(
     StoredTokens(
@@ -41,7 +41,7 @@ Future<_Env> _launch(
       accessExpiresAt: DateTime.now().add(const Duration(minutes: 10)),
     ),
   );
-  final controller = backend.controller(TelalakiApp.driver);
+  final controller = backend.controller(HaqegnaApp.driver);
   await tester.pumpWidget(
     DriverApp(
       config: _config,

@@ -6,9 +6,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_customer/booking/booking_api.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_customer/booking/booking_api.dart';
 
 const furnitureId = '0193a6f0-0000-7000-8000-0000000000f1';
 const documentsId = '0193a6f0-0000-7000-8000-0000000000d1';

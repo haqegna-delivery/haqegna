@@ -6,7 +6,7 @@ import-linter (pyproject) enforces the layers; this test enforces the api-only r
 import ast
 import pathlib
 
-MODULES = pathlib.Path(__file__).resolve().parents[2] / "src" / "telalaki" / "modules"
+MODULES = pathlib.Path(__file__).resolve().parents[2] / "src" / "haqegna" / "modules"
 
 
 def _imports(path: pathlib.Path) -> list[str]:
@@ -27,7 +27,7 @@ def test_cross_module_imports_use_api_only() -> None:
         for py in module_dir.rglob("*.py"):
             for name in _imports(py):
                 parts = name.split(".")
-                if parts[:2] != ["telalaki", "modules"] or len(parts) < 3:
+                if parts[:2] != ["haqegna", "modules"] or len(parts) < 3:
                     continue
                 other = parts[2]
                 if other == module_dir.name:

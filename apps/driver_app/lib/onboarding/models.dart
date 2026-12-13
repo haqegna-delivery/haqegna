@@ -1,7 +1,7 @@
 /// Driver onboarding data as returned by API-060…071 and API-015.
 library;
 
-import 'package:telalaki_core/telalaki_core.dart' show Json;
+import 'package:haqegna_core/haqegna_core.dart' show Json;
 
 List<Json> _list(Object? v) => [
   for (final e in (v as List<Object?>? ?? const [])) e! as Json,

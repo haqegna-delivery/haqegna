@@ -51,7 +51,7 @@ function useFinanceWrite() {
       const res = await fetch("/bff/auth/step-up", {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json", "X-Telalaki-CSRF": "1" },
+        headers: { "Content-Type": "application/json", "X-Haqegna-CSRF": "1" },
         body: JSON.stringify({ code }),
       });
       ok = res.ok;
@@ -138,7 +138,7 @@ export function BatchActions({
         res = await fetch(`/bff/finance/transfer-file/${batchId}`, {
           method: "POST",
           credentials: "same-origin",
-          headers: { "X-Telalaki-CSRF": "1" },
+          headers: { "X-Haqegna-CSRF": "1" },
         });
       } catch {
         return { ok: false, problem: { status: 0, code: "NETWORK_ERROR" } };

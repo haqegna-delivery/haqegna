@@ -22,7 +22,7 @@ function backend(status: number, body: string) {
 function request(headers: Record<string, string> = {}, session = true) {
   return new NextRequest(`${ORIGIN}/bff/finance/transfer-file/${B}`, {
     method: "POST",
-    headers: { origin: ORIGIN, "x-telalaki-csrf": "1", ...(session ? { cookie: `${SESSION_COOKIE}=s` } : {}), ...headers },
+    headers: { origin: ORIGIN, "x-haqegna-csrf": "1", ...(session ? { cookie: `${SESSION_COOKIE}=s` } : {}), ...headers },
   });
 }
 
@@ -48,7 +48,7 @@ describe("payout transfer file", () => {
 
   it("needs the CSRF header, a session and a UUID", async () => {
     backend(200, "x");
-    expect((await handleTransferFile(request({ "x-telalaki-csrf": "" }), B)).status).toBe(403);
+    expect((await handleTransferFile(request({ "x-haqegna-csrf": "" }), B)).status).toBe(403);
     expect((await handleTransferFile(request({}, false), B)).status).toBe(401);
     expect((await handleTransferFile(request(), "../ledger")).status).toBe(404);
     expect(urls).toHaveLength(0);

@@ -9,8 +9,8 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from telalaki.modules.fleet.fit import Handling, Item
-from telalaki.modules.pricing.engine import (
+from haqegna.modules.fleet.fit import Handling, Item
+from haqegna.modules.pricing.engine import (
     FareInput,
     FeeItem,
     PriceRule,

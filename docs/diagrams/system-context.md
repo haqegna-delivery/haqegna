@@ -11,7 +11,7 @@ flowchart LR
         A([Admin staff<br/>7 roles])
     end
 
-    subgraph Telalaki["Telalaki Platform"]
+    subgraph Haqegna["Haqegna Platform"]
         CA[Customer App<br/>Flutter · Android/iOS]
         DA[Driver App<br/>Flutter · Android/iOS]
         AW[Admin Portal<br/>Next.js]

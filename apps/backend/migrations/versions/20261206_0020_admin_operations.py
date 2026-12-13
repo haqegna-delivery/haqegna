@@ -24,8 +24,8 @@ depends_on: str | Sequence[str] | None = None
 
 STUCK = {"DRIVER_ASSIGNED": 45, "LOADING": 90, "IN_TRANSIT": 180}  # [BASELINE] minutes
 CANCELLED_BY_ADMIN = (
-    ("en", "Trip cancelled", "Trip {{reference}} was cancelled by Telalaki support."),
-    ("am", "ጉዞው ተሰርዟል", "ጉዞ {{reference}} በተላላኪ ድጋፍ ሰጪ ቡድን ተሰርዟል።"),
+    ("en", "Trip cancelled", "Trip {{reference}} was cancelled by Haqegna support."),
+    ("am", "ጉዞው ተሰርዟል", "ጉዞ {{reference}} በሀቀኛ ድጋፍ ሰጪ ቡድን ተሰርዟል።"),
 )
 
 

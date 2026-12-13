@@ -20,12 +20,12 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: worker
-          image: telalaki-backend
+          image: haqegna-backend
           env:
-            - {name: TELALAKI_PROCESS, value: worker}
+            - {name: HAQEGNA_PROCESS, value: worker}
           envFrom:
-            - configMapRef: {name: telalaki-config}
-            - secretRef: {name: telalaki-app-secrets}
+            - configMapRef: {name: haqegna-config}
+            - secretRef: {name: haqegna-app-secrets}
           resources:
             requests: {cpu: 100m, memory: 256Mi}
             limits: {memory: 512Mi}

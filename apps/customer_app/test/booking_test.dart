@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_customer/booking/booking_api.dart';
-import 'package:telalaki_customer/main.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_customer/booking/booking_api.dart';
+import 'package:haqegna_customer/main.dart';
 
 import 'booking_fake.dart';
 
@@ -30,7 +30,7 @@ Future<_Env> _launch(WidgetTester tester) async {
     FakePhotos(),
     FakeUploader(),
   );
-  final store = TokenStore(backend.kv, TelalakiApp.customer);
+  final store = TokenStore(backend.kv, HaqegnaApp.customer);
   await store.writeLanguage('en');
   await store.writeTokens(
     StoredTokens(
@@ -39,7 +39,7 @@ Future<_Env> _launch(WidgetTester tester) async {
       accessExpiresAt: DateTime.now().add(const Duration(minutes: 10)),
     ),
   );
-  final controller = backend.controller(TelalakiApp.customer);
+  final controller = backend.controller(HaqegnaApp.customer);
   await tester.pumpWidget(
     CustomerApp(
       config: _config,
@@ -149,7 +149,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('use-location')));
       await _enter(tester, find.byKey(const Key('address')), 'Bahir Dar');
       await _tap(tester, find.byKey(const Key('place-continue')));
-      expect(find.text('Telalaki is not yet available here.'), findsOneWidget);
+      expect(find.text('Haqegna is not yet available here.'), findsOneWidget);
       env.location.point = (9.0108, 38.7613);
       await _tap(tester, find.byKey(const Key('use-location')));
       await _enter(

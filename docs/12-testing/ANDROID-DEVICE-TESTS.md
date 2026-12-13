@@ -40,7 +40,7 @@ Build with `API_BASE_URL=http://127.0.0.1:8000` and `WS_URL=ws://127.0.0.1:8001`
 5. An admin to approve the driver (once per database):
 
        docker compose -f infra/docker/compose.yaml --env-file infra/docker/.env exec api \
-         python -m telalaki.entrypoints.admin_bootstrap --email you@example.com --name "Your Name"
+         python -m haqegna.entrypoints.admin_bootstrap --email you@example.com --name "Your Name"
 
    Open the printed invite link with the admin portal (`cd apps/admin_web && npm run dev`, http://localhost:3000). Set a password and an authenticator app.
 
@@ -65,22 +65,22 @@ Useful commands during the tests:
 
 | Purpose | Command |
 |---|---|
-| App logs | `adb logcat --pid=$(adb shell pidof -s et.telalaki.driver)` |
-| Running foreground services | `adb shell dumpsys activity services et.telalaki.driver \| grep -i "isForeground\|foregroundServiceType"` |
-| Kill the app as the system would | `adb shell am kill et.telalaki.driver` (in background) or `adb shell am force-stop et.telalaki.driver` |
+| App logs | `adb logcat --pid=$(adb shell pidof -s et.haqegna.driver)` |
+| Running foreground services | `adb shell dumpsys activity services et.haqegna.driver \| grep -i "isForeground\|foregroundServiceType"` |
+| Kill the app as the system would | `adb shell am kill et.haqegna.driver` (in background) or `adb shell am force-stop et.haqegna.driver` |
 | Network off/on | `adb shell svc wifi disable` / `enable` (and `svc data disable`) |
 | Simulate Doze | `adb shell dumpsys deviceidle force-idle` … `adb shell dumpsys deviceidle unforce` |
-| Battery optimisation state | `adb shell dumpsys deviceidle whitelist \| grep telalaki` |
+| Battery optimisation state | `adb shell dumpsys deviceidle whitelist \| grep haqegna` |
 | Positions received (computer) | `psql`: `select count(*), max(recorded_at) from trip_location_points where trip_id='<id>';` and `select recorded_at from driver_locations where driver_id='<driver user id>';` |
 | Duplicate check | `select status, count(*) from trip_status_history where trip_id='<id>' group by 1 order by 1;` (each status at most once) |
 
-(`psql`: `docker compose -f infra/docker/compose.yaml --env-file infra/docker/.env exec postgres psql -U postgres -d telalaki`)
+(`psql`: `docker compose -f infra/docker/compose.yaml --env-file infra/docker/.env exec postgres psql -U postgres -d haqegna`)
 
 ## 4. Accounts
 
-1. **Driver phone:** open Telalaki Driver, sign in with a test phone number (e.g. `+251 91 000 0001`), and take the code from Mailpit. Complete the profile, documents and vehicle (a **Pickup** accepts most test goods).
+1. **Driver phone:** open Haqegna Driver, sign in with a test phone number (e.g. `+251 91 000 0001`), and take the code from Mailpit. Complete the profile, documents and vehicle (a **Pickup** accepts most test goods).
 2. **Admin portal:** Drivers → the new driver → review and approve the documents, vehicle and driver.
-3. **Customer phone:** open Telalaki, sign in with another number and complete the profile.
+3. **Customer phone:** open Haqegna, sign in with another number and complete the profile.
 
 ## 5. Test cases
 
@@ -90,8 +90,8 @@ Expected results that fail are defects. "Evidence" is what to attach.
 |---|---|---|---|---|
 | DT-01 | Builds install and start | Install both profile APKs; open each | Splash, then language and sign-in screens; no crash | Screenshot |
 | DT-02 | Location consent | Driver: Go to work → switch online the first time | Dialog "Sharing your location" explains background sharing and battery settings. **Not now** → stays offline. **Agree** → system location prompt ("While using the app"); never "Allow all the time" | Screenshots of both dialogs |
-| DT-03 | Notification permission (Android 13+) | During DT-02 after agreeing | System prompt "Allow notifications". Allow → ongoing notification "Telalaki: you are online". Deny → app shows the notifications-off notice and still goes online | Screenshot of the notification and the notice |
-| DT-04 | Foreground service | While online: `dumpsys activity services` | A foreground service of type `location` for `et.telalaki.driver` | Command output |
+| DT-03 | Notification permission (Android 13+) | During DT-02 after agreeing | System prompt "Allow notifications". Allow → ongoing notification "Haqegna: you are online". Deny → app shows the notifications-off notice and still goes online | Screenshot of the notification and the notice |
+| DT-04 | Foreground service | While online: `dumpsys activity services` | A foreground service of type `location` for `et.haqegna.driver` | Command output |
 | DT-05 | Screen locked, online | Online, lock the screen for 10 min, phone still | `driver_locations.recorded_at` keeps advancing (every ≤ 10 s while moving; at least on each beat while still) | Query output at 0, 5, 10 min |
 | DT-06 | Doze | Online, screen off, `deviceidle force-idle` for 5 min, then `unforce` | Positions continue, possibly batched. After unforce, the queued positions arrive | Query output; logcat |
 | DT-07 | Active delivery tracking | Customer books (small furniture, Pickup) → driver accepts → drive or walk ≥ 300 m with the screen locked | `trip_location_points` grows for the trip; the customer app's map and public tracking link move | Query output; screen recording of the customer map |
@@ -100,11 +100,11 @@ Expected results that fail are defects. "Evidence" is what to attach.
 | DT-10 | Kill while offline, restart offline | Offline: Arrived at drop-off → force-stop → reopen offline → wait 1 min → network on | The step is still shown as saved after the restart; sent when the network returns | Query; screenshots |
 | DT-11 | Refused saved step | Offline at pickup: Arrived. In the admin portal cancel the trip. Network on | A red card "Not accepted…" with "Call support" and "Resolved with support". Nothing is applied | Screenshot; query |
 | DT-12 | Delivery code | Deliver with a wrong code, then the right one (from the customer app) | A wrong code shows the attempts left; the right one completes; cash confirmation and rating follow | Screenshots |
-| DT-13 | Battery optimisation (Samsung) | Settings → Apps → Telalaki Driver → Battery: test **Optimized** (default) and **Restricted** for DT-05 | Optimized: works. Restricted: record what happens (One UI may stop the service). The consent dialog text tells drivers to allow background use | Results for both settings |
-| DT-14 | Samsung "Sleeping apps" | Device care → Battery → Background usage limits: put Telalaki Driver in Sleeping apps, repeat DT-05 | Record the behaviour; expected degraded, documented as a device limitation | Result |
+| DT-13 | Battery optimisation (Samsung) | Settings → Apps → Haqegna Driver → Battery: test **Optimized** (default) and **Restricted** for DT-05 | Optimized: works. Restricted: record what happens (One UI may stop the service). The consent dialog text tells drivers to allow background use | Results for both settings |
+| DT-14 | Samsung "Sleeping apps" | Device care → Battery → Background usage limits: put Haqegna Driver in Sleeping apps, repeat DT-05 | Record the behaviour; expected degraded, documented as a device limitation | Result |
 | DT-15 | Auto-offline | Online, phone still, no touches for 32 min (screen may be on) | At 30 min "Still working?" prompt; without an answer, offline at ~32 min with the explanation | Screenshots |
 | DT-16 | Going offline stops tracking | Switch offline; wait 2 min | The notification disappears; `driver_locations.recorded_at` stops advancing | Query |
-| DT-17 | Permission revoked | While online: Settings → Location → deny for Telalaki Driver; return | The app shows the location problem; no crash. Re-allowing recovers | Screenshot |
+| DT-17 | Permission revoked | While online: Settings → Location → deny for Haqegna Driver; return | The app shows the location problem; no crash. Re-allowing recovers | Screenshot |
 | DT-18 | Earnings and wallet | After a cash trip: open Earnings, Wallet, Payouts | Totals match the trip; the wallet shows the commission owed; payout needs a method | Screenshots |
 | DT-19 | Customer app flow | Customer: book, see the price, track, cancel another booking | Works in English and Amharic; text not cut off at the largest font size (Settings → Font size max) | Screenshots in both languages |
 | DT-20 | Accessibility | TalkBack on: sign in, go online (driver); book (customer) | Every button has a spoken label; order is logical | Notes |
@@ -129,7 +129,7 @@ Expected results that fail are defects. "Evidence" is what to attach.
 | 2026-12-09 | 99c1e61 | A54 | DT-06 | inconclusive | `deviceidle force-idle` refused ("stopped at INACTIVE") with an active location service on USB; positions continued. Repeat unplugged, overnight |
 | 2026-12-09 | 99c1e61 | A54 | Offer and accept | pass | Offer reached the phone (10 s timer, earnings, distances, goods, cash); accepted; job screen complete |
 | 2026-12-09 | 99c1e61 | A54 | DT-08 | pass | With the API unreachable: "Start loading" → status Loading, "Saved – waiting for network", cancel and no-show hidden. Note: removing `adb reverse` alone does not cut an already-open connection; stop the API container (or the phone's network) instead |
-| 2026-12-09 | 99c1e61 | A54 | DT-10 | **fail → fixed (dd454fb)** | Saved step survived a force-stop and was sent once when the API returned (LOADING ×1 in `trip_status_history`). But reopened offline, the app stopped at "Can't connect to Telalaki" and the driver could not see the job until the network was back |
+| 2026-12-09 | 99c1e61 | A54 | DT-10 | **fail → fixed (dd454fb)** | Saved step survived a force-stop and was sent once when the API returned (LOADING ×1 in `trip_status_history`). But reopened offline, the app stopped at "Can't connect to Haqegna" and the driver could not see the job until the network was back |
 | 2026-12-09 | 99c1e61 | A54 | Outbox at start-up | **fail → fixed (dd454fb)** | The API log showed two event posts for one saved step after the restart: two parallel reads of the saved steps each added them. The server applied the step once (event ids); the phone stored them twice |
 | 2026-12-09 | dd454fb | A54 | DT-10 | pass | Signed in, job loaded once online. API container stopped, app force-stopped and reopened: home screen, then the job with its status and saved steps. The first start of a new install without any saved copy still shows "Can't connect" (correct: nothing to show). API back: job refreshes resumed within 15 s |
 | 2026-12-09 | 99c1e61 → dd454fb | A54 | DT-11 | pass, with a display defect **fixed (dd454fb)** | Steps taken on the phone while the cable was out (Picked up with photo, Arrived at drop-off, Delivered, 1.8 km from the drop-off) were sent in order: Picked up accepted (IN_TRANSIT), Arrived at drop-off refused by the drop-off location check (422), Delivered held behind it; red card with "Resolved with support". Nothing later applied. Defect: the title said "Delivered" while the trip was in transit; now shows the server's status ("Delivering") |

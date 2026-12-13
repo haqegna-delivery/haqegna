@@ -13,13 +13,13 @@ import httpx
 import pyotp
 from fastapi import FastAPI
 
-from telalaki.core.app_factory import build_app
-from telalaki.core.config import Settings
-from telalaki.core.security.breached_passwords import Sha1SetChecker
-from telalaki.core.security.field_encryption import LocalAesGcmEncryptor
-from telalaki.entrypoints.api import mount_admin
-from telalaki.integrations.email import EmailDeliveryError
-from telalaki.modules.admin.deps import AdminStatic
+from haqegna.core.app_factory import build_app
+from haqegna.core.config import Settings
+from haqegna.core.security.breached_passwords import Sha1SetChecker
+from haqegna.core.security.field_encryption import LocalAesGcmEncryptor
+from haqegna.entrypoints.api import mount_admin
+from haqegna.integrations.email import EmailDeliveryError
+from haqegna.modules.admin.deps import AdminStatic
 from tests.integration.auth_helpers import random_ip
 
 PASSWORD = "Correct-Horse-Battery-9"  # noqa: S105 - test fixture

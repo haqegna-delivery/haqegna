@@ -10,9 +10,9 @@ from dataclasses import dataclass
 import httpx
 import pytest
 
-from telalaki.modules.admin.deps import admin_service
-from telalaki.modules.admin.rbac import ROLES
-from telalaki.modules.admin.schemas import RoleGrantIn
+from haqegna.modules.admin.deps import admin_service
+from haqegna.modules.admin.rbac import ROLES
+from haqegna.modules.admin.schemas import RoleGrantIn
 from tests.integration.admin_helpers import PASSWORD, AdminEnv, make_admin_env
 
 pytestmark = pytest.mark.integration
@@ -493,7 +493,7 @@ async def test_non_super_admin_cannot_manage_admins(env: AdminEnv) -> None:
 
 
 async def test_bootstrap_refuses_when_super_admin_exists(env: AdminEnv) -> None:
-    from telalaki.entrypoints.admin_bootstrap import bootstrap
+    from haqegna.entrypoints.admin_bootstrap import bootstrap
 
     async with env.client() as c:
         await _enrol(env, c)

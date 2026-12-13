@@ -7,7 +7,7 @@
 | Date | 2026-12-05 |
 | Status | Approved — development baseline |
 | Owner | Mobile Application Architect / UI/UX Designer |
-| App | **Telalaki Driver** · Android package `et.telalaki.driver` (A-01) · Flutter |
+| App | **Haqegna Driver** · Android package `et.haqegna.driver` (A-01) · Flutter |
 | Related | DOC-05 (FR-DRV), DOC-10, DOC-14, DOC-15, DOC-16, `diagrams/driver-journey.md` |
 
 ## Table of contents
@@ -68,7 +68,7 @@ Fields: full name (as on ID), date of birth (date picker; age ≥ 21 [BASELINE])
 For each document: type selector, capture front/back with document frame overlay and glare/blur check (Laplacian variance threshold on device; warn if blurry), document number, expiry date (licence), licence class (select). Upload progress per file; resumable.
 
 ### DS-08 Vehicle details
-Category (cards with illustration and capacity guidance: motorcycle, car, SUV/station wagon, cargo three-wheeler, pickup; trucks when active), make (list + other), model, year, colour (list), plate: region (list), code, number; load capacity kg; **measured cargo space L/W/H cm (mandatory)** with a class-specific measuring guide (carrier box inside; trunk with rear seat as used for deliveries; cabin with seats folded; bed length × width and safe load height); weather protection (closed box / cover); owner is me? (if no: owner name + authorisation letter in DS-09). Values above the category maximum are rejected with an explanation. **Telalaki jobs are goods only — never passengers** (shown in the driver terms).
+Category (cards with illustration and capacity guidance: motorcycle, car, SUV/station wagon, cargo three-wheeler, pickup; trucks when active), make (list + other), model, year, colour (list), plate: region (list), code, number; load capacity kg; **measured cargo space L/W/H cm (mandatory)** with a class-specific measuring guide (carrier box inside; trunk with rear seat as used for deliveries; cabin with seats folded; bed length × width and safe load height); weather protection (closed box / cover); owner is me? (if no: owner name + authorisation letter in DS-09). Values above the category maximum are rejected with an explanation. **Haqegna jobs are goods only — never passengers** (shown in the driver terms).
 
 ### DS-09 Vehicle documents & photos
 Documents and photos **required for the vehicle class** (from API-015, DOC-15 §2): e.g. libre, insurance (expiry required), inspection certificate (expiry required), owner authorisation (conditional). Photos with silhouette guides: FRONT and BACK always (plate visible); LEFT, RIGHT for cars, three-wheelers, pickups and trucks; CARGO_AREA (three-wheeler, pickup, trucks), TRUNK and INTERIOR_SEATS_FOLDED (car, SUV/wagon) or CARRIER_BOX (motorcycle). The verification officer checks the photos against the measured cargo space.
@@ -82,7 +82,7 @@ States: PENDING_REVIEW ("We review within 48 hours"), CHANGES_REQUESTED (list re
 ### DS-13 Home
 - Large **Go online / Go offline** toggle; when blocked show reason chips with action: "Document expired → Renew", "Wallet below limit → Top up", "Vehicle not approved".
 - Today: trips, earnings, online time. Map with own position and (optional, later) demand hints.
-- While online: persistent Android notification "Telalaki Driver — online"; connection indicator (green WS / amber push-only / red offline).
+- While online: persistent Android notification "Haqegna Driver — online"; connection indicator (green WS / amber push-only / red offline).
 
 ### DS-14 Job offer
 Full-screen, high-priority alert sound + vibration, shown over lock screen (full-screen intent permission where granted). Content: **net earning** (large), pickup distance & ETA, trip distance, pickup area → drop-off area (no exact address before accept), **service type**, item summary (pieces, total weight, largest item L×W×H, heaviest piece, handling icons: fragile/upright/keep dry/two-person lift), helpers, photos (thumbnails), order reference (if any), payment method (cash/digital), "Larger vehicle — booked price" badge for a category upgrade, countdown ring 20 s. Offers are only sent for goods that fit the driver's registered vehicle. Buttons: **Accept** (large, green), Decline (secondary, optional reason). If another driver took it: "Offer no longer available".
@@ -108,7 +108,7 @@ Shows amount to collect (`T`, large), "I received ETB X" button; "Different amou
 Period selector; totals: gross fares, commission, promo compensation, adjustments, net; per-trip list with breakdown modal; clear explanation of how commission is calculated.
 
 ### DS-24 Wallet
-Balance (green positive = Telalaki owes you; red negative = you owe Telalaki), warning/blocking thresholds, statement entries (date, type, trip ref, amount), **Top up** (amount presets; Chapa checkout), payable vs held amounts.
+Balance (green positive = Haqegna owes you; red negative = you owe Haqegna), warning/blocking thresholds, statement entries (date, type, trip ref, amount), **Top up** (amount presets; Chapa checkout), payable vs held amounts.
 
 ### DS-25 Payouts
 Methods (bank / telebirr / CBE Birr / M-PESA — availability per provider), add method requires OTP; 24 h cooling notice; request payout (min amount); history with status.

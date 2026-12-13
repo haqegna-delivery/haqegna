@@ -17,10 +17,10 @@
 ---
 
 ## 1. Summary
-Telalaki is repositioned from a truck-oriented cargo-transport platform into an **on-demand, multi-vehicle goods delivery and transportation marketplace**. It moves anything from a single document to furniture, for individuals and businesses, with the vehicle that fits the goods. Motorcycles to medium trucks are covered, and ordinary passenger cars can deliver goods that fit safely inside them.
+Haqegna is repositioned from a truck-oriented cargo-transport platform into an **on-demand, multi-vehicle goods delivery and transportation marketplace**. It moves anything from a single document to furniture, for individuals and businesses, with the vehicle that fits the goods. Motorcycles to medium trucks are covered, and ordinary passenger cars can deliver goods that fit safely inside them.
 
-> **Objective:** Telalaki connects people and businesses with the right vehicle to move their goods from any pickup location to any destination.
-> Telalaki is a goods transportation and delivery platform. It is **not** a passenger ride-hailing platform: no passenger is ever transported.
+> **Objective:** Haqegna connects people and businesses with the right vehicle to move their goods from any pickup location to any destination.
+> Haqegna is a goods transportation and delivery platform. It is **not** a passenger ride-hailing platform: no passenger is ever transported.
 
 Most of the approved architecture is **unchanged**:
 - modular monolith, trip state machine (13 statuses)
@@ -199,7 +199,7 @@ FARE (F)           = transport_fare + handling_fees + helpers_fee + floor_carry_
 This enforces "never treat placeholder prices as production prices".
 1. A new label, **[PLACEHOLDER — NOT FOR PRODUCTION]**, applies to every fare, fee, capacity and timing value introduced or changed by this CR. **All fare values in DOC-16 §15 are reclassified from [BASELINE] to [PLACEHOLDER]**, as the Owner requested.
 2. `price_rule_sets` gains `is_placeholder BOOLEAN NOT NULL DEFAULT TRUE`. Seed migrations only create placeholder rule sets.
-3. **Enforced in code:** when `TELALAKI_ENV=production`, the system **refuses to activate** a placeholder rule set and **refuses to issue quotes** if the active set for the city is a placeholder (`PRICING_NOT_APPROVED`, 503). Admin shows a red "Placeholder prices — not for production" banner in all other environments, and receipts outside production carry a "TEST" watermark.
+3. **Enforced in code:** when `HAQEGNA_ENV=production`, the system **refuses to activate** a placeholder rule set and **refuses to issue quotes** if the active set for the city is a placeholder (`PRICING_NOT_APPROVED`, 503). Admin shows a red "Placeholder prices — not for production" banner in all other environments, and receipts outside production carry a "TEST" watermark.
 4. Real prices enter only as a new rule set with `is_placeholder = false`, through the existing maker-checker publish flow, with the Owner's approval recorded in the audit log.
 5. **Commission rate (15 %) and service fee (0):** kept as approved in D-09 unless the Owner decides otherwise (§15).
 
@@ -294,7 +294,7 @@ Every listed document is updated to **v1.2.0** after approval. Documents not lis
 | DOC-17 Integrations | §2 | Routes `TWO_WHEELER` mode [TO VERIFY] |
 | DOC-18 Security | §11 legal | Q-17, Q-18 |
 | DOC-19 + test plans | DOC-19 §7; TEST-CASES-PLATFORM (TC-MCH, new TC-FIT, TC-PRC); TEST-PLAN-CUSTOMER/DRIVER/ADMIN | Fit-rule table tests, placeholder-guard tests, multi-item quote tests, class-specific onboarding tests |
-| DOC-20 DevOps | §7 | `TELALAKI_ENV` drives the placeholder guard (documented) |
+| DOC-20 DevOps | §7 | `HAQEGNA_ENV` drives the placeholder guard (documented) |
 | DOC-21 Roadmap | §3, §4 | Added scope and effort (§13 below) |
 | DOC-22 Risks | Register | R-LEG-05, R-LEG-06, R-BUS-06, R-OPS-03 (§14) |
 | DOC-23/24/25 Manuals | Ops procedures, user manuals, admin manual | Service types, vehicle classes, fit mismatches at pickup, placeholder pricing procedure |

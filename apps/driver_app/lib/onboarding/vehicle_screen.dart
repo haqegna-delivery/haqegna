@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'models.dart';
@@ -226,7 +226,7 @@ class _VehicleState extends ConsumerState<VehicleScreen> {
     final language = Localizations.localeOf(context).languageCode;
     final categories = _categories;
     final locked = _vehicle != null && !_vehicle!.editable;
-    const gap = SizedBox(height: TelalakiSpacing.md);
+    const gap = SizedBox(height: HaqegnaSpacing.md);
     InputDecoration deco(String label, String field, {String? suffix}) =>
         InputDecoration(
           labelText: label,
@@ -261,7 +261,7 @@ class _VehicleState extends ConsumerState<VehicleScreen> {
                       ),
               )
             : ListView(
-                padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+                padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
                 children: [
                   Text(l10n.goodsOnlyNotice, style: text.bodyMedium),
                   if (locked) ...[
@@ -321,7 +321,7 @@ class _VehicleState extends ConsumerState<VehicleScreen> {
                   ),
                   gap,
                   Text(l10n.plate, style: text.titleMedium),
-                  const SizedBox(height: TelalakiSpacing.sm),
+                  const SizedBox(height: HaqegnaSpacing.sm),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -336,7 +336,7 @@ class _VehicleState extends ConsumerState<VehicleScreen> {
                           decoration: deco(l10n.plateRegion, 'plate_region'),
                         ),
                       ),
-                      const SizedBox(width: TelalakiSpacing.sm),
+                      const SizedBox(width: HaqegnaSpacing.sm),
                       SizedBox(
                         width: 80,
                         child: number(
@@ -347,7 +347,7 @@ class _VehicleState extends ConsumerState<VehicleScreen> {
                           '',
                         ),
                       ),
-                      const SizedBox(width: TelalakiSpacing.sm),
+                      const SizedBox(width: HaqegnaSpacing.sm),
                       Expanded(
                         child: TextField(
                           key: const Key('plate-number'),
@@ -376,7 +376,7 @@ class _VehicleState extends ConsumerState<VehicleScreen> {
                       enabled: !locked,
                       decoration: deco(l10n.ownerName, 'owner_name'),
                     ),
-                    const SizedBox(height: TelalakiSpacing.sm),
+                    const SizedBox(height: HaqegnaSpacing.sm),
                     Text(l10n.ownerAuthorisationNeeded, style: text.bodySmall),
                   ],
                   gap,
@@ -384,7 +384,7 @@ class _VehicleState extends ConsumerState<VehicleScreen> {
                   if (_selected != null)
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                        vertical: TelalakiSpacing.sm,
+                        vertical: HaqegnaSpacing.sm,
                       ),
                       child: Text(
                         _guide(l10n, _selected!),
@@ -426,7 +426,7 @@ class _VehicleState extends ConsumerState<VehicleScreen> {
                         : (v) => setState(() => _cover = v),
                   ),
                   ErrorMessage(_error),
-                  const SizedBox(height: TelalakiSpacing.lg),
+                  const SizedBox(height: HaqegnaSpacing.lg),
                   PrimaryButton(
                     key: const Key('save-vehicle'),
                     label: l10n.save,

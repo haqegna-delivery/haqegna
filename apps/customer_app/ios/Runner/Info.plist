@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Telalaki uses the camera for photos of the goods you send. / ተላላኪ የሚላኩ እቃዎችን ፎቶ ለማንሳት ካሜራውን ይጠቀማል።</string>
+	<string>Haqegna uses the camera for photos of the goods you send. / ሀቀኛ የሚላኩ እቃዎችን ፎቶ ለማንሳት ካሜራውን ይጠቀማል።</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Telalaki lets you choose photos of the goods you send. / ተላላኪ የሚላኩ እቃዎችን ፎቶ እንዲመርጡ ያስችላል።</string>
+	<string>Haqegna lets you choose photos of the goods you send. / ሀቀኛ የሚላኩ እቃዎችን ፎቶ እንዲመርጡ ያስችላል።</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Telalaki uses your location to set the pickup or drop-off point. / ተላላኪ የመጫኛ ወይም የማውረጃ ቦታን ለማዘጋጀት አካባቢዎን ይጠቀማል።</string>
+	<string>Haqegna uses your location to set the pickup or drop-off point. / ሀቀኛ የመጫኛ ወይም የማውረጃ ቦታን ለማዘጋጀት አካባቢዎን ይጠቀማል።</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Telalaki</string>
+	<string>Haqegna</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -21,7 +21,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Telalaki</string>
+	<string>Haqegna</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

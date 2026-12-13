@@ -7,7 +7,7 @@ Version 1.1.0 · 2026-12-05 · Owner: UI/UX Designer · Related: DOC-11, DOC-15
 journey
     title Customer journey — first booking
     section Discover & join
-      Hears about Telalaki at Merkato: 3: Customer
+      Hears about Haqegna at Merkato: 3: Customer
       Installs app, chooses Amharic: 4: Customer
       Phone + OTP login: 4: Customer
     section Book

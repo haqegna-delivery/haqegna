@@ -1,5 +1,5 @@
 -- =====================================================================
--- Telalaki — Reference Database Schema (DOC-09 companion)
+-- Haqegna — Reference Database Schema (DOC-09 companion)
 -- Version 1.2.0 · 2026-12-05 · PostgreSQL 16 + PostGIS 3.4
 -- v1.2.0 (CR-001): service types, multi-item goods, vehicle classes and
 -- fit matrix, extended price rules, fee catalogue, placeholder guard.

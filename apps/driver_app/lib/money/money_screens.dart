@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../work/work_api.dart';
@@ -209,7 +209,7 @@ class _EarningsState extends State<EarningsScreen> {
       context: context,
       builder: (context) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+          padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,7 +225,7 @@ class _EarningsState extends State<EarningsScreen> {
                 _Row(l10n.adjustments, formatEtb(t.adjustments)),
               _Row(l10n.net, formatEtb(t.net), bold: true),
               if (t.paymentMethod == 'CASH') ...[
-                const SizedBox(height: TelalakiSpacing.sm),
+                const SizedBox(height: HaqegnaSpacing.sm),
                 Text(l10n.cashTripNote),
               ],
             ],
@@ -243,7 +243,7 @@ class _EarningsState extends State<EarningsScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(TelalakiSpacing.sm),
+            padding: const EdgeInsets.all(HaqegnaSpacing.sm),
             child: SegmentedButton<String>(
               segments: [
                 ButtonSegment(value: 'today', label: Text(l10n.periodToday)),
@@ -266,12 +266,12 @@ class _EarningsState extends State<EarningsScreen> {
               load: (api) =>
                   api.earnings(_period, from: _range?.start, to: _range?.end),
               builder: (context, e, _) => ListView(
-                padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+                padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
                 children: [
                   Text(
                     '${_day(context, e.from)} – ${_day(context, e.to)} · ${l10n.tripsCount(e.trips)}',
                   ),
-                  const SizedBox(height: TelalakiSpacing.sm),
+                  const SizedBox(height: HaqegnaSpacing.sm),
                   _Row(l10n.grossFares, formatEtb(e.gross)),
                   _Row(l10n.commission, '− ${formatEtb(e.commission)}'),
                   _Row(l10n.promoCompensation, formatEtb(e.promo)),
@@ -283,7 +283,7 @@ class _EarningsState extends State<EarningsScreen> {
                     valueKey: const Key('earnings-net'),
                   ),
                   _Row(l10n.cashCollected, formatEtb(e.cash)),
-                  const SizedBox(height: TelalakiSpacing.sm),
+                  const SizedBox(height: HaqegnaSpacing.sm),
                   Text(
                     l10n.commissionExplained,
                     style: Theme.of(context).textTheme.bodySmall,
@@ -322,29 +322,29 @@ class WalletScreen extends StatelessWidget {
         builder: (context, w, _) {
           final owed = w.balance >= 0;
           return ListView(
-            padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+            padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
             children: [
               Text(
                 formatEtb(w.balance),
                 key: const Key('wallet-balance'),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: owed ? TelalakiColors.success : TelalakiColors.error,
+                  color: owed ? HaqegnaColors.success : HaqegnaColors.error,
                 ),
               ),
               Text(owed ? l10n.walletOwedToYou : l10n.walletYouOwe),
               if (w.state != 'OK')
                 Padding(
-                  padding: const EdgeInsets.only(top: TelalakiSpacing.sm),
+                  padding: const EdgeInsets.only(top: HaqegnaSpacing.sm),
                   child: ErrorMessage(
                     w.state == 'BLOCKED'
                         ? l10n.walletBlocked
                         : l10n.walletWarning,
                   ),
                 ),
-              const SizedBox(height: TelalakiSpacing.sm),
+              const SizedBox(height: HaqegnaSpacing.sm),
               _Row(l10n.warningLimit, formatEtb(w.warningLimit)),
               _Row(l10n.blockingLimit, formatEtb(w.blockingLimit)),
-              const SizedBox(height: TelalakiSpacing.md),
+              const SizedBox(height: HaqegnaSpacing.md),
               OutlinedButton(
                 key: const Key('top-up'),
                 onPressed: null,
@@ -419,8 +419,8 @@ class _StatementState extends ConsumerState<_Statement> {
               '${e.amount > 0 ? '+' : ''}${formatEtb(e.amount)}',
               style: TextStyle(
                 color: e.amount >= 0
-                    ? TelalakiColors.success
-                    : TelalakiColors.error,
+                    ? HaqegnaColors.success
+                    : HaqegnaColors.error,
               ),
             ),
           ),
@@ -534,7 +534,7 @@ class _PayoutsState extends ConsumerState<PayoutsScreen> {
         builder: (context, data, _) {
           final (p, methods) = data;
           return ListView(
-            padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+            padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
             children: [
               _Row(
                 l10n.payable,
@@ -546,21 +546,21 @@ class _PayoutsState extends ConsumerState<PayoutsScreen> {
               _Row(l10n.minimumPayout, formatEtb(p.minimum)),
               if (!p.canRequest)
                 Padding(
-                  padding: const EdgeInsets.only(top: TelalakiSpacing.sm),
+                  padding: const EdgeInsets.only(top: HaqegnaSpacing.sm),
                   child: Text(
                     _whyNot(l10n, p),
                     key: const Key('payout-why-not'),
                   ),
                 ),
               if (_error != null) ErrorMessage(_error!),
-              const SizedBox(height: TelalakiSpacing.sm),
+              const SizedBox(height: HaqegnaSpacing.sm),
               PrimaryButton(
                 key: const Key('request-payout'),
                 label: l10n.requestPayout,
                 busy: _busy,
                 onPressed: p.canRequest ? () => _request(p) : null,
               ),
-              const Divider(height: TelalakiSpacing.xl),
+              const Divider(height: HaqegnaSpacing.xl),
               Text(
                 l10n.payoutMethods,
                 style: Theme.of(context).textTheme.titleSmall,
@@ -598,7 +598,7 @@ class _PayoutsState extends ConsumerState<PayoutsScreen> {
                 icon: const Icon(Icons.add),
                 label: Text(l10n.addMethod),
               ),
-              const Divider(height: TelalakiSpacing.xl),
+              const Divider(height: HaqegnaSpacing.xl),
               Text(
                 l10n.payoutHistory,
                 style: Theme.of(context).textTheme.titleSmall,
@@ -681,7 +681,7 @@ class _AddMethodState extends ConsumerState<AddPayoutMethodScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.addMethod)),
       body: ListView(
-        padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
           DropdownButtonFormField<String>(
             key: const Key('method-type'),
@@ -738,7 +738,7 @@ class _AddMethodState extends ConsumerState<AddPayoutMethodScreen> {
             l10n.coolingNotice,
             style: Theme.of(context).textTheme.bodySmall,
           ),
-          const SizedBox(height: TelalakiSpacing.md),
+          const SizedBox(height: HaqegnaSpacing.md),
           if (_challenge == null)
             PrimaryButton(
               key: const Key('send-method-code'),
@@ -850,10 +850,10 @@ class _JobsState extends ConsumerState<JobsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.jobsTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
           Wrap(
-            spacing: TelalakiSpacing.sm,
+            spacing: HaqegnaSpacing.sm,
             children: [
               for (final (value, label) in [
                 (null, l10n.filterAll),
@@ -903,7 +903,7 @@ class PerformanceScreen extends StatelessWidget {
       body: _Load<Performance>(
         load: (api) => api.performance(),
         builder: (context, p, _) => ListView(
-          padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+          padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
           children: [
             _Row(
               l10n.ratingLast50,
@@ -923,10 +923,10 @@ class PerformanceScreen extends StatelessWidget {
             _Row(l10n.cancellationRate, _pct(p.cancellation)),
             _Row(l10n.tripsCompleted, '${p.completed}'),
             if (p.flags.isNotEmpty) ...[
-              const SizedBox(height: TelalakiSpacing.md),
+              const SizedBox(height: HaqegnaSpacing.md),
               for (final f in p.flags) ErrorMessage(_flag(l10n, f)),
             ],
-            const SizedBox(height: TelalakiSpacing.md),
+            const SizedBox(height: HaqegnaSpacing.md),
             Text(
               l10n.performanceExplained,
               style: Theme.of(context).textTheme.bodySmall,

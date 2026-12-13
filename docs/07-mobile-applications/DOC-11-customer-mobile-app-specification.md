@@ -7,7 +7,7 @@
 | Date | 2026-12-05 |
 | Status | Approved — development baseline |
 | Owner | Mobile Application Architect / UI/UX Designer |
-| App | **Telalaki** · Android package `et.telalaki.customer` (A-01) · Flutter |
+| App | **Haqegna** · Android package `et.haqegna.customer` (A-01) · Flutter |
 | Related | DOC-05 (FR-CUS), DOC-10 (API), DOC-14 (design system), DOC-15, `diagrams/customer-journey.md` |
 
 ## Table of contents
@@ -20,7 +20,7 @@ All customer-facing functions FR-AUTH-01…10 and FR-CUS-01…30 (except FR-CUS-
 - **Unauthenticated stack:** Splash → Language → Phone → OTP → Profile setup.
 - **Main (bottom navigation, 3 tabs):** **Home** (map + booking) · **Trips** (active + history) · **Account**.
 - An **active trip** replaces Home content with the tracking view and shows a persistent mini-bar on other tabs.
-- Deep links: `telalaki://trips/{id}`, `telalaki://payments/return?payment_id=…`, `https://track.telalaki.et/…` (opens public page, not the app).
+- Deep links: `haqegna://trips/{id}`, `haqegna://payments/return?payment_id=…`, `https://track.haqegna.et/…` (opens public page, not the app).
 
 ## 3. Screen inventory
 | ID | Screen | FR |
@@ -84,7 +84,7 @@ Fields: full name (required, 2–100, Latin/Ethiopic), email (optional), checkbo
 - Tabs/sections: Search (autocomplete via API-018 with session token, results ≤ 5, recent searches), Pin on map (draggable centre pin, reverse-geocoded label, "Confirm this location"), Saved places.
 - Landmark note field (≤ 200 chars, baseline "e.g. blue gate behind the church").
 - Pickup contact (defaults to customer) editable.
-- Validation: inside service area (API-017) else inline error "Telalaki is not yet available here".
+- Validation: inside service area (API-017) else inline error "Haqegna is not yet available here".
 
 ### CS-08 Goods (item list)
 The screen is a list of **item lines** (1–20) with an "Add item" button. It opens with the service type's default cargo category and preset, e.g. Express → one "Envelope" line. Totals (pieces, approximate weight) are shown at the bottom.
@@ -170,7 +170,7 @@ Lists unpaid trips/fees with amounts and "Pay now"; blocks booking until cleared
 Force update (store link), maintenance (message from app-config), suspended (reason + support call), outside service area (map of coverage).
 
 ## 5. Receipt layout (PDF, en/am)
-Header: Telalaki legal name, address, TIN (Q-01, Q-04), receipt number = trip reference, issue date. Body: pickup/drop-off, date-time, service type, order reference (if any), item summary (pieces and descriptions), vehicle category, driver name & plate, fare breakdown lines (incl. handling, helpers, floor carry and approved fees), discount, service fee, **VAT line if enabled** (DOC-16 §12), total, payment method & provider reference. Footer: support contacts, "This receipt was generated electronically". Fiscal-receipt requirements to be confirmed with tax advisor (Q-04).
+Header: Haqegna legal name, address, TIN (Q-01, Q-04), receipt number = trip reference, issue date. Body: pickup/drop-off, date-time, service type, order reference (if any), item summary (pieces and descriptions), vehicle category, driver name & plate, fare breakdown lines (incl. handling, helpers, floor carry and approved fees), discount, service fee, **VAT line if enabled** (DOC-16 §12), total, payment method & provider reference. Footer: support contacts, "This receipt was generated electronically". Fiscal-receipt requirements to be confirmed with tax advisor (Q-04).
 
 ## 6. Notifications (customer)
 | Event code | Push | SMS | Inbox |
@@ -202,15 +202,15 @@ Receiver (SMS only): `receiver.trip_assigned` (tracking link + code), `receiver.
 | Contacts | Only when "pick from contacts" tapped | Manual entry |
 
 ## 9. Technical notes
-- Shared `telalaki_core` & `telalaki_ui` packages; Riverpod providers per feature; go_router guarded routes.
+- Shared `haqegna_core` & `haqegna_ui` packages; Riverpod providers per feature; go_router guarded routes.
 - Map: `google_maps_flutter`; marker interpolation for smooth driver movement.
 - Realtime: WS subscription to `trip:{id}` while trip view open; REST polling fallback every 10 s if WS down.
 - Analytics events per DOC-03 §7 sent to backend in batches.
 - App size budget NFR-PERF-08; Amharic font bundled (Noto Sans Ethiopic subset).
 
 ## 10. Appendix — Public tracking page (PW-01, `public-web`)
-Opened from the receiver SMS link `https://track.telalaki.et/t/{token}` (no login, mobile-first, en/am auto-detected with switch).
-Shows: trip status, live vehicle position on map (WS `trip.location` via public token), ETA, driver first name, vehicle make/colour/**plate**, Telalaki support number, instruction "Give the 4-digit code only after checking your goods". Does **not** show customer name/phone, cargo value or addresses beyond the drop-off map point. After delivery: "Delivered at hh:mm" with delivery photo thumbnail until the link expires, 1 h after the trip ends (then "This link has expired"). The customer keeps the proof of delivery in the app (FR-CUS-20). States: loading, expired, invalid, error. Data: API-055 (FR-CUS-29/30).
+Opened from the receiver SMS link `https://track.haqegna.et/t/{token}` (no login, mobile-first, en/am auto-detected with switch).
+Shows: trip status, live vehicle position on map (WS `trip.location` via public token), ETA, driver first name, vehicle make/colour/**plate**, Haqegna support number, instruction "Give the 4-digit code only after checking your goods". Does **not** show customer name/phone, cargo value or addresses beyond the drop-off map point. After delivery: "Delivered at hh:mm" with delivery photo thumbnail until the link expires, 1 h after the trip ends (then "This link has expired"). The customer keeps the proof of delivery in the app (FR-CUS-20). States: loading, expired, invalid, error. Data: API-055 (FR-CUS-29/30).
 
 ## 11. Acceptance criteria
 1. All CS screens implemented in en and am with all four states.

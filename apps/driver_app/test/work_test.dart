@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_driver/main.dart';
-import 'package:telalaki_driver/onboarding/capture.dart';
-import 'package:telalaki_driver/onboarding/onboarding_api.dart';
-import 'package:telalaki_driver/work/job_screen.dart' show jobRefresh;
-import 'package:telalaki_driver/work/location.dart';
-import 'package:telalaki_driver/work/outbox.dart';
-import 'package:telalaki_driver/work/work_api.dart';
-import 'package:telalaki_driver/work/work_screen.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_driver/main.dart';
+import 'package:haqegna_driver/onboarding/capture.dart';
+import 'package:haqegna_driver/onboarding/onboarding_api.dart';
+import 'package:haqegna_driver/work/job_screen.dart' show jobRefresh;
+import 'package:haqegna_driver/work/location.dart';
+import 'package:haqegna_driver/work/outbox.dart';
+import 'package:haqegna_driver/work/work_api.dart';
+import 'package:haqegna_driver/work/work_screen.dart';
 
 import 'onboarding_fake.dart';
 import 'work_fake.dart';
@@ -45,7 +45,7 @@ Future<_Env> _launch(WidgetTester tester, {bool consented = true}) async {
     FakeCamera(),
   );
   env.backend = backend;
-  final store = TokenStore(backend.kv, TelalakiApp.driver);
+  final store = TokenStore(backend.kv, HaqegnaApp.driver);
   await store.writeLanguage('en');
   if (consented) await store.writeSetting('location_consent', 'v1');
   await store.writeTokens(
@@ -65,7 +65,7 @@ Future<void> _start(
   _Env env, {
   bool openWork = true,
 }) async {
-  final controller = env.backend.controller(TelalakiApp.driver);
+  final controller = env.backend.controller(HaqegnaApp.driver);
   final onboarding = env.onboarding;
   await tester.pumpWidget(
     DriverApp(
@@ -196,7 +196,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('online')));
       expect(env.work.online, isFalse);
       expect(
-        find.text('Your wallet balance is blocked. Settle it with Telalaki.'),
+        find.text('Your wallet balance is blocked. Settle it with Haqegna.'),
         findsOneWidget,
       );
       env.work.ineligible = const [];
@@ -496,7 +496,7 @@ void main() {
   });
 
   // A54, 2026-12-09: reopened without a network, the app stopped at "Can't
-  // connect to Telalaki" and the driver could not reach the open job.
+  // connect to Haqegna" and the driver could not reach the open job.
   testWidgets(
     'reopened with no network: the open job and saved steps are there',
     (tester) async {
@@ -513,7 +513,7 @@ void main() {
       env.backend.offline = true;
       await _start(tester, env);
       await _settle(tester);
-      expect(find.text("Can't connect to Telalaki"), findsNothing);
+      expect(find.text("Can't connect to Haqegna"), findsNothing);
       expect(await _status(tester), 'Loading');
       expect(env.outbox.saved, hasLength(saved.length));
       expect(env.work.events, isEmpty);
@@ -547,7 +547,7 @@ void main() {
     expect(find.byKey(const Key('logout-unsent')), findsNothing);
     await _tap(tester, find.byKey(const Key('logout-stay')));
     expect(find.byTooltip('Log out'), findsOneWidget);
-    final store = TokenStore(env.backend.kv, TelalakiApp.driver);
+    final store = TokenStore(env.backend.kv, HaqegnaApp.driver);
     expect(await tester.runAsync(store.readTokens), isNotNull);
 
     await _tap(tester, find.byTooltip('Log out'));
@@ -574,7 +574,7 @@ void main() {
     expect(find.byKey(const Key('logout-open-job')), findsOneWidget);
     expect(find.textContaining('1 step taken offline'), findsOneWidget);
     await _tap(tester, find.byKey(const Key('logout-stay')));
-    final store = TokenStore(env.backend.kv, TelalakiApp.driver);
+    final store = TokenStore(env.backend.kv, HaqegnaApp.driver);
     expect(await tester.runAsync(store.readTokens), isNotNull);
     expect(env.outbox.saved, hasLength(1));
     await _close(tester);
@@ -620,7 +620,7 @@ void main() {
     expect(await _status(tester), isNotNull, reason: 'the job is open');
     expect(env.work.online, isTrue);
     expect(env.tracker.starts, starts + 1);
-    expect(env.tracker.notice!.title, 'Telalaki: you are online');
+    expect(env.tracker.notice!.title, 'Haqegna: you are online');
     final sent = env.work.pings.length;
     env.tracker.emit(9.0104, 38.7104);
     await tester.pump(workTick);
@@ -711,7 +711,7 @@ void main() {
     expect(env.work.online, isTrue);
     expect(env.notifications.asked, 1);
     expect(find.byKey(const Key('work-notice')), findsOneWidget);
-    expect(env.tracker.notice!.title, 'Telalaki: you are online');
+    expect(env.tracker.notice!.title, 'Haqegna: you are online');
 
     // Positions from the service are batched on each beat.
     final before = env.work.batches;

@@ -1,6 +1,6 @@
 """DOC-16 §7 cancellation fee arithmetic."""
 
-from telalaki.modules.pricing.cancellation import (
+from haqegna.modules.pricing.cancellation import (
     AFTER_ARRIVAL,
     AFTER_GRACE,
     NO_SHOW,

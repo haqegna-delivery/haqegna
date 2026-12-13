@@ -8,9 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import 'l10n/app_localizations.dart';
 import 'onboarding/hub_screen.dart';
@@ -22,7 +22,7 @@ Future<void> main() async {
   final config = AppConfig.fromEnvironment();
   final controller = await createAuthController(
     config: config,
-    app: TelalakiApp.driver,
+    app: HaqegnaApp.driver,
   );
   unawaited(controller.start());
   // Job steps saved offline survive restarts (DOC-12 §8).
@@ -61,7 +61,7 @@ class DriverApp extends StatefulWidget {
 class _DriverAppState extends State<DriverApp> {
   late final GoRouter _router = buildAuthRouter(
     controller: widget.controller,
-    appName: 'ተላላኪ ሹፌር · Telalaki Driver',
+    appName: 'ሀቀኛ ሹፌር · Haqegna Driver',
     profile: (_) => const DriverProfileScreen(),
     home: (_) => const OnboardingHubScreen(),
   );
@@ -85,8 +85,8 @@ class _DriverAppState extends State<DriverApp> {
           final chosen = widget.controller.language;
           return MaterialApp.router(
             onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-            theme: TelalakiTheme.light(),
-            darkTheme: TelalakiTheme.dark(),
+            theme: HaqegnaTheme.light(),
+            darkTheme: HaqegnaTheme.dark(),
             locale: widget.locale ?? (chosen == null ? null : Locale(chosen)),
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: const [

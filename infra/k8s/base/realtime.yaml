@@ -20,12 +20,12 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: realtime
-          image: telalaki-backend
+          image: haqegna-backend
           env:
-            - {name: TELALAKI_PROCESS, value: realtime}
+            - {name: HAQEGNA_PROCESS, value: realtime}
           envFrom:
-            - configMapRef: {name: telalaki-config}
-            - secretRef: {name: telalaki-app-secrets}
+            - configMapRef: {name: haqegna-config}
+            - secretRef: {name: haqegna-app-secrets}
           ports:
             - {name: http, containerPort: 8001}
             - {name: metrics, containerPort: 9100}

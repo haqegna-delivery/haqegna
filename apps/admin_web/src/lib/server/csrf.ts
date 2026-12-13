@@ -5,7 +5,7 @@ import type { NextRequest } from "next/server";
 import type { Problem } from "@/lib/shared/problem";
 
 /** Header every BFF call from the portal's own scripts carries (DOC-18 §5). */
-export const CSRF_HEADER = "x-telalaki-csrf";
+export const CSRF_HEADER = "x-haqegna-csrf";
 
 /**
  * State-changing BFF routes require the custom header and a same-origin request

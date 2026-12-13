@@ -19,8 +19,8 @@ import sqlalchemy as sa
 from alembic import op
 from geoalchemy2 import Geography
 
-from telalaki.core.config import get_settings
-from telalaki.core.db_grants import quote_ident
+from haqegna.core.config import get_settings
+from haqegna.core.db_grants import quote_ident
 
 revision: str = "0019"
 down_revision: str | None = "0018"
@@ -63,13 +63,13 @@ TEMPLATES = (
         "receiver.trip_assigned",
         (
             "en",
-            "Telalaki: goods are on the way to you ({{reference}}). Driver {{driver_name}},"
+            "Haqegna: goods are on the way to you ({{reference}}). Driver {{driver_name}},"
             " {{plate}}. Track: {{link}} Your delivery code is {{code}}: give it to the"
             " driver only when you have received the goods.",
         ),
         (
             "am",
-            "ተላላኪ፦ ዕቃ ወደ እርስዎ እየመጣ ነው ({{reference}})። ሹፌር {{driver_name}}፣ {{plate}}።"
+            "ሀቀኛ፦ ዕቃ ወደ እርስዎ እየመጣ ነው ({{reference}})። ሹፌር {{driver_name}}፣ {{plate}}።"
             " ይከታተሉ፦ {{link}} የማስረከቢያ ኮድዎ {{code}} ነው፤ ዕቃውን ሲቀበሉ ብቻ ለሹፌሩ ይስጡ።",
         ),
     ),
@@ -77,12 +77,12 @@ TEMPLATES = (
         "receiver.driver_arrived",
         (
             "en",
-            "Telalaki: the driver has arrived with your goods ({{reference}}). Check them,"
+            "Haqegna: the driver has arrived with your goods ({{reference}}). Check them,"
             " then give the driver your delivery code.",
         ),
         (
             "am",
-            "ተላላኪ፦ ሹፌሩ ዕቃዎን ይዞ ደርሷል ({{reference}})። ዕቃውን አረጋግጠው የማስረከቢያ ኮድዎን ለሹፌሩ ይስጡ።",
+            "ሀቀኛ፦ ሹፌሩ ዕቃዎን ይዞ ደርሷል ({{reference}})። ዕቃውን አረጋግጠው የማስረከቢያ ኮድዎን ለሹፌሩ ይስጡ።",
         ),
     ),
 )

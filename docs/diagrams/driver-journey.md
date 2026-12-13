@@ -7,7 +7,7 @@ Version 1.1.0 · 2026-12-05 · Owner: UI/UX Designer · Related: DOC-12, DOC-15
 journey
     title Driver journey — onboarding to first payout
     section Onboard
-      Learns about Telalaki at vehicle park: 3: Driver
+      Learns about Haqegna at vehicle park: 3: Driver
       Registers with phone + OTP (Amharic): 4: Driver
       Uploads ID, licence, libre, insurance, photos: 2: Driver
       Waits for review (≤48 h): 2: Driver

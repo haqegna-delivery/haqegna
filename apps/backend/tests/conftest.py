@@ -4,15 +4,15 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from telalaki.core.app_factory import build_app
-from telalaki.core.config import Environment, Settings
-from telalaki.core.health import Check
+from haqegna.core.app_factory import build_app
+from haqegna.core.config import Environment, Settings
+from haqegna.core.health import Check
 
 
 def make_settings(env: Environment = Environment.TEST, **overrides: object) -> Settings:
     values: dict[str, object] = {
-        "telalaki_env": env,
-        "database_url": "postgresql+asyncpg://user:not-a-real-password@localhost:5432/telalaki",
+        "haqegna_env": env,
+        "database_url": "postgresql+asyncpg://user:not-a-real-password@localhost:5432/haqegna",
     }
     values.update(overrides)
     return Settings(**values)  # type: ignore[arg-type]

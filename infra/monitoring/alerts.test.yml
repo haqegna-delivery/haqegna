@@ -5,17 +5,17 @@ tests:
   - name: 5xx ratio above 2 % pages; below does not
     interval: 1m
     input_series:
-      - series: 'telalaki_http_requests_total{app="api",status="200"}'
+      - series: 'haqegna_http_requests_total{app="api",status="200"}'
         values: '0+100x30'
-      - series: 'telalaki_http_requests_total{app="api",status="500"}'
+      - series: 'haqegna_http_requests_total{app="api",status="500"}'
         values: '0+5x30'
-      - series: 'telalaki_http_requests_total{app="realtime",status="200"}'
+      - series: 'haqegna_http_requests_total{app="realtime",status="200"}'
         values: '0+100x30'
-      - series: 'telalaki_http_requests_total{app="realtime",status="500"}'
+      - series: 'haqegna_http_requests_total{app="realtime",status="500"}'
         values: '0+1x30'
     alert_rule_test:
       - eval_time: 25m
-        alertname: TelalakiApiErrorRatioHigh
+        alertname: HaqegnaApiErrorRatioHigh
         exp_alerts:
           - exp_labels: {severity: page, app: api}
             exp_annotations:
@@ -24,42 +24,42 @@ tests:
   - name: slow p95 pages
     interval: 1m
     input_series:
-      - series: 'telalaki_http_request_duration_seconds_bucket{app="api",le="1"}'
+      - series: 'haqegna_http_request_duration_seconds_bucket{app="api",le="1"}'
         values: '0+10x30'
-      - series: 'telalaki_http_request_duration_seconds_bucket{app="api",le="2.5"}'
+      - series: 'haqegna_http_request_duration_seconds_bucket{app="api",le="2.5"}'
         values: '0+100x30'
-      - series: 'telalaki_http_request_duration_seconds_bucket{app="api",le="+Inf"}'
+      - series: 'haqegna_http_request_duration_seconds_bucket{app="api",le="+Inf"}'
         values: '0+100x30'
     alert_rule_test:
       - eval_time: 25m
-        alertname: TelalakiApiLatencyHigh
+        alertname: HaqegnaApiLatencyHigh
         exp_alerts:
           - exp_labels: {severity: page, app: api}
             exp_annotations: {summary: "api: p95 latency above 1 s"}
   - name: outbox stuck, then recovers
     interval: 1m
     input_series:
-      - series: telalaki_outbox_backlog
+      - series: haqegna_outbox_backlog
         values: '5 5 5 5 5 5 5 5 5 5 5 5'
-      - series: telalaki_outbox_oldest_age_seconds
+      - series: haqegna_outbox_oldest_age_seconds
         values: '0+60x11'
     alert_rule_test:
       - eval_time: 4m
-        alertname: TelalakiOutboxBacklog
+        alertname: HaqegnaOutboxBacklog
         exp_alerts: []
       - eval_time: 11m
-        alertname: TelalakiOutboxBacklog
+        alertname: HaqegnaOutboxBacklog
         exp_alerts:
           - exp_labels: {severity: page}
             exp_annotations: {summary: "Outbox events are not being processed (worker down or stuck)"}
   - name: stale gauges
     interval: 1m
     input_series:
-      - series: telalaki_gauges_last_success_timestamp
+      - series: haqegna_gauges_last_success_timestamp
         values: '0x20'
     alert_rule_test:
       - eval_time: 12m
-        alertname: TelalakiMetricsStale
+        alertname: HaqegnaMetricsStale
         exp_alerts:
           - exp_labels: {severity: ticket}
             exp_annotations: {summary: "Business gauges have not refreshed for 5 minutes (database query failing?)"}

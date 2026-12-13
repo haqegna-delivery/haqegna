@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../onboarding/capture.dart';
@@ -374,7 +374,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
           onPressed: _deliver,
         ),
       if (_overrideFor != null) ...[
-        const SizedBox(height: TelalakiSpacing.md),
+        const SizedBox(height: HaqegnaSpacing.md),
         Text(l10n.poorGpsHelp),
         TextField(
           key: const Key('override-reason'),
@@ -393,7 +393,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
           child: Text(l10n.arriveAnyway),
         ),
       ],
-      const SizedBox(height: TelalakiSpacing.sm),
+      const SizedBox(height: HaqegnaSpacing.sm),
       if (online && e.contains('CUSTOMER_NO_SHOW'))
         OutlinedButton(
           key: const Key('event-CUSTOMER_NO_SHOW'),
@@ -433,7 +433,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
       body: RefreshIndicator(
         onRefresh: _reload,
         child: ListView(
-          padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+          padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
           children: [
             // Location not shared (refused, GPS off): the customer's map stops.
             ValueListenableBuilder<FixException?>(
@@ -442,9 +442,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                   ? const SizedBox.shrink()
                   : Padding(
                       key: const Key('job-gps-problem'),
-                      padding: const EdgeInsets.only(
-                        bottom: TelalakiSpacing.md,
-                      ),
+                      padding: const EdgeInsets.only(bottom: HaqegnaSpacing.md),
                       child: ErrorMessage(workErrorText(context, p)),
                     ),
             ),
@@ -454,7 +452,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
               style: text.headlineSmall,
             ),
             Text(l10n.youEarn(formatEtb(j.earningSantim))),
-            const SizedBox(height: TelalakiSpacing.md),
+            const SizedBox(height: HaqegnaSpacing.md),
             _place(l10n.pickupLabel, j.pickup, j.floorsPickup),
             _place(l10n.dropoffLabel, j.dropoff, j.floorsDropoff),
             Card(
@@ -472,7 +470,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
               ),
             ),
             if (_notice != null) Text(_notice!),
-            const SizedBox(height: TelalakiSpacing.md),
+            const SizedBox(height: HaqegnaSpacing.md),
             Text(l10n.goodsTitle, style: text.titleSmall),
             for (final i in j.items)
               Text(
@@ -494,7 +492,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                     : l10n.payDigital,
               ].join(' · '),
             ),
-            const SizedBox(height: TelalakiSpacing.lg),
+            const SizedBox(height: HaqegnaSpacing.lg),
             for (final s in queued)
               if (s.failed)
                 _FailedStep(
@@ -548,7 +546,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
               ),
             if (j.myStars != null) Text(l10n.youRatedCustomer(j.myStars!)),
             if (finished) ...[
-              const SizedBox(height: TelalakiSpacing.lg),
+              const SizedBox(height: HaqegnaSpacing.lg),
               PrimaryButton(
                 key: const Key('back-to-work'),
                 label: l10n.backToWork,
@@ -665,7 +663,7 @@ class _ProofSheetState extends ConsumerState<ProofSheet> {
     return SafeArea(
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
           Text(widget.title, style: Theme.of(context).textTheme.titleLarge),
           if (widget.warning != null) Text(widget.warning!),
@@ -783,9 +781,9 @@ class _CashCardState extends State<CashCard> {
     final ready =
         !_busy && santim != null && (!differs || _note.text.trim().length >= 3);
     return Card(
-      color: TelalakiColors.primaryContainer,
+      color: HaqegnaColors.primaryContainer,
       child: Padding(
-        padding: const EdgeInsets.all(TelalakiSpacing.md),
+        padding: const EdgeInsets.all(HaqegnaSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -873,7 +871,7 @@ class _RateCustomerState extends State<RateCustomer> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: TelalakiSpacing.md),
+        const SizedBox(height: HaqegnaSpacing.md),
         Text(l10n.rateCustomer, style: Theme.of(context).textTheme.titleSmall),
         Row(
           children: [
@@ -886,7 +884,7 @@ class _RateCustomerState extends State<RateCustomer> {
           ],
         ),
         Wrap(
-          spacing: TelalakiSpacing.sm,
+          spacing: HaqegnaSpacing.sm,
           children: [
             for (final t in tags.entries)
               FilterChip(
@@ -951,9 +949,9 @@ class _FailedStep extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Card(
       key: Key('failed-${step.type}'),
-      color: TelalakiColors.error.withValues(alpha: 0.08),
+      color: HaqegnaColors.error.withValues(alpha: 0.08),
       child: Padding(
-        padding: const EdgeInsets.all(TelalakiSpacing.md),
+        padding: const EdgeInsets.all(HaqegnaSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -963,7 +961,7 @@ class _FailedStep extends StatelessWidget {
             ),
             Text(l10n.stepRefusedHelp),
             Wrap(
-              spacing: TelalakiSpacing.sm,
+              spacing: HaqegnaSpacing.sm,
               children: [
                 if (supportPhone != null)
                   OutlinedButton.icon(

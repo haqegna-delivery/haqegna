@@ -139,9 +139,9 @@ async def test_customer_ticket_conversation_with_an_agent(env: Env) -> None:
 
 
 async def test_tickets_close_automatically(env: Env) -> None:
-    from telalaki.core import db
-    from telalaki.core.config import get_settings
-    from telalaki.modules.support.api import auto_close
+    from haqegna.core import db
+    from haqegna.core.config import get_settings
+    from haqegna.modules.support.api import auto_close
 
     async with env.auth.client() as c:
         customer = await _customer(env.auth, c)

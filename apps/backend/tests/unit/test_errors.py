@@ -5,7 +5,7 @@ import httpx
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict
 
-from telalaki.core.errors import AppError
+from haqegna.core.errors import AppError
 
 
 class Payload(BaseModel):
@@ -42,7 +42,7 @@ async def test_unknown_route_is_problem_details(client: httpx.AsyncClient) -> No
     assert r.headers["content-type"] == "application/problem+json"
     body = r.json()
     assert body["code"] == "NOT_FOUND"
-    assert body["type"] == "https://docs.telalaki.et/errors/not-found"
+    assert body["type"] == "https://docs.haqegna.et/errors/not-found"
     assert body["instance"] == "/v1/nope"
     assert body["request_id"] == r.headers["X-Request-ID"]
 
@@ -63,7 +63,7 @@ async def test_app_error_renders_code_and_detail(app_factory: Callable[..., Fast
     assert r.status_code == 409
     body = r.json()
     assert body["code"] == "QUOTE_EXPIRED"
-    assert body["type"] == "https://docs.telalaki.et/errors/quote-expired"
+    assert body["type"] == "https://docs.haqegna.et/errors/quote-expired"
     assert body["detail"] == "Please refresh the price."
 
 

@@ -7,7 +7,7 @@
 | Date | 2026-12-05 |
 | Status | Approved — screenshots to be added after UI freeze |
 | Owner | Technical Documentation Specialist / Operations Lead |
-| Audience | All Telalaki admin roles; Part B for Super Admins and DevOps |
+| Audience | All Haqegna admin roles; Part B for Super Admins and DevOps |
 
 ## Part A — Admin user manual
 

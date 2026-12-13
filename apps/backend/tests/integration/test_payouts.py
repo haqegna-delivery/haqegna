@@ -12,9 +12,9 @@ import httpx
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from telalaki.core import db
-from telalaki.core.config import get_settings
-from telalaki.modules.notifications.api import Delivery, process_outbox
+from haqegna.core import db
+from haqegna.core.config import get_settings
+from haqegna.modules.notifications.api import Delivery, process_outbox
 from tests.integration.test_admin_auth import _enrol, _login, _step_up
 from tests.integration.test_dispatch import _driver
 from tests.integration.test_driver_onboarding import Driver

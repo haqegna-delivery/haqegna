@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'booking_api.dart';
@@ -140,13 +140,13 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
           }
           final all = snap.data!;
           return ListView(
-            padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+            padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
             children: [
               Text(
                 l10n.goodsHelp,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
-              const SizedBox(height: TelalakiSpacing.md),
+              const SizedBox(height: HaqegnaSpacing.md),
               for (final (i, item) in d.items.indexed)
                 Card(
                   child: ListTile(
@@ -197,7 +197,7 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
               if (d.items.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                    vertical: TelalakiSpacing.sm,
+                    vertical: HaqegnaSpacing.sm,
                   ),
                   child: Text(
                     l10n.goodsTotals(
@@ -206,14 +206,14 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                     ),
                   ),
                 ),
-              const Divider(height: TelalakiSpacing.xl),
+              const Divider(height: HaqegnaSpacing.xl),
               Text(
                 d.photosRequired ? l10n.photosRequired : l10n.photosOptional,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
-              const SizedBox(height: TelalakiSpacing.sm),
+              const SizedBox(height: HaqegnaSpacing.sm),
               Wrap(
-                spacing: TelalakiSpacing.sm,
+                spacing: HaqegnaSpacing.sm,
                 children: [
                   for (final (i, _) in d.photoIds.indexed)
                     InputChip(
@@ -242,7 +242,7 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                     ),
                 ],
               ),
-              const SizedBox(height: TelalakiSpacing.md),
+              const SizedBox(height: HaqegnaSpacing.md),
               TextField(
                 controller: _description,
                 maxLength: 500,
@@ -266,7 +266,7 @@ class _ItemsScreenState extends ConsumerState<ItemsScreen> {
                 ),
               ),
               ErrorMessage(_error),
-              const SizedBox(height: TelalakiSpacing.md),
+              const SizedBox(height: HaqegnaSpacing.md),
               PrimaryButton(
                 key: const Key('items-continue'),
                 label: l10n.seePrices,
@@ -364,13 +364,13 @@ class _ItemEditorState extends State<ItemEditor> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
           Text(l10n.itemTitle, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: TelalakiSpacing.md),
+          const SizedBox(height: HaqegnaSpacing.md),
           Text(l10n.cargoCategory),
           Wrap(
-            spacing: TelalakiSpacing.sm,
+            spacing: HaqegnaSpacing.sm,
             children: [
               for (final c in widget.categories)
                 ChoiceChip(
@@ -402,7 +402,7 @@ class _ItemEditorState extends State<ItemEditor> {
           ),
           Text(l10n.size),
           Wrap(
-            spacing: TelalakiSpacing.sm,
+            spacing: HaqegnaSpacing.sm,
             children: [
               for (final p in widget.presets)
                 ChoiceChip(
@@ -427,7 +427,7 @@ class _ItemEditorState extends State<ItemEditor> {
                 ])
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(right: TelalakiSpacing.sm),
+                      padding: const EdgeInsets.only(right: HaqegnaSpacing.sm),
                       child: TextField(
                         key: Key('item-$key'),
                         controller: c,
@@ -468,7 +468,7 @@ class _ItemEditorState extends State<ItemEditor> {
               title: Text(label),
               onChanged: (v) => setState(() => set(v)),
             ),
-          const SizedBox(height: TelalakiSpacing.md),
+          const SizedBox(height: HaqegnaSpacing.md),
           PrimaryButton(
             key: const Key('item-save'),
             label: l10n.save,

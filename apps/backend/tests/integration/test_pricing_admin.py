@@ -14,10 +14,10 @@ import asyncpg
 import httpx
 import pytest
 
-from telalaki.core.errors import AppError
-from telalaki.modules.admin.api import AdminPrincipal
-from telalaki.modules.pricing.admin import publish
-from telalaki.modules.pricing.admin_schemas import PublishIn
+from haqegna.core.errors import AppError
+from haqegna.modules.admin.api import AdminPrincipal
+from haqegna.modules.pricing.admin import publish
+from haqegna.modules.pricing.admin_schemas import PublishIn
 from tests.integration.test_driver_review import Env, Staff, _staff
 from tests.integration.test_driver_review import env as env
 from tests.integration.test_quotes import _customer, _furniture_body

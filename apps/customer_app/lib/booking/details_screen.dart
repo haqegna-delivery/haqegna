@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'booking_api.dart';
@@ -98,7 +98,7 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.reviewTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
           Text(l10n.receiverTitle, style: text.titleMedium),
           SwitchListTile(
@@ -133,7 +133,7 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
             ),
             Text(l10n.receiverSms, style: text.bodySmall),
           ],
-          const Divider(height: TelalakiSpacing.xl),
+          const Divider(height: HaqegnaSpacing.xl),
           Text(l10n.paymentTitle, style: text.titleMedium),
           RadioGroup<String>(
             groupValue: 'CASH',
@@ -165,9 +165,9 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
               helperText: l10n.orderReferenceHelp,
             ),
           ),
-          const Divider(height: TelalakiSpacing.xl),
+          const Divider(height: HaqegnaSpacing.xl),
           Text(l10n.summaryTitle, style: text.titleMedium),
-          const SizedBox(height: TelalakiSpacing.sm),
+          const SizedBox(height: HaqegnaSpacing.sm),
           _Line(icon: Icons.trip_origin, text: _place(d.pickup!)),
           _Line(icon: Icons.place, text: _place(d.dropoff!)),
           _Line(
@@ -184,7 +184,7 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
               if (d.helpers > 0) l10n.helpersN(d.helpers),
             ].join(' · '),
           ),
-          const SizedBox(height: TelalakiSpacing.md),
+          const SizedBox(height: HaqegnaSpacing.md),
           Row(
             children: [
               Expanded(child: Text(l10n.total, style: text.titleMedium)),
@@ -194,11 +194,11 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
           if (d.placeholderPrices)
             Text(
               l10n.placeholderPrices,
-              style: const TextStyle(color: TelalakiColors.warning),
+              style: const TextStyle(color: HaqegnaColors.warning),
             ),
           Text(l10n.cancelPolicy, style: text.bodySmall),
           ErrorMessage(_error),
-          const SizedBox(height: TelalakiSpacing.lg),
+          const SizedBox(height: HaqegnaSpacing.lg),
           PrimaryButton(
             key: const Key('book-now'),
             label: l10n.bookNow,
@@ -223,12 +223,12 @@ class _Line extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: TelalakiSpacing.xs),
+    padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.xs),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 20, color: TelalakiColors.textSecondary),
-        const SizedBox(width: TelalakiSpacing.sm),
+        Icon(icon, size: 20, color: HaqegnaColors.textSecondary),
+        const SizedBox(width: HaqegnaSpacing.sm),
         Expanded(child: Text(text)),
       ],
     ),

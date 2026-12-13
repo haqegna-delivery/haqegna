@@ -1196,7 +1196,7 @@ wheels = [
 ]
 
 [[package]]
-name = "telalaki"
+name = "haqegna"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

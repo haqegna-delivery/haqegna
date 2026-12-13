@@ -13,7 +13,7 @@ import jwt as pyjwt
 import pytest
 from redis.asyncio import Redis
 
-from telalaki.core.security.jwt import App
+from haqegna.core.security.jwt import App
 from tests.integration.auth_helpers import AuthEnv, make_auth_env, random_ip
 
 pytestmark = pytest.mark.integration

@@ -6,9 +6,9 @@ const TOKEN = "AbCdEfGhIjKlMnOpQrStUv_-12";
 
 describe("trackToken", () => {
   it("takes the token from the SMS link or alone", () => {
-    expect(trackToken(`https://telalaki.et/t/${TOKEN}`)).toBe(TOKEN);
-    expect(trackToken(`  https://telalaki.et/t/${TOKEN}/?utm=x  `)).toBe(TOKEN);
-    expect(trackToken(`telalaki.et/t/${TOKEN}#top`)).toBe(TOKEN);
+    expect(trackToken(`https://haqegna.et/t/${TOKEN}`)).toBe(TOKEN);
+    expect(trackToken(`  https://haqegna.et/t/${TOKEN}/?utm=x  `)).toBe(TOKEN);
+    expect(trackToken(`haqegna.et/t/${TOKEN}#top`)).toBe(TOKEN);
     expect(trackToken(TOKEN)).toBe(TOKEN);
   });
 
@@ -16,7 +16,7 @@ describe("trackToken", () => {
     for (const bad of [null, "", "hello", "https://evil.example/x", `../../${TOKEN}`, "a".repeat(600), "short"]) {
       expect(trackToken(bad)).toBeNull();
     }
-    expect(trackToken(`https://telalaki.et/t/${TOKEN}<script>`)).toBeNull();
+    expect(trackToken(`https://haqegna.et/t/${TOKEN}<script>`)).toBeNull();
   });
 });
 

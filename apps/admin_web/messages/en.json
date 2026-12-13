@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Telalaki Admin",
+    "appName": "Haqegna Admin",
     "continue": "Continue",
     "back": "Back to sign in",
     "requestId": "Reference: {id}",
@@ -46,7 +46,7 @@
     "confirm": "Repeat password",
     "mismatch": "The passwords do not match.",
     "policy": "At least 12 characters. Avoid common passwords and your email name.",
-    "qrStep": "Step 2 of 3: add Telalaki to your authenticator app",
+    "qrStep": "Step 2 of 3: add Haqegna to your authenticator app",
     "qrHelp": "Scan the QR code with an authenticator app (for example Google Authenticator or Microsoft Authenticator), then enter the 6-digit code it shows.",
     "qrAlt": "QR code for your authenticator app",
     "secretLabel": "Can't scan? Enter this key manually:",
@@ -628,7 +628,7 @@
     "party": {
       "CUSTOMER": "Customer",
       "DRIVER": "Driver",
-      "PLATFORM": "Telalaki"
+      "PLATFORM": "Haqegna"
     },
     "reasonCode": "Reason code",
     "note": "Note (shown in the timeline)",
@@ -696,7 +696,7 @@
     "lastLogin": "Last sign-in",
     "registered": "Registered",
     "summary": "Summary",
-    "balanceOwed": "Owes Telalaki",
+    "balanceOwed": "Owes Haqegna",
     "completedTrips": "Completed trips",
     "rating": "Rating",
     "trips": "Latest trips",

@@ -3,9 +3,9 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'models.dart';
@@ -30,7 +30,7 @@ class IdentityScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l10n.stepIdentity)),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+          padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
           children: [
             _DocumentForm(
               key: const Key('identity-form'),
@@ -38,7 +38,7 @@ class IdentityScreen extends StatelessWidget {
               item: checklist.item('IDENTITY'),
               today: today,
             ),
-            const SizedBox(height: TelalakiSpacing.xl),
+            const SizedBox(height: HaqegnaSpacing.xl),
             _DocumentForm(
               key: const Key('licence-form'),
               licence: true,
@@ -197,7 +197,7 @@ class _DocumentFormState extends ConsumerState<_DocumentForm> {
             note,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
-        const SizedBox(height: TelalakiSpacing.sm),
+        const SizedBox(height: HaqegnaSpacing.sm),
         if (!widget.licence) ...[
           SegmentedButton<String>(
             segments: [
@@ -213,9 +213,9 @@ class _DocumentFormState extends ConsumerState<_DocumentForm> {
               _back = null;
             }),
           ),
-          const SizedBox(height: TelalakiSpacing.sm),
+          const SizedBox(height: HaqegnaSpacing.sm),
           Text(l10n.idNumberNotNeeded, style: text.bodySmall),
-          const SizedBox(height: TelalakiSpacing.sm),
+          const SizedBox(height: HaqegnaSpacing.sm),
         ],
         CaptureTile(
           key: Key('${_docType.toLowerCase()}-front'),
@@ -235,7 +235,7 @@ class _DocumentFormState extends ConsumerState<_DocumentForm> {
             onTap: () => _capture(false),
           ),
         if (widget.licence) ...[
-          const SizedBox(height: TelalakiSpacing.sm),
+          const SizedBox(height: HaqegnaSpacing.sm),
           TextField(
             key: const Key('licence-number'),
             controller: _number,
@@ -263,7 +263,7 @@ class _DocumentFormState extends ConsumerState<_DocumentForm> {
           ),
         ],
         ErrorMessage(_error),
-        const SizedBox(height: TelalakiSpacing.md),
+        const SizedBox(height: HaqegnaSpacing.md),
         PrimaryButton(
           key: Key('save-${widget.licence ? 'licence' : 'identity'}'),
           label: _saved ? l10n.saved : l10n.save,

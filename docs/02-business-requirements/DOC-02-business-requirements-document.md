@@ -13,7 +13,7 @@
 1. Introduction · 2. Business problem · 3. Business model summary · 4. Business actors · 5. Business requirements · 6. Business rules (summary) · 7. KPIs · 8. Gap analysis of the original brief · 9. Dependencies · 10. Acceptance
 
 ## 1. Introduction
-This BRD captures **what the business needs** from Telalaki, independent of technology. Each business requirement (BR-xx) is traced to functional requirements (DOC-05) in the Requirements Traceability Matrix (`14-project-management/REQUIREMENTS-TRACEABILITY-MATRIX.md`).
+This BRD captures **what the business needs** from Haqegna, independent of technology. Each business requirement (BR-xx) is traced to functional requirements (DOC-05) in the Requirements Traceability Matrix (`14-project-management/REQUIREMENTS-TRACEABILITY-MATRIX.md`).
 
 ## 2. Business problem
 | Pain point | Affected party | Consequence |
@@ -27,7 +27,7 @@ This BRD captures **what the business needs** from Telalaki, independent of tech
 | Shops and other businesses have no reliable delivery to their customers | Merchants | Lost sales, own staff used as couriers |
 
 ## 3. Business model summary
-Marketplace for goods delivery and transportation with multiple vehicle types (motorcycle to truck): customers pay a fare per delivery; Telalaki retains a **commission** and optional service fee; the driver receives the remainder. Details in DOC-16 and DOC-27.
+Marketplace for goods delivery and transportation with multiple vehicle types (motorcycle to truck): customers pay a fare per delivery; Haqegna retains a **commission** and optional service fee; the driver receives the remainder. Details in DOC-16 and DOC-27.
 
 ## 4. Business actors
 | Actor | Description |
@@ -69,7 +69,7 @@ Priority: **M** = Must (MVP), **S** = Should (MVP if capacity), **C** = Could (p
 | BR-22 | Drivers with unsettled cash commission above a limit shall be blocked from going online until they settle. | M | [PROPOSED] (D-07) |
 | BR-23 | Scheduled bookings, multi-stop trips, corporate accounts. | C | [PROPOSED] (DOC-28) |
 | BR-24 | The platform shall offer service types (express, shopping, shop to customer, furniture, appliance, household items, business, other goods) that guide the customer and set sensible defaults, and shall serve all of them with vehicles from motorcycles and passenger cars to pickups (trucks later). | M | [CONFIRMED] (D-13/D-14) |
-| BR-25 | Businesses shall be able to use Telalaki for deliveries: an order reference per booking at MVP; merchant accounts with business profile, staff, locations, history and reports later (R1.2); integration for merchant systems (R2). | M (reference) / C (accounts) | [CONFIRMED] (D-18) |
+| BR-25 | Businesses shall be able to use Haqegna for deliveries: an order reference per booking at MVP; merchant accounts with business profile, staff, locations, history and reports later (R1.2); integration for merchant systems (R2). | M (reference) / C (accounts) | [CONFIRMED] (D-18) |
 | BR-26 | Prices shall be configurable per vehicle category and service type (base, distance, weight, size, handling, helpers, waiting, approved fees); placeholder prices shall never be usable in production. | M | [CONFIRMED] (D-16) |
 
 ## 6. Business rules (summary)

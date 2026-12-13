@@ -8,8 +8,8 @@ from typing import Any
 import httpx
 import pytest
 
-from telalaki.core.config import Settings
-from telalaki.modules.media.api import build_media_static
+from haqegna.core.config import Settings
+from haqegna.modules.media.api import build_media_static
 from tests.integration.auth_helpers import AuthEnv, make_auth_env
 from tests.integration.test_dispatch import _book, _driver, _offer, _tick
 from tests.integration.test_driver_onboarding import Driver

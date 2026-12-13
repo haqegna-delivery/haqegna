@@ -11,17 +11,17 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from telalaki.core.errors import AppError
-from telalaki.core.idempotency import parse_key, request_hash
-from telalaki.core.security.field_encryption import FieldEncryptionError, LocalAesGcmEncryptor
-from telalaki.modules.bookings.codes import TripSecrets
-from telalaki.modules.bookings.progress import DRIVER_EVENTS, TARGET
-from telalaki.modules.bookings.schemas import TripCreate
-from telalaki.modules.bookings.state import ALLOWED, can_move
-from telalaki.modules.dispatch.config import Weights
-from telalaki.modules.dispatch.engine import score
-from telalaki.modules.fleet.dispatch import own_capacity
-from telalaki.modules.fleet.fit import Handling, Item, LoadingHelp, evaluate_fit
+from haqegna.core.errors import AppError
+from haqegna.core.idempotency import parse_key, request_hash
+from haqegna.core.security.field_encryption import FieldEncryptionError, LocalAesGcmEncryptor
+from haqegna.modules.bookings.codes import TripSecrets
+from haqegna.modules.bookings.progress import DRIVER_EVENTS, TARGET
+from haqegna.modules.bookings.schemas import TripCreate
+from haqegna.modules.bookings.state import ALLOWED, can_move
+from haqegna.modules.dispatch.config import Weights
+from haqegna.modules.dispatch.engine import score
+from haqegna.modules.fleet.dispatch import own_capacity
+from haqegna.modules.fleet.fit import Handling, Item, LoadingHelp, evaluate_fit
 
 WEIGHTS = Weights(distance=0.6, rating=0.15, acceptance=0.15, idle=0.1)
 

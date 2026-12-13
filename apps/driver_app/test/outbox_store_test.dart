@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:telalaki_driver/work/outbox.dart';
+import 'package:haqegna_driver/work/outbox.dart';
 
 void main() {
   late Directory dir;

@@ -13,8 +13,8 @@ import pytest
 from alembic.config import Config
 from alembic.script import ScriptDirectory
 
-from telalaki.core.app_factory import build_app
-from telalaki.core.config import Settings
+from haqegna.core.app_factory import build_app
+from haqegna.core.config import Settings
 
 pytestmark = pytest.mark.integration
 BACKEND = pathlib.Path(__file__).resolve().parents[2]

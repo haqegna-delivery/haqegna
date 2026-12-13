@@ -14,7 +14,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 
-from telalaki.modules.audit.api import AuditEntry, record, verify_chain
+from haqegna.modules.audit.api import AuditEntry, record, verify_chain
 
 pytestmark = pytest.mark.integration
 
@@ -26,7 +26,7 @@ def _entry(action: str = "admin.login", **kw: object) -> AuditEntry:
         "action": action,
         "entity_type": "admin_user",
         "entity_id": str(uuid.uuid4()),
-        "after_state": {"status": "ACTIVE", "note": "ተላላኪ", "count": 3},
+        "after_state": {"status": "ACTIVE", "note": "ሀቀኛ", "count": 3},
         "ip_address": "196.188.1.10",
         "request_id": str(uuid.uuid4()),
     }

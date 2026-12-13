@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
 
 int _m(Object? v) => ((v! as Json)['amount']! as num).toInt();
 DateTime _t(Object? v) => DateTime.parse(v! as String);
@@ -43,7 +43,7 @@ class Earnings {
   final List<TripEarning> items;
 }
 
-/// API-084 (FR-DRV-18). Positive balance: Telalaki owes the driver.
+/// API-084 (FR-DRV-18). Positive balance: Haqegna owes the driver.
 class Wallet {
   Wallet.fromJson(Json j)
     : balance = _m(j['balance']),

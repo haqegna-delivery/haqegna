@@ -2,7 +2,7 @@
 """Restore test for a PostgreSQL backup (DOC-26 §4). Needs Docker; standard library only.
 
     # an existing logical backup (pg_dump -Fc):
-    python infra/backup/verify_restore.py --dump /backups/telalaki-2026-12-06.dump
+    python infra/backup/verify_restore.py --dump /backups/haqegna-2026-12-06.dump
     # or take one now from a running database container, and compare counts with it:
     python infra/backup/verify_restore.py --source-container <postgres container>
 
@@ -30,9 +30,9 @@ from pathlib import Path
 
 IMAGE = "postgis/postgis:16-3.4"
 BOOTSTRAP = Path(__file__).resolve().parents[1] / "db" / "bootstrap-roles.sql"
-DB = "telalaki"
+DB = "haqegna"
 # Inside the throw-away container only.
-RESTORE_PATH = "/tmp/telalaki.dump"  # noqa: S108
+RESTORE_PATH = "/tmp/haqegna.dump"  # noqa: S108
 
 COUNTS_SQL = """
 select string_agg(format('%s=%s', c.relname,
@@ -121,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
             src = args.source_container
             source_counts = counts(src)
             source_version = psql(src, "select version_num from alembic_version")
-            dump = Path(tmp) / "telalaki.dump"
+            dump = Path(tmp) / "haqegna.dump"
             dump.write_bytes(sh_bytes("exec", src, "pg_dump", "-U", "postgres", "-d", DB, "-Fc"))
             print(f"dumped {dump.stat().st_size // 1024} KiB from {src}")
         assert dump is not None
@@ -129,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL no such dump: {dump}")
             return 1
 
-        name = f"telalaki-restore-check-{secrets.token_hex(4)}"
+        name = f"haqegna-restore-check-{secrets.token_hex(4)}"
         # The image's init scripts add PostGIS to its default database; the restore goes into a
         # new, empty database created from template0, as on a fresh production server.
         sh(
@@ -243,8 +243,8 @@ def main(argv: list[str] | None = None) -> int:
 
             grants = psql(
                 name,
-                "select has_table_privilege('telalaki_app','ledger_entries','SELECT')::text"
-                " || ',' || has_table_privilege('telalaki_app','ledger_entries','TRUNCATE')::text",
+                "select has_table_privilege('haqegna_app','ledger_entries','SELECT')::text"
+                " || ',' || has_table_privilege('haqegna_app','ledger_entries','TRUNCATE')::text",
             )
             check(
                 "app role grants survived (read ledger, never truncate)",

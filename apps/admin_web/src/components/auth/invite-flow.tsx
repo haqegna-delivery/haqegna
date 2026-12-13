@@ -121,7 +121,7 @@ export function InviteFlow() {
         >
           {copied ? t("copied") : t("copy")}
         </button>
-        <a className="text-primary underline" download="telalaki-recovery-codes.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`}>
+        <a className="text-primary underline" download="haqegna-recovery-codes.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`}>
           {t("download")}
         </a>
       </div>

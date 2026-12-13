@@ -14,8 +14,8 @@ import httpx
 import pytest
 from PIL import Image
 
-from telalaki.core.config import Settings, get_settings
-from telalaki.modules.media.api import build_media_static
+from haqegna.core.config import Settings, get_settings
+from haqegna.modules.media.api import build_media_static
 from tests.integration.auth_helpers import AuthEnv, make_auth_env
 from tests.integration.test_quotes import _cargo, _customer, _furniture_body
 

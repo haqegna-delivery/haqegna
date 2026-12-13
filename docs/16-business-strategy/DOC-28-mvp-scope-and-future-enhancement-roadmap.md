@@ -9,7 +9,7 @@
 | Owner | Product Manager |
 
 ## 1. MVP definition
-The MVP is the smallest product that lets real customers and businesses in Addis Ababa book, track, receive and pay for the delivery of goods, from a document to furniture, by verified drivers whose vehicle fits the goods, and lets Telalaki operate, support and get paid — safely and legally.
+The MVP is the smallest product that lets real customers and businesses in Addis Ababa book, track, receive and pay for the delivery of goods, from a document to furniture, by verified drivers whose vehicle fits the goods, and lets Haqegna operate, support and get paid — safely and legally.
 
 ## 2. MVP scope (launch-essential)
 | Area | Included in MVP | Ref |
@@ -55,7 +55,7 @@ The MVP is the smallest product that lets real customers and businesses in Addis
 ## 4. Enhancement roadmap
 ```mermaid
 timeline
-    title Telalaki release roadmap (indicative)
+    title Haqegna release roadmap (indicative)
     R1 Pilot MVP : Android C/D apps : Admin portal : Cash + Chapa : Addis Ababa : Motorcycle to pickup : Helpers
     R1.1 : Promo codes : Direct telebirr : Truck categories : Performance tuning
     R1.2 : Merchant accounts

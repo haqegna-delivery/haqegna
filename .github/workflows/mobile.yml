@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [packages/telalaki_core, packages/telalaki_ui, apps/customer_app, apps/driver_app]
+        project: [packages/haqegna_core, packages/haqegna_ui, apps/customer_app, apps/driver_app]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -70,7 +70,7 @@ jobs:
           grep -q "No upload key" release.log
       - name: Release build (debug-signed, never uploadable) compiles with R8
         env:
-          TELALAKI_ALLOW_DEBUG_SIGNING: "true"
+          HAQEGNA_ALLOW_DEBUG_SIGNING: "true"
         run: flutter build apk --release --dart-define=FLAVOR=dev
       - name: Profile build for device testing
         run: flutter build apk --profile --dart-define=FLAVOR=dev

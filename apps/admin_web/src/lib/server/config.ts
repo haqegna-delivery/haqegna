@@ -11,7 +11,7 @@ import "server-only";
 export type BffConfig = { apiUrl: string; origin: string };
 
 export function readConfig(env: NodeJS.ProcessEnv = process.env): BffConfig {
-  const production = env.NODE_ENV === "production" && env.TELALAKI_ENV !== "local";
+  const production = env.NODE_ENV === "production" && env.HAQEGNA_ENV !== "local";
   const apiUrl = env.ADMIN_API_URL ?? (production ? "" : "http://localhost:8000");
   const origin = env.ADMIN_WEB_ORIGIN ?? (production ? "" : "http://localhost:3000");
   if (!apiUrl || !origin) {

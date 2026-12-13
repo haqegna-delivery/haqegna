@@ -1,6 +1,6 @@
 import pytest
 
-from telalaki.core.ids import uuid7
+from haqegna.core.ids import uuid7
 
 
 def test_version_and_variant() -> None:

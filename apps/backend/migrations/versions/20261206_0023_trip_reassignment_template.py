@@ -22,9 +22,9 @@ TEXTS = (
     (
         "en",
         "Trip reassigned",
-        "Trip {{reference}} was given to another driver by Telalaki support.",
+        "Trip {{reference}} was given to another driver by Haqegna support.",
     ),
-    ("am", "ጉዞው ተዛውሯል", "ጉዞ {{reference}} በተላላኪ ድጋፍ ሰጪ ቡድን ለሌላ አሽከርካሪ ተሰጥቷል።"),
+    ("am", "ጉዞው ተዛውሯል", "ጉዞ {{reference}} በሀቀኛ ድጋፍ ሰጪ ቡድን ለሌላ አሽከርካሪ ተሰጥቷል።"),
 )
 
 

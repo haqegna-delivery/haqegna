@@ -8,9 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import 'home_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -21,7 +21,7 @@ Future<void> main() async {
   final config = AppConfig.fromEnvironment();
   final controller = await createAuthController(
     config: config,
-    app: TelalakiApp.customer,
+    app: HaqegnaApp.customer,
   );
   unawaited(controller.start());
   runApp(CustomerApp(config: config, controller: controller));
@@ -52,7 +52,7 @@ class CustomerApp extends StatefulWidget {
 class _CustomerAppState extends State<CustomerApp> {
   late final GoRouter _router = buildAuthRouter(
     controller: widget.controller,
-    appName: 'ተላላኪ · Telalaki',
+    appName: 'ሀቀኛ · Haqegna',
     profile: (_) => const CustomerProfileScreen(),
     home: (_) => const HomeScreen(),
   );
@@ -76,7 +76,7 @@ class _CustomerAppState extends State<CustomerApp> {
           final chosen = widget.controller.language;
           return MaterialApp.router(
             onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-            theme: TelalakiTheme.light(),
+            theme: HaqegnaTheme.light(),
             locale: widget.locale ?? (chosen == null ? null : Locale(chosen)),
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: const [

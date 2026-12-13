@@ -20,12 +20,12 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: admin-web
-          image: telalaki-admin-web
+          image: haqegna-admin-web
           env:
-            - {name: TELALAKI_ENV, valueFrom: {configMapKeyRef: {name: telalaki-config, key: TELALAKI_ENV}}}
-            - {name: ADMIN_API_URL, valueFrom: {configMapKeyRef: {name: telalaki-web-config, key: ADMIN_API_URL}}}
-            - {name: ADMIN_WEB_ORIGIN, valueFrom: {configMapKeyRef: {name: telalaki-web-config, key: ADMIN_WEB_ORIGIN}}}
-            - {name: ADMIN_MEDIA_ORIGIN, valueFrom: {configMapKeyRef: {name: telalaki-web-config, key: ADMIN_MEDIA_ORIGIN}}}
+            - {name: HAQEGNA_ENV, valueFrom: {configMapKeyRef: {name: haqegna-config, key: HAQEGNA_ENV}}}
+            - {name: ADMIN_API_URL, valueFrom: {configMapKeyRef: {name: haqegna-web-config, key: ADMIN_API_URL}}}
+            - {name: ADMIN_WEB_ORIGIN, valueFrom: {configMapKeyRef: {name: haqegna-web-config, key: ADMIN_WEB_ORIGIN}}}
+            - {name: ADMIN_MEDIA_ORIGIN, valueFrom: {configMapKeyRef: {name: haqegna-web-config, key: ADMIN_MEDIA_ORIGIN}}}
           ports:
             - {name: http, containerPort: 3000}
           readinessProbe:

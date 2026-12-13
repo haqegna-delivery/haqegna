@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'onboarding_api.dart';
@@ -55,10 +55,10 @@ class _SelfieState extends ConsumerState<SelfieScreen> {
       appBar: AppBar(title: Text(l10n.stepSelfie)),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+          padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
           children: [
             Text(l10n.selfieGuide),
-            const SizedBox(height: TelalakiSpacing.lg),
+            const SizedBox(height: HaqegnaSpacing.lg),
             Center(
               child: Container(
                 width: 220,
@@ -76,7 +76,7 @@ class _SelfieState extends ConsumerState<SelfieScreen> {
                     : Image.memory(_photo!, fit: BoxFit.cover),
               ),
             ),
-            const SizedBox(height: TelalakiSpacing.lg),
+            const SizedBox(height: HaqegnaSpacing.lg),
             OutlinedButton.icon(
               key: const Key('take-selfie'),
               onPressed: _busy ? null : _take,
@@ -84,7 +84,7 @@ class _SelfieState extends ConsumerState<SelfieScreen> {
               label: Text(_photo == null ? l10n.takeSelfie : l10n.retake),
             ),
             ErrorMessage(_error),
-            const SizedBox(height: TelalakiSpacing.lg),
+            const SizedBox(height: HaqegnaSpacing.lg),
             PrimaryButton(
               key: const Key('save-selfie'),
               label: l10n.save,

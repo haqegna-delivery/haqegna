@@ -1,7 +1,7 @@
 """Template rendering is plain substitution, never evaluation (DOC-09 §3 "sandboxed")."""
 
-from telalaki.modules.notifications.api import render
-from telalaki.modules.notifications.routing import birr
+from haqegna.modules.notifications.api import render
+from haqegna.modules.notifications.routing import birr
 
 
 def test_render_substitutes_known_names_only() -> None:

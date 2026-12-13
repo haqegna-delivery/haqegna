@@ -6,7 +6,7 @@ from typing import Any, cast
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from telalaki.modules.ledger.service import (
+from haqegna.modules.ledger.service import (
     Account,
     WalletLimits,
     driver_wallet,

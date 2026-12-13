@@ -8,9 +8,9 @@ from collections.abc import AsyncIterator, Callable
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from telalaki.core import db
-from telalaki.core.config import get_settings
-from telalaki.modules.notifications.api import process_outbox, send_queued_sms
+from haqegna.core import db
+from haqegna.core.config import get_settings
+from haqegna.modules.notifications.api import process_outbox, send_queued_sms
 from tests.integration.auth_helpers import AuthEnv
 from tests.integration.test_ratings_and_insights import _completed
 from tests.integration.test_trip_progress import env as env
@@ -108,7 +108,7 @@ async def test_driver_sms_is_sent_once_and_failures_are_recorded(
         ("application.approved", "QUEUED"),
         ("account.suspended", "QUEUED"),
     ]
-    assert sms[0]["body"] == "Welcome to Telalaki! You can now go online."
+    assert sms[0]["body"] == "Welcome to Haqegna! You can now go online."
 
     provider = CapturingSms(fail=True)
     await send_queued_sms(factory, provider, dt.datetime.now(dt.UTC))

@@ -14,8 +14,8 @@ import httpx
 import pytest
 from PIL import Image
 
-from telalaki.core.config import Settings
-from telalaki.modules.media.api import build_media_static, purge_stale_uploads
+from haqegna.core.config import Settings
+from haqegna.modules.media.api import build_media_static, purge_stale_uploads
 from tests.integration.auth_helpers import AuthEnv, make_auth_env
 
 pytestmark = pytest.mark.integration

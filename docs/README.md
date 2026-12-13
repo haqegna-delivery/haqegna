@@ -1,10 +1,10 @@
-# Telalaki — Documentation Package
+# Haqegna — Documentation Package
 
-**Telalaki** (ተላላኪ) is an on-demand, **multi-vehicle goods delivery and transportation marketplace** for Ethiopia. It connects individuals and businesses (supermarkets, retail shops, furniture stores, hotels and other merchants) with verified drivers whose vehicle fits the goods: motorcycles, passenger cars, SUVs/station wagons, cargo three-wheelers, pickups and, later, trucks. Customers move anything from a single document to furniture, get an upfront price, track the delivery live, confirm it digitally and pay by cash or local digital methods. Operations, finance and support run from a central admin portal.
+**Haqegna** (ሀቀኛ) is an on-demand, **multi-vehicle goods delivery and transportation marketplace** for Ethiopia. It connects individuals and businesses (supermarkets, retail shops, furniture stores, hotels and other merchants) with verified drivers whose vehicle fits the goods: motorcycles, passenger cars, SUVs/station wagons, cargo three-wheelers, pickups and, later, trucks. Customers move anything from a single document to furniture, get an upfront price, track the delivery live, confirm it digitally and pay by cash or local digital methods. Operations, finance and support run from a central admin portal.
 
-> **Telalaki connects people and businesses with the right vehicle to move their goods from any pickup location to any destination.** It is a goods platform. It is **not** a passenger ride-hailing service.
+> **Haqegna connects people and businesses with the right vehicle to move their goods from any pickup location to any destination.** It is a goods platform. It is **not** a passenger ride-hailing service.
 
-> This project was originally specified as **"DRY-Cargo"** and has been renamed **Telalaki**. All documents use the new name. Brand and domain checks: A-01, Q-13.
+> This project was originally specified as **"DRY-Cargo"** and has been renamed **Haqegna**. All documents use the new name. Brand and domain checks: A-01, Q-13.
 
 | Package version | 1.2.0 |
 |---|---|
@@ -15,9 +15,9 @@
 ## 1. What is in the platform
 | Component | Technology (proposed, D-01) | Spec |
 |---|---|---|
-| Customer Mobile App "Telalaki" | Flutter (Android first) | DOC-11 |
-| Driver Mobile App "Telalaki Driver" | Flutter (Android first) | DOC-12 |
-| Admin Web Portal "Telalaki Admin" | Next.js + TypeScript (BFF) | DOC-13 |
+| Customer Mobile App "Haqegna" | Flutter (Android first) | DOC-11 |
+| Driver Mobile App "Haqegna Driver" | Flutter (Android first) | DOC-12 |
+| Admin Web Portal "Haqegna Admin" | Next.js + TypeScript (BFF) | DOC-13 |
 | Public web (landing + receiver tracking page) | Next.js | DOC-11 §10 |
 | Backend | Python FastAPI modular monolith — api, realtime (WebSocket), worker, scheduler | DOC-07, DOC-10 |
 | Data | PostgreSQL 16 + PostGIS, Redis 7, S3-compatible storage | DOC-09 |
@@ -27,7 +27,7 @@
 ## 2. Architecture at a glance
 ```mermaid
 flowchart LR
-    CA[Customer App] & DA[Driver App] -->|REST + WebSocket| API[(Telalaki Backend<br/>modular monolith)]
+    CA[Customer App] & DA[Driver App] -->|REST + WebSocket| API[(Haqegna Backend<br/>modular monolith)]
     AW[Admin Portal] -->|BFF| API
     PW[Tracking page] --> API
     API --> PG[(PostgreSQL + PostGIS)]
@@ -55,7 +55,7 @@ Complete list: [`INDEX.md`](INDEX.md). Terms: [`GLOSSARY.md`](GLOSSARY.md).
 Every document uses: **[CONFIRMED]** (from the brief or verified public source), **[PROPOSED]**, **[ASSUMPTION]** (A-xx), **[OPEN]** (Q-xx), **[DECISION]** (D-xx, all approved), **[BASELINE]** (approved launch values, editable as data in Admin), **[PLACEHOLDER — NOT FOR PRODUCTION]** (development/test values that must be replaced before the pilot; blocked in production by the system, D-16). Register: [`01-project-overview/ASSUMPTIONS-DECISIONS-OPEN-QUESTIONS.md`](01-project-overview/ASSUMPTIONS-DECISIONS-OPEN-QUESTIONS.md).
 
 ## 5. Key assumptions (summary)
-Addis Ababa pilot · Android first · on-demand single pickup/drop-off with one or more items · service types from express documents to furniture · pilot vehicles: motorcycle, sedan, SUV/wagon, cargo three-wheeler, pickup (trucks later) · Telalaki is an intermediary, not a carrier · pay after delivery (cash or Chapa) · 15 % commission · all prices are placeholders until the Owner approves pilot prices · in-country hosting for data-protection compliance · English + Amharic.
+Addis Ababa pilot · Android first · on-demand single pickup/drop-off with one or more items · service types from express documents to furniture · pilot vehicles: motorcycle, sedan, SUV/wagon, cargo three-wheeler, pickup (trucks later) · Haqegna is an intermediary, not a carrier · pay after delivery (cash or Chapa) · 15 % commission · all prices are placeholders until the Owner approves pilot prices · in-country hosting for data-protection compliance · English + Amharic.
 
 ## 6. Approved decisions (2026-12-05)
 All decisions D-01…D-18 are **approved**: stack (D-01), modular monolith (D-02), in-country hosting (D-03), Chapa first then direct telebirr (D-04), upfront pricing (D-05), pay after delivery (D-06), cash wallet limits (D-07), matching policy (D-08), 15 % commission (D-09, fares amended by D-16), Android first (D-10), delivery-code proof of delivery (D-11), weekly payouts (D-12), multi-vehicle goods marketplace scope (D-13), service types and multi-item goods (D-14), goods-to-vehicle fit rules (D-15), placeholder pricing control (D-16), pilot vehicle categories and helpers in MVP (D-17), merchant phasing (D-18). **Development can start.** Change log: [`CHANGELOG.md`](CHANGELOG.md).

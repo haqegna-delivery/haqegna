@@ -17,9 +17,9 @@
 |---|---|---|---|---|
 | `dev` (local) | Development | Docker Compose: postgres-postgis, redis, S3-compatible store (SeaweedFS; MinIO no longer publishes free images), ClamAV, mailpit, backend (hot reload), admin-web, public-web | Manual | Seed |
 | `ci` | Automated tests | Ephemeral runners + Testcontainers | Every push/PR | Fixtures |
-| `test` | QA functional testing, feature previews | K8s namespace `telalaki-test` | Merge to `main` (auto) | Synthetic |
-| `staging` | Pre-production, UAT, load tests, provider sandboxes | K8s namespace `telalaki-staging`, prod-like topology at reduced scale | Release tag `vX.Y.Z-rc.N` (auto) | Synthetic/anonymised |
-| `production` | Live | K8s `telalaki-prod` + data tier (DOC-07, deployment diagram) | Release tag `vX.Y.Z` + manual approval | Live |
+| `test` | QA functional testing, feature previews | K8s namespace `haqegna-test` | Merge to `main` (auto) | Synthetic |
+| `staging` | Pre-production, UAT, load tests, provider sandboxes | K8s namespace `haqegna-staging`, prod-like topology at reduced scale | Release tag `vX.Y.Z-rc.N` (auto) | Synthetic/anonymised |
+| `production` | Live | K8s `haqegna-prod` + data tier (DOC-07, deployment diagram) | Release tag `vX.Y.Z` + manual approval | Live |
 
 ## 2. Repository structure
 Monorepo as in DOC-07 §15 (`apps/`, `packages/`, `infra/`, `docs/`, `.github/`). CODEOWNERS per area (backend, mobile, admin, infra, docs). Each app has its own README with run/test commands.
@@ -63,7 +63,7 @@ Mobile pipeline: analyze → test → golden tests → build signed AAB (per fla
 | Monitoring stack | 1 node-equivalent (4 vCPU / 16 GB) + 500 GB storage |
 
 ## 6. Docker configuration
-- Backend image: multi-stage (`python:3.12-slim` builder with uv/pip wheels → slim runtime), non-root UID 10001, read-only root FS, `tini` init; entrypoint selects process type via `TELALAKI_PROCESS=api|realtime|worker|scheduler|migrate`.
+- Backend image: multi-stage (`python:3.12-slim` builder with uv/pip wheels → slim runtime), non-root UID 10001, read-only root FS, `tini` init; entrypoint selects process type via `HAQEGNA_PROCESS=api|realtime|worker|scheduler|migrate`.
 - Web images: `node:24-alpine` (Node 24 LTS, supported until April 2028) multi-stage, Next.js standalone output, non-root.
 - Health endpoints: `/healthz` (liveness, no dependencies), `/readyz` (DB + Redis reachable).
 - Images pinned by digest in Helm values; base images updated weekly by Renovate.
@@ -72,8 +72,8 @@ Mobile pipeline: analyze → test → golden tests → build signed AAB (per fla
 ## 7. Environment variables (12-factor; secrets via secret manager)
 | Variable | Example / note | Secret |
 |---|---|---|
-| `TELALAKI_ENV` | `local` / `test` / `staging` / `production`. `production` enables the placeholder price guard (ADR-017), which no other variable can disable | – |
-| `TELALAKI_PROCESS` | `api` | – |
+| `HAQEGNA_ENV` | `local` / `test` / `staging` / `production`. `production` enables the placeholder price guard (ADR-017), which no other variable can disable | – |
+| `HAQEGNA_PROCESS` | `api` | – |
 | `DATABASE_URL` | `postgresql+asyncpg://…` | ✓ |
 | `DATABASE_REPLICA_URL` | read replica | ✓ |
 | `REDIS_URL` / `REDIS_SENTINELS` | | ✓ |
@@ -96,13 +96,13 @@ Mobile pipeline: analyze → test → golden tests → build signed AAB (per fla
 | `SENTRY_DSN` | self-hosted GlitchTip/Sentry | ✓ |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | | – |
 | `CORS_ALLOWED_ORIGINS` | admin/public origins | – |
-| `PUBLIC_TRACKING_BASE_URL` | `https://track.telalaki.et` | – |
+| `PUBLIC_TRACKING_BASE_URL` | `https://track.haqegna.et` | – |
 | Admin web: `BACKEND_URL`, `SESSION_COOKIE_SECRET`, `NEXT_PUBLIC_MAPS_WEB_KEY` | | ✓ (secret) |
 | Flutter (build-time `--dart-define`): `API_BASE_URL`, `WS_URL`, `SENTRY_DSN`, `FLAVOR` | Maps key in `AndroidManifest` via Gradle per flavor | – |
 Business configuration lives in `system_settings`, not env vars.
 
 ## 8. Database migrations in deployment
-1. Helm pre-upgrade hook runs `migrate` Job (`alembic upgrade head`) with `telalaki_migrator` credentials.
+1. Helm pre-upgrade hook runs `migrate` Job (`alembic upgrade head`) with `haqegna_migrator` credentials.
 2. Migrations must be backward-compatible with the running version (expand/contract, DOC-09 §10).
 3. Job failure aborts the release; no application pods are updated.
 4. Data backfills run as worker tasks after deploy, idempotent and resumable.
@@ -130,7 +130,7 @@ Deploy windows: Mon–Thu 10:00–15:00 EAT; avoid Friday/weekend and holiday pe
 ## 11. Rollback procedures
 | Situation | Action |
 |---|---|
-| Bad application release, no schema change | `helm rollback telalaki <prev-revision>` (≤ 5 min); verify smoke tests |
+| Bad application release, no schema change | `helm rollback haqegna <prev-revision>` (≤ 5 min); verify smoke tests |
 | Release with expand-only migration | Roll back application only (schema stays — compatible by design) |
 | Destructive/contract migration problem | Never auto-downgrade; apply forward-fix migration; if data damaged → PITR to new cluster and controlled cut-over (DOC-26) |
 | Feature misbehaviour | Turn off feature flag (immediate, no deploy) |
@@ -138,7 +138,7 @@ Deploy windows: Mon–Thu 10:00–15:00 EAT; avoid Friday/weekend and holiday pe
 | Config change error | Revert setting (history in audit log) |
 
 ## 12. Mobile app release & Play Store requirements
-- Separate apps: **Telalaki** (`et.telalaki.customer`) and **Telalaki Driver** (`et.telalaki.driver`) — package names depend on domain decision (A-01).
+- Separate apps: **Haqegna** (`et.haqegna.customer`) and **Haqegna Driver** (`et.haqegna.driver`) — package names depend on domain decision (A-01).
 - Requirements to prepare: Google Play developer account (organisation, D-U-N-S/verification as required by Google at the time), app signing via Play App Signing, target API level per current Play requirement, **Data safety** form, privacy policy URL, content rating, store listings in English and Amharic, screenshots per form factor.
 - **Location permissions:** driver app uses a **foreground service of type `location`** while online; Play requires a foreground service declaration and justification video if applicable; avoid `ACCESS_BACKGROUND_LOCATION` unless Google's review requires it — if needed, prepare the permission declaration form and in-app prominent disclosure.
 - Full-screen intent permission (Android 14+) declaration for offer alerts.

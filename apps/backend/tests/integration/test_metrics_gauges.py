@@ -5,8 +5,8 @@ import os
 import pytest
 from sqlalchemy import text
 
-from telalaki.core import db, metrics
-from telalaki.entrypoints.gauges import collector
+from haqegna.core import db, metrics
+from haqegna.entrypoints.gauges import collector
 
 pytestmark = pytest.mark.integration
 

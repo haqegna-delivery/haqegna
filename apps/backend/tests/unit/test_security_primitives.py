@@ -6,15 +6,15 @@ import uuid
 import jwt as pyjwt
 import pytest
 
-from telalaki.core.config import Environment
-from telalaki.core.security.field_encryption import (
+from haqegna.core.config import Environment
+from haqegna.core.security.field_encryption import (
     FieldEncryptionConfigError,
     FieldEncryptionError,
     LocalAesGcmEncryptor,
     aad_for,
     field_encryptor_from_settings,
 )
-from telalaki.core.security.jwt import (
+from haqegna.core.security.jwt import (
     ACCESS_TOKEN_TTL_S,
     AccessTokenService,
     App,
@@ -22,8 +22,8 @@ from telalaki.core.security.jwt import (
     TokenError,
     TokenExpiredError,
 )
-from telalaki.core.security.otp import OtpHasher
-from telalaki.core.security.tokens import hash_token, new_token, token_matches
+from haqegna.core.security.otp import OtpHasher
+from haqegna.core.security.tokens import hash_token, new_token, token_matches
 from tests.conftest import make_settings
 
 P256_ORDER = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
@@ -157,8 +157,8 @@ def test_token_signed_with_other_key_rejected() -> None:
 def test_unsigned_and_hs256_tokens_rejected() -> None:
     svc = AccessTokenService(_keys())
     claims = {
-        "iss": "telalaki",
-        "aud": "telalaki-customer",
+        "iss": "haqegna",
+        "aud": "haqegna-customer",
         "sub": str(uuid.uuid4()),
         "sid": str(uuid.uuid4()),
         "app": "CUSTOMER",

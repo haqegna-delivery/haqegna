@@ -9,10 +9,10 @@ from typing import Any
 import httpx
 import pytest
 
-from telalaki.core import db
-from telalaki.core.config import get_settings
-from telalaki.modules.ledger.api import reconcile
-from telalaki.modules.notifications.api import process_outbox
+from haqegna.core import db
+from haqegna.core.config import get_settings
+from haqegna.modules.ledger.api import reconcile
+from haqegna.modules.notifications.api import process_outbox
 from tests.integration.auth_helpers import AuthEnv
 from tests.integration.test_dispatch import _driver
 from tests.integration.test_quotes import _customer

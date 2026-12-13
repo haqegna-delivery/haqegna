@@ -4,7 +4,7 @@ import datetime as dt
 
 import pytest
 
-from telalaki.modules.support import rules
+from haqegna.modules.support import rules
 
 NOW = dt.datetime(2026, 12, 6, 9, 0, tzinfo=dt.UTC)
 

@@ -146,7 +146,7 @@ See `diagrams/component-architecture.md`.
 All providers behind **ports/adapters**: `PaymentProvider`, `SmsProvider`, `PushProvider`, `EmailProvider`, `MapsProvider`, `StorageProvider`. Adapters are selected by configuration per country. Outbound calls use httpx with timeouts (connect 3 s, read 10 s), retries with exponential back-off for idempotent operations, and circuit breakers. Details DOC-17.
 
 ## 11. Mobile architecture
-- **Monorepo packages:** `telalaki_core` (models, API client generated from OpenAPI, auth, storage, localization, logging), `telalaki_ui` (design system components), `customer_app`, `driver_app`.
+- **Monorepo packages:** `haqegna_core` (models, API client generated from OpenAPI, auth, storage, localization, logging), `haqegna_ui` (design system components), `customer_app`, `driver_app`.
 - **Layering:** presentation (widgets) → application (Riverpod notifiers/controllers) → domain (entities, use cases) → data (repositories, API, local DB).
 - **Offline:** driver app persists trip actions in a drift (SQLite) outbox with idempotency keys; a sync service flushes in order when online.
 - **Background location:** Android foreground service with persistent notification while online; permissions flow "While in use" → explain → "Allow all the time" only if required by Play policy review (DOC-20 §12).
@@ -178,10 +178,10 @@ All providers behind **ports/adapters**: `PaymentProvider`, `SmsProvider`, `Push
 
 ## 15. Repository structure
 ```
-telalaki/
+haqegna/
 ├── apps/
 │   ├── backend/              # FastAPI modular monolith
-│   │   ├── src/telalaki/
+│   │   ├── src/haqegna/
 │   │   │   ├── core/         # config, db, security, errors, i18n, events, outbox
 │   │   │   ├── modules/      # identity, admin, customers, drivers, fleet, catalog, pricing,
 │   │   │   │                 # promotions, bookings, dispatch, tracking, payments, ledger,
@@ -195,8 +195,8 @@ telalaki/
 │   ├── admin_web/            # Next.js
 │   └── public_web/           # Next.js (landing + tracking)
 ├── packages/
-│   ├── telalaki_core/        # Dart shared
-│   └── telalaki_ui/          # Dart design system
+│   ├── haqegna_core/        # Dart shared
+│   └── haqegna_ui/          # Dart design system
 ├── infra/
 │   ├── docker/               # Dockerfiles, compose for local
 │   ├── helm/                 # charts per process

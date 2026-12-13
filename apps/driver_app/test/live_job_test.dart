@@ -1,28 +1,28 @@
 // LIVE check of the driver app's API layer against a running local backend
-// (Docker stack with the dispatch scheduler). Skipped unless TELALAKI_LIVE
+// (Docker stack with the dispatch scheduler). Skipped unless HAQEGNA_LIVE
 // names a JSON file with a driver's and a customer's tokens:
 //   {"driver": {"access_token", "refresh_token", "expires_in"}, "customer": {...}}
 // The driver must be ACTIVE with an approved PICKUP vehicle in Addis Ababa.
-//   TELALAKI_LIVE=/path/live.json flutter test test/live_job_test.dart
+//   HAQEGNA_LIVE=/path/live.json flutter test test/live_job_test.dart
 
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_driver/money/money_api.dart';
-import 'package:telalaki_driver/work/work_api.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_driver/money/money_api.dart';
+import 'package:haqegna_driver/work/work_api.dart';
 
-final _live = Platform.environment['TELALAKI_LIVE'];
+final _live = Platform.environment['HAQEGNA_LIVE'];
 final _base = Uri.parse(
-  Platform.environment['TELALAKI_API'] ?? 'http://127.0.0.1:8000',
+  Platform.environment['HAQEGNA_API'] ?? 'http://127.0.0.1:8000',
 );
 const _pickup = (9.0108, 38.7613);
 const _dropoff = (8.9806, 38.7578);
 
-Future<AuthController> _controller(Json tokens, TelalakiApp app) async {
+Future<AuthController> _controller(Json tokens, HaqegnaApp app) async {
   final store = TokenStore(MemoryKeyValueStore(), app);
   await store.writeLanguage('en');
   await store.writeTokens(
@@ -60,11 +60,11 @@ void main() {
       final setup = jsonDecode(File(_live!).readAsStringSync()) as Json;
       final driver = await _controller(
         setup['driver']! as Json,
-        TelalakiApp.driver,
+        HaqegnaApp.driver,
       );
       final customer = await _controller(
         setup['customer']! as Json,
-        TelalakiApp.customer,
+        HaqegnaApp.customer,
       );
       final api = WorkApi(driver, FileUploader(authorized: driver.authorized));
 
@@ -293,7 +293,7 @@ void main() {
       final week = await money.earnings('week');
       expect(week.trips, greaterThanOrEqualTo(today.trips));
       final wallet = await money.wallet();
-      // Cash kept by the driver: the commission is owed to Telalaki.
+      // Cash kept by the driver: the commission is owed to Haqegna.
       expect(wallet.balance, lessThan(0));
       final entries = await money.entries();
       expect(entries.items, isNotEmpty);
@@ -307,7 +307,7 @@ void main() {
       expect(perf.completed, greaterThanOrEqualTo(1));
     },
     skip: _live == null
-        ? 'set TELALAKI_LIVE to run against a local backend'
+        ? 'set HAQEGNA_LIVE to run against a local backend'
         : false,
     timeout: const Timeout(Duration(minutes: 4)),
   );

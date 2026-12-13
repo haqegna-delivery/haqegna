@@ -7,7 +7,7 @@ from collections.abc import AsyncIterator
 import pytest
 from redis.asyncio import Redis
 
-from telalaki.core.rate_limit import Limit, RateLimiter, RateLimitUnavailableError
+from haqegna.core.rate_limit import Limit, RateLimiter, RateLimitUnavailableError
 
 pytestmark = pytest.mark.integration
 

@@ -31,7 +31,7 @@ function request(action: string, body: unknown, headers: Record<string, string> 
     headers: {
       "content-type": "application/json",
       origin: ORIGIN,
-      "x-telalaki-csrf": "1",
+      "x-haqegna-csrf": "1",
       ...(cookies ? { cookie: cookies } : {}),
       ...headers,
     },
@@ -56,7 +56,7 @@ afterEach(() => {
 describe("CSRF (DOC-18 §5)", () => {
   it("rejects a request without the custom header", async () => {
     backend({});
-    const res = await handleAuthAction("login", request("login", {}, { "x-telalaki-csrf": "" }));
+    const res = await handleAuthAction("login", request("login", {}, { "x-haqegna-csrf": "" }));
     expect(res.status).toBe(403);
     expect(calls).toHaveLength(0);
   });
@@ -72,7 +72,7 @@ describe("CSRF (DOC-18 §5)", () => {
     const req = new NextRequest(`${ORIGIN}/bff/auth/logout`, {
       method: "POST",
       body: "{}",
-      headers: { "x-telalaki-csrf": "1", "sec-fetch-site": "same-origin" },
+      headers: { "x-haqegna-csrf": "1", "sec-fetch-site": "same-origin" },
     });
     expect((await handleAuthAction("logout", req)).status).toBe(200);
   });
@@ -166,7 +166,7 @@ describe("invite enrolment", () => {
     backend({
       "/auth/mfa/setup/start": {
         status: 200,
-        body: { otpauth_uri: "otpauth://totp/Telalaki%20Admin:a%40b.et?secret=ABC&issuer=Telalaki%20Admin", secret: "ABC" },
+        body: { otpauth_uri: "otpauth://totp/Haqegna%20Admin:a%40b.et?secret=ABC&issuer=Haqegna%20Admin", secret: "ABC" },
       },
     });
     const res = await handleAuthAction(

@@ -13,10 +13,10 @@ from typing import Any
 import httpx
 import pytest
 
-from telalaki.core.errors import AppError
-from telalaki.integrations.routes import Point, estimated_route
-from telalaki.modules.pricing.quoting import create_quotes
-from telalaki.modules.pricing.schemas import QuoteIn
+from haqegna.core.errors import AppError
+from haqegna.integrations.routes import Point, estimated_route
+from haqegna.modules.pricing.quoting import create_quotes
+from haqegna.modules.pricing.schemas import QuoteIn
 from tests.integration.auth_helpers import AuthEnv, make_auth_env
 
 pytestmark = pytest.mark.integration

@@ -2,7 +2,7 @@
 
 import pytest
 
-from telalaki.modules.catalog.service import _published, is_draft
+from haqegna.modules.catalog.service import _published, is_draft
 
 
 @pytest.mark.parametrize("version", ["draft", "draft-2026-12", "DRAFT-1"])

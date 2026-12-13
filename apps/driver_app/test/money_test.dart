@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_driver/main.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_driver/main.dart';
 
 import 'money_fake.dart';
 import 'onboarding_fake.dart';
@@ -16,7 +16,7 @@ Future<MoneyFake> _launch(WidgetTester tester) async {
   final backend = FakeBackend(profileStatus: 'DRIVER_REGISTERED');
   OnboardingFake(backend).status = 'ACTIVE';
   final money = MoneyFake(backend);
-  final store = TokenStore(backend.kv, TelalakiApp.driver);
+  final store = TokenStore(backend.kv, HaqegnaApp.driver);
   await store.writeLanguage('en');
   await store.writeTokens(
     StoredTokens(
@@ -25,7 +25,7 @@ Future<MoneyFake> _launch(WidgetTester tester) async {
       accessExpiresAt: DateTime.now().add(const Duration(minutes: 10)),
     ),
   );
-  final controller = backend.controller(TelalakiApp.driver);
+  final controller = backend.controller(HaqegnaApp.driver);
   await tester.pumpWidget(DriverApp(config: _config, controller: controller));
   await tester.runAsync(controller.start);
   await _settle(tester);
@@ -100,7 +100,7 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('wallet-balance'))).data,
       '-2,500.00 ETB',
     );
-    expect(find.text('You owe Telalaki this amount.'), findsOneWidget);
+    expect(find.text('You owe Haqegna this amount.'), findsOneWidget);
     expect(find.textContaining('cannot go online'), findsOneWidget);
     expect(
       tester.widget<OutlinedButton>(find.byKey(const Key('top-up'))).onPressed,

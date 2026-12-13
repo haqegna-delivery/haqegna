@@ -6,23 +6,23 @@ import uuid
 import pyotp
 import pytest
 
-from telalaki.core.config import Environment
-from telalaki.core.security import recovery_codes, totp
-from telalaki.core.security.breached_passwords import (
+from haqegna.core.config import Environment
+from haqegna.core.security import recovery_codes, totp
+from haqegna.core.security.breached_passwords import (
     BreachedListConfigError,
     Sha1SetChecker,
     breached_checker_from_settings,
 )
-from telalaki.core.security.passwords import (
+from haqegna.core.security.passwords import (
     UNUSABLE_PASSWORD,
     hash_password,
     password_problems,
     verify_password,
 )
-from telalaki.integrations.email import EmailConfigError, email_sender_from_settings
-from telalaki.modules.admin.deps import require
-from telalaki.modules.admin.rbac import PERMISSIONS, ROLES, SUPER_ADMIN
-from telalaki.modules.admin.service import AdminPrincipal
+from haqegna.integrations.email import EmailConfigError, email_sender_from_settings
+from haqegna.modules.admin.deps import require
+from haqegna.modules.admin.rbac import PERMISSIONS, ROLES, SUPER_ADMIN
+from haqegna.modules.admin.service import AdminPrincipal
 from tests.conftest import make_settings
 
 CHECKER = Sha1SetChecker.local_stand_in()
@@ -104,7 +104,7 @@ def test_totp_rejects_malformed(code: str) -> None:
 
 def test_provisioning_uri() -> None:
     uri = totp.provisioning_uri(totp.new_secret(), "ops@example.et")
-    assert uri.startswith("otpauth://totp/Telalaki%20Admin:ops%40example.et?secret=")
+    assert uri.startswith("otpauth://totp/Haqegna%20Admin:ops%40example.et?secret=")
 
 
 # ------------------------------------------------------------------ recovery codes

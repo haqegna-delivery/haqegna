@@ -4,7 +4,7 @@ import uuid
 
 import pytest
 
-from telalaki.modules.audit.service import canonical_json, compute_row_hash
+from haqegna.modules.audit.service import canonical_json, compute_row_hash
 
 BASE = {
     "occurred_at": "2026-12-05T09:52:00.000000+00:00",

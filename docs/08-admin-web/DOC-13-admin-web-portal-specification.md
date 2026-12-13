@@ -7,7 +7,7 @@
 | Date | 2026-12-05 |
 | Status | Approved — development baseline |
 | Owner | Frontend Web Architect / UI/UX Designer |
-| App | **Telalaki Admin** · `https://admin.telalaki.et` · Next.js + TypeScript |
+| App | **Haqegna Admin** · `https://admin.haqegna.et` · Next.js + TypeScript |
 | Related | DOC-05 (FR-ADM), API inventory §5, DOC-18 §4 (RBAC), `diagrams/admin-operational-workflow.md` |
 
 ## Table of contents

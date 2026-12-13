@@ -6,8 +6,8 @@ import uuid
 import httpx
 import pytest
 
-from telalaki.core.config import Settings
-from telalaki.integrations.sms import sms_sender_from_settings
+from haqegna.core.config import Settings
+from haqegna.integrations.sms import sms_sender_from_settings
 
 pytestmark = pytest.mark.integration
 
@@ -16,7 +16,7 @@ async def test_local_sms_reaches_mailpit() -> None:
     settings = Settings(sms_provider="local_mailpit")  # type: ignore[call-arg]
     sender = sms_sender_from_settings(settings)
     marker = f"code-check-{uuid.uuid4()}"
-    message_id = await sender.send("+251911000000", f"Your Telalaki code is 123456. {marker}")
+    message_id = await sender.send("+251911000000", f"Your Haqegna code is 123456. {marker}")
     assert message_id.startswith("local-")
     api = os.environ["MAILPIT_API_URL"]
     async with httpx.AsyncClient(base_url=api) as client:

@@ -13,7 +13,7 @@ async function follow(link: string): Promise<{ target: string | undefined; res: 
 
 describe("/track", () => {
   it("moves on to the tracking page with a relative address", async () => {
-    const { target, res } = await follow(`https://telalaki.et/t/${TOKEN}`);
+    const { target, res } = await follow(`https://haqegna.et/t/${TOKEN}`);
     expect(target).toBe(`/t/${TOKEN}`);
     expect(res.headers.get("location")).toBeNull();
     expect(res.headers.get("cache-control")).toBe("no-store");

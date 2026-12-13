@@ -6,8 +6,8 @@ from types import ModuleType
 
 import pytest
 
-from telalaki.modules.catalog.service import SIZE_PRESETS
-from telalaki.modules.fleet.models import CARGO_SPACE_TYPES, VEHICLE_CLASSES
+from haqegna.modules.catalog.service import SIZE_PRESETS
+from haqegna.modules.fleet.models import CARGO_SPACE_TYPES, VEHICLE_CLASSES
 
 MIGRATION = (
     Path(__file__).parents[2]

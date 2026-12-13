@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'booking_api.dart';
@@ -138,10 +138,10 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
         title: Text(widget.pickup ? l10n.pickupTitle : l10n.dropoffTitle),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
           Text(l10n.placeNoMap, style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: TelalakiSpacing.md),
+          const SizedBox(height: HaqegnaSpacing.md),
           OutlinedButton.icon(
             key: const Key('use-location'),
             onPressed: _busy ? null : _useLocation,
@@ -154,10 +154,10 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
               final places = snap.data ?? const <SavedPlace>[];
               if (places.isEmpty) return const SizedBox.shrink();
               return Padding(
-                padding: const EdgeInsets.only(top: TelalakiSpacing.md),
+                padding: const EdgeInsets.only(top: HaqegnaSpacing.md),
                 child: Wrap(
-                  spacing: TelalakiSpacing.sm,
-                  runSpacing: TelalakiSpacing.sm,
+                  spacing: HaqegnaSpacing.sm,
+                  runSpacing: HaqegnaSpacing.sm,
                   children: [
                     for (final s in places)
                       ActionChip(
@@ -171,10 +171,10 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
             },
           ),
           if (_point != null) ...[
-            const SizedBox(height: TelalakiSpacing.md),
+            const SizedBox(height: HaqegnaSpacing.md),
             Card(
               child: ListTile(
-                leading: const Icon(Icons.place, color: TelalakiColors.primary),
+                leading: const Icon(Icons.place, color: HaqegnaColors.primary),
                 title: Text(_source ?? l10n.placeFromLocation),
                 subtitle: Text(
                   '${_point!.$1.toStringAsFixed(5)}, ${_point!.$2.toStringAsFixed(5)}',
@@ -182,7 +182,7 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
               ),
             ),
           ],
-          const SizedBox(height: TelalakiSpacing.lg),
+          const SizedBox(height: HaqegnaSpacing.lg),
           TextField(
             key: const Key('address'),
             controller: _address,
@@ -203,7 +203,7 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
             ),
           ),
           if (_error != null) ErrorMessage(_error!),
-          const SizedBox(height: TelalakiSpacing.lg),
+          const SizedBox(height: HaqegnaSpacing.lg),
           PrimaryButton(
             key: const Key('place-continue'),
             label: l10n.continueButton,

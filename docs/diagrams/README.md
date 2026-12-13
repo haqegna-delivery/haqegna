@@ -1,4 +1,4 @@
-# Telalaki — Diagrams
+# Haqegna — Diagrams
 
 All diagrams are Mermaid (render natively on GitHub). Edit the source in these files; documents link here rather than copying diagrams.
 

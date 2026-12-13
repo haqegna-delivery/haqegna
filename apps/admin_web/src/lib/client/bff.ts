@@ -9,7 +9,7 @@ export async function bff<T = unknown>(action: string, body: unknown = {}): Prom
     response = await fetch(`/bff/auth/${action}`, {
       method: "POST",
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json", "X-Telalaki-CSRF": "1" },
+      headers: { "Content-Type": "application/json", "X-Haqegna-CSRF": "1" },
       body: JSON.stringify(body),
     });
   } catch {

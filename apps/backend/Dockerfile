@@ -27,7 +27,7 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen
 COPY alembic.ini ./
 COPY migrations ./migrations
-CMD ["uvicorn", "telalaki.entrypoints.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/src"]
+CMD ["uvicorn", "haqegna.entrypoints.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/src"]
 
 # ---- runtime (default target): non-root, tini, no build tools ----
 FROM python:3.12-slim AS runtime
@@ -37,7 +37,7 @@ RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends tini \
  && rm -rf /var/lib/apt/lists/* \
- && useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin telalaki
+ && useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin haqegna
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 COPY alembic.ini ./

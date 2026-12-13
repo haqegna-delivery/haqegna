@@ -6,8 +6,8 @@ from typing import cast
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from telalaki.core.errors import AppError
-from telalaki.modules.ratings.service import CUSTOMER_TAGS, DRIVER_TAGS, record
+from haqegna.core.errors import AppError
+from haqegna.modules.ratings.service import CUSTOMER_TAGS, DRIVER_TAGS, record
 
 NO_DB = cast(AsyncSession, None)
 

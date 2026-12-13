@@ -1,4 +1,4 @@
-# Telalaki Documentation — Change Log
+# Haqegna Documentation — Change Log
 
 ## 1.2.42 — 2026-12-09 — Samsung A54 results: driver app defects fixed
 - **Device testing (`docs/12-testing/ANDROID-DEVICE-TESTS.md` §6):** first results on a Samsung A54 (Android 16) over USB. Sign-in, consent, notification permission, the location service, offers, accepting a job and offline steps were tested; the camera steps, movement, Doze, battery settings and TalkBack still need the tester.
@@ -6,7 +6,7 @@
   - development builds were refused as "Update required" (version 0.1.0 under the 1.0.0 floor);
   - going offline left the location service and its notification running (stream restart race);
   - going online and locking the phone at once: Android refused the location service from the background and One UI froze the app, so positions stopped; going online also waited 15 s for a first fix;
-  - reopened without a network, the app stopped at "Can't connect to Telalaki". The account, app-config, checklist and open job are now kept from the last successful load and used only when there is no network; signing out deletes them;
+  - reopened without a network, the app stopped at "Can't connect to Haqegna". The account, app-config, checklist and open job are now kept from the last successful load and used only when there is no network; signing out deletes them;
   - saved steps were doubled in storage after a restart (the server applied them once);
   - after a refused saved step, the job title showed a later held step instead of the trip's status.
 - **Open:** one sign-out on the phone that the server did not cause, probably "Log out" tapped offline; not reproduced.
@@ -41,9 +41,9 @@
 
 ## 1.2.39 — 2026-12-06 — Milestone 8.7 records (public landing page)
 - **Landing page (DOC-07 §3: public web is landing + tracking; DOC-01: nothing beyond a landing page):** replaces the "under development" placeholder. All content is in English and Amharic:
-  - what Telalaki does, how it works in four steps, and the five vehicle categories active at launch (trucks later, per DOC-01);
+  - what Haqegna does, how it works in four steps, and the five vehicle categories active at launch (trucks later, per DOC-01);
   - that goods only are carried (never passengers) and dangerous or illegal goods are refused;
-  - "Drive with Telalaki";
+  - "Drive with Haqegna";
   - the cities served and the support phone, read from the public app configuration (API-014) and omitted when unavailable;
   - a "track a delivery" form that accepts the SMS link or the bare token and works without JavaScript.
 - **No invented facts:** no prices, no store links (the apps are not published; the page says links will appear), and no terms or privacy links until counsel-approved texts exist.
@@ -53,7 +53,7 @@
 ## 1.2.38 — 2026-12-06 — Milestone 8.6 records (driver location while online)
 - **Defect fixed:** the driver's position was sent only by the work-screen heartbeat, which pauses while a job is open. During a job, which is when customers and receivers track their goods, no positions reached the server. Positions are now reported by their own service for as long as the driver is online, on a job or not. Regression test added.
 - **Background location (DOC-12 §7, §10):**
-  - While online, positions come from a location foreground service with an ongoing notification ("Telalaki: you are online") on Android (`FOREGROUND_SERVICE_LOCATION`, `POST_NOTIFICATIONS`). On iOS the when-in-use permission is used with the background indicator (`UIBackgroundModes: location`).
+  - While online, positions come from a location foreground service with an ongoing notification ("Haqegna: you are online") on Android (`FOREGROUND_SERVICE_LOCATION`, `POST_NOTIFICATIONS`). On iOS the when-in-use permission is used with the background indicator (`UIBackgroundModes: location`).
   - Background-location ("Always") permission is not requested, as the spec says.
   - Fixes arrive every 10 s or 25 m and are sent in batches of up to 100. They are kept when the network is down.
 - **Consent:** before the first time online, the driver is told what is shared, when, that it stops offline, and how to allow background running in battery settings. The answer is kept on the device.
@@ -84,7 +84,7 @@
   - Wallet (balance owed either way, warning and blocking limits, statement). Top-up is shown as not available until Chapa exists.
   - Payouts (payable amount and why a payout cannot be requested; methods masked to the last four digits; adding a method is confirmed with an SMS code and the 24 h cooling period is shown; one request a day with an `Idempotency-Key`; history).
   - Job history with filters, and performance (rating, 30-day rates, warnings explained).
-- **Live check of the driver app:** `apps/driver_app/test/live_job_test.dart` runs the app's own API layer against a running local stack (skipped unless `TELALAKI_LIVE` is set). The run completed a real job: real dispatch offer, accept, geofence refusal, replayed event applied once, photo uploads to object storage, delivery code (wrong then right), cash, rating. It then read earnings, wallet, statement, payouts, history and performance. Verified in the database: SEARCHING → … → COMPLETED, PAID, 2 photos. No integration defects in the driver API layer. The fare is before rounding and the customer pays the rounded total, which is by design.
+- **Live check of the driver app:** `apps/driver_app/test/live_job_test.dart` runs the app's own API layer against a running local stack (skipped unless `HAQEGNA_LIVE` is set). The run completed a real job: real dispatch offer, accept, geofence refusal, replayed event applied once, photo uploads to object storage, delivery code (wrong then right), cash, rating. It then read earnings, wallet, statement, payouts, history and performance. Verified in the database: SEARCHING → … → COMPLETED, PAID, 2 photos. No integration defects in the driver API layer. The fare is before rounding and the customer pays the rounded total, which is by design.
 - **Verified:** core 36, driver 21 (one live, skipped in CI), customer 9 tests; analyzers clean.
 
 ## 1.2.35 — 2026-12-06 — Milestone 8.3 records (public web: receiver tracking page)
@@ -132,7 +132,7 @@
 ## 1.2.31 — 2026-12-06 — Milestone 7.1 records (admin web: operations screens)
 - **Dashboard (AS-04, API-210/211):** the home page shows live alerts (SOS, stuck trips, lost GPS, failed payments, expiring documents; linked to the trip or driver) and the figures for today, 7 days, 30 days or 12 months, with a daily table. Admins without `dashboard.view` see the welcome page.
 - **Trip desk (AS-13/14, API-250…255):** trip list with status tabs and search by reference or customer; trip detail with summary, parties, money, timeline, proofs, offers, payments, tickets and ledger postings. Actions, shown only with the permission and in the allowed states:
-  - cancel on behalf of the customer, driver or Telalaki, with a fee from 0 up to the amount the backend allows;
+  - cancel on behalf of the customer, driver or Haqegna, with a fee from 0 up to the amount the backend allows;
   - assign or reassign by driver ID, with a reason. When the goods do not fit, the failing rules are listed and the admin must tick each F2–F7 rule to override it; F1 is shown as never overridable;
   - proof-of-delivery override with the receiver's name and how delivery was verified.
 - **Customers (AS-16/17, API-220…223):** list with search, status tabs and an "owes money" filter; detail with profile, balance owed, trips, payments, tickets and ratings; suspend and reactivate with a reason.
@@ -361,7 +361,7 @@
   - The endpoint is idempotent (`Idempotency-Key`), and cash is confirmed once.
 - **A different cash amount** needs a note. It answers `202 UNDER_REVIEW` and raises a `trip.cash_mismatch` outbox event for support. Nothing is posted, and the trip stays delivered and unpaid until resolved or the full amount is confirmed.
 - **Driver wallet (API-084/085, FR-DRV-18, DS-24):**
-  - The balance is shown as positive when Telalaki owes the driver.
+  - The balance is shown as positive when Haqegna owes the driver.
   - The response includes the warning (−1,500 ETB) and blocking (−2,000 ETB) limits from the new settings `wallet.warning_limit_santim` and `wallet.blocking_limit_santim`, and a state of OK, WARNING or BLOCKED.
   - The statement is paginated with a cursor.
 - **FR-DRV-05:** a driver whose balance is at or below the blocking limit cannot go online (`WALLET_BLOCKED`).
@@ -467,7 +467,7 @@
 
 ## 1.2.12 — 2026-12-05 — Milestone 3.5 records (driver app onboarding)
 - Driver app: DS-05 onboarding checklist, DS-06 live selfie (front camera, no gallery), DS-07 identity documents and licence (blur warning with retake), DS-08 vehicle details with measured cargo space checked against the category limits, DS-09 class-specific vehicle documents and photos, DS-11 review and submit, DS-12 application status (pending, changes requested with reasons, rejected, approved with the training checklist).
-- Uploads go straight to object storage through signed URLs (shared `FileUploader` in `telalaki_core`).
+- Uploads go straight to object storage through signed URLs (shared `FileUploader` in `haqegna_core`).
 - Deviations, to confirm: the plate region is typed (2–4 letters, default `AA`) because the official region code list is not in the docs yet; DS-10 payout method waits for payouts; the commission-terms consent on DS-11 waits for the commission terms text (M4), so DS-11 asks only for the accuracy and goods-only declarations; the blur threshold is an initial value to tune with real photos in the pilot.
 - New English strings fall back to English in Amharic until the translators add them (`build/untranslated_messages.json`), as the translation rules require.
 - CI builds a debug APK of both apps (no Android SDK on the development machine).
@@ -525,7 +525,7 @@
 - DOC-09 §3 and §10 record migration `0003` (identity, admin/RBAC, audit and outbox tables, plus the reference seed for languages, Ethiopia and Addis Ababa) and two additions to the reference schema: `admin_auth_tokens` (single-use invite and password-reset links) and `admin_recovery_codes` (hashed TOTP recovery codes). §10 also records how the audit hash chain is computed. Scope and requirements are unchanged.
 
 ## 1.2.2 — 2026-12-05 — Database role hardening (DOC-09 only)
-- DOC-09 §9 records how the role rules are implemented and tested: role bootstrap script, migrations only as `telalaki_migrator` (never superuser), app role read-only on `alembic_version`, append-only grants for `audit_logs` and the ledger tables from one policy, and a test that checks every table. The privileges themselves are unchanged.
+- DOC-09 §9 records how the role rules are implemented and tested: role bootstrap script, migrations only as `haqegna_migrator` (never superuser), app role read-only on `alembic_version`, append-only grants for `audit_logs` and the ledger tables from one policy, and a test that checks every table. The privileges themselves are unchanged.
 
 ## 1.2.1 — 2026-12-05 — Milestone 1 tooling (DOC-20 only)
 - Web runtime moves from Node 22 to **Node 24 LTS**, approved by the Project Owner: Node 22 support ends in April 2027, before the planned launch.
@@ -535,7 +535,7 @@
 Implements change request [CR-001](change-requests/CR-001-multi-vehicle-goods-marketplace.md), approved by the Project Owner on 2026-12-05.
 
 ### Scope
-- Telalaki is repositioned as an on-demand, **multi-vehicle goods delivery and transportation marketplace** for individuals and businesses, for goods from a single document to furniture. It is explicitly not passenger ride-hailing (D-13).
+- Haqegna is repositioned as an on-demand, **multi-vehicle goods delivery and transportation marketplace** for individuals and businesses, for goods from a single document to furniture. It is explicitly not passenger ride-hailing (D-13).
 - Eight configurable **service types** and a **multi-item goods model** with size presets; weight stored in grams (D-14).
 - **Goods-to-vehicle fit rules F1–F7**, checked at quote time and at offer time against the driver's own vehicle (D-15, ADR-016).
 - Vehicle classes from motorcycle to medium truck. Pilot categories: motorcycle, sedan, SUV/wagon, cargo three-wheeler and pickup; trucks built but inactive; large trucks reserved (D-17).
@@ -576,7 +576,7 @@ Approved by the Project Sponsor, who delegated the remaining decisions to the do
 - Q-13 brand and colour palette approved.
 - Q-14 Ethiopian-calendar display moved to R2.
 - Q-15 masked calling moved to R2.
-- Q-16 SMS sender ID "TELALAKI".
+- Q-16 SMS sender ID "HAQEGNA".
 
 ### Remaining external confirmations (pilot launch gate, not development blockers)
 - Q-01 and Q-02 licensing.
@@ -590,4 +590,4 @@ Approved by the Project Sponsor, who delegated the remaining decisions to the do
 - Action items ACT-01…ACT-06 added (REG-01 §5).
 
 ## 1.0.0 — 2026-12-05 — Initial package
-- Complete package DOC-01…DOC-28 with the README, index, glossary, diagrams, schema, API inventory, test plans and traceability matrix. The project was renamed from DRY-Cargo to Telalaki.
+- Complete package DOC-01…DOC-28 with the README, index, glossary, diagrams, schema, API inventory, test plans and traceability matrix. The project was renamed from DRY-Cargo to Haqegna.

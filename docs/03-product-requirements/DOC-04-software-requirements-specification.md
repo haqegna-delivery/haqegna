@@ -14,7 +14,7 @@
 
 ## 1. Introduction
 ### 1.1 Purpose
-Defines the software system Telalaki at a level that allows design, implementation and verification. Functional requirements are enumerated in **DOC-05**, non-functional in **DOC-06**; this SRS ties them to system boundaries, interfaces and data.
+Defines the software system Haqegna at a level that allows design, implementation and verification. Functional requirements are enumerated in **DOC-05**, non-functional in **DOC-06**; this SRS ties them to system boundaries, interfaces and data.
 
 ### 1.2 Scope
 Software products: Customer App, Driver App, Admin Portal, Backend Platform (API, Realtime gateway, Worker, Scheduler), Public tracking page, Database. Infrastructure is specified in DOC-20.
@@ -24,7 +24,7 @@ See `docs/GLOSSARY.md`.
 
 ## 2. Overall description
 ### 2.1 Product perspective
-Telalaki is a new, self-contained system integrating with external services. See `diagrams/system-context.md`.
+Haqegna is a new, self-contained system integrating with external services. See `diagrams/system-context.md`.
 
 ### 2.2 User classes
 | Class | Interface | Frequency | Technical skill |
@@ -57,8 +57,8 @@ DOC-11 (customer), DOC-12 (driver), DOC-13 (admin), DOC-14 (design system).
 ### 3.2 Software interfaces
 | Interface | Direction | Protocol | Spec |
 |---|---|---|---|
-| Telalaki REST API v1 | Apps → Backend | HTTPS/JSON | DOC-10 |
-| Telalaki Realtime | Apps ↔ Backend | WSS (JSON messages) | DOC-10 §11 |
+| Haqegna REST API v1 | Apps → Backend | HTTPS/JSON | DOC-10 |
+| Haqegna Realtime | Apps ↔ Backend | WSS (JSON messages) | DOC-10 §11 |
 | Google Maps Platform (Places, Geocoding, Routes, Maps SDK/JS) | Apps/Backend → Google | HTTPS | DOC-17 §2 |
 | Chapa | Backend ↔ Chapa | HTTPS + webhooks | DOC-17 §4 |
 | telebirr (Phase 2) | Backend/App ↔ Ethio telecom | HTTPS H5/In-App SDK | DOC-17 §4 |

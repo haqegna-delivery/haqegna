@@ -18,7 +18,7 @@ export async function adminWrite<T = unknown>(
   idempotencyKey?: string,
 ): Promise<WriteResult<T>> {
   let response: Response;
-  const headers: Record<string, string> = { "Content-Type": "application/json", "X-Telalaki-CSRF": "1" };
+  const headers: Record<string, string> = { "Content-Type": "application/json", "X-Haqegna-CSRF": "1" };
   if (ifMatch) headers["If-Match"] = ifMatch;
   if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
   try {

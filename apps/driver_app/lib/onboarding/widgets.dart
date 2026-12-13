@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'capture.dart';
@@ -110,7 +110,7 @@ class StatusIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final (icon, color) = switch (status) {
-      'APPROVED' => (Icons.verified, TelalakiColors.success),
+      'APPROVED' => (Icons.verified, HaqegnaColors.success),
       'PENDING' || 'PROVIDED' => (Icons.check_circle_outline, scheme.primary),
       'REJECTED' || 'EXPIRED' => (Icons.error_outline, scheme.error),
       _ => (Icons.radio_button_unchecked, scheme.outline),
@@ -143,9 +143,9 @@ class CaptureTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Card(
-      margin: const EdgeInsets.only(bottom: TelalakiSpacing.sm),
+      margin: const EdgeInsets.only(bottom: HaqegnaSpacing.sm),
       child: ListTile(
-        minVerticalPadding: TelalakiSpacing.sm,
+        minVerticalPadding: HaqegnaSpacing.sm,
         leading: StatusIcon(status),
         title: Text(label),
         subtitle: Text([itemStatusText(l10n, status), ?note].join(' · ')),
@@ -156,7 +156,7 @@ class CaptureTile extends StatelessWidget {
               )
             : preview != null
             ? ClipRRect(
-                borderRadius: BorderRadius.circular(TelalakiSpacing.sm),
+                borderRadius: BorderRadius.circular(HaqegnaSpacing.sm),
                 child: Image.memory(
                   preview!,
                   width: 48,

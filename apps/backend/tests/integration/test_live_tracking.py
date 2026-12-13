@@ -14,18 +14,18 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from telalaki.core import db
-from telalaki.core.config import get_settings
-from telalaki.core.redis import create_redis
-from telalaki.entrypoints.realtime import create_app as create_realtime_app
-from telalaki.modules.bookings.api import trip_secrets_from_settings
-from telalaki.modules.notifications.api import (
+from haqegna.core import db
+from haqegna.core.config import get_settings
+from haqegna.core.redis import create_redis
+from haqegna.entrypoints.realtime import create_app as create_realtime_app
+from haqegna.modules.bookings.api import trip_secrets_from_settings
+from haqegna.modules.notifications.api import (
     Delivery,
     ReceiverLinks,
     process_outbox,
     send_queued_sms,
 )
-from telalaki.modules.realtime import socket
+from haqegna.modules.realtime import socket
 from tests.integration.test_driver_review import Env, _staff
 from tests.integration.test_driver_review import env as env
 from tests.integration.test_notifications import CapturingSms

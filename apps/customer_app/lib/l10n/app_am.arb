@@ -1,6 +1,6 @@
 {
   "@@locale": "am",
-  "appTitle": "ተላላኪ",
+  "appTitle": "ሀቀኛ",
   "homeGreeting": "ሰላም፣ {name}",
   "profileTitle": "የእርስዎ መረጃ",
   "fullNameLabel": "ሙሉ ስም",
@@ -23,7 +23,7 @@
   "locationOff": "የአካባቢ አገልግሎትን ያብሩ እና እንደገና ይሞክሩ።",
   "locationDenied": "የአካባቢ ፈቃድ ተዘግቷል። በቅንብሮች ውስጥ ይፍቀዱ ወይም የተቀመጠ ቦታ ይጠቀሙ።",
   "locationUnavailable": "አካባቢዎ ሊገኝ አልቻለም። ከቤት ውጭ እንደገና ይሞክሩ።",
-  "placeOutside": "ተላላኪ እዚህ ገና አይሰራም።",
+  "placeOutside": "ሀቀኛ እዚህ ገና አይሰራም።",
   "addressLabel": "አድራሻ",
   "addressHelp": "አካባቢ፣ መንገድ ወይም ሕንፃ — ሹፌር እንደሚጠይቀው",
   "landmarkLabel": "ምልክት (አማራጭ)",

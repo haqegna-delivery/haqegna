@@ -1,11 +1,11 @@
-# Telalaki — Glossary of Business and Technical Terms
+# Haqegna — Glossary of Business and Technical Terms
 
 Version 1.2.0 · 2026-12-05 · Amharic equivalents are **drafts** for translator review (DOC-14 §10).
 
 ## Business terms
 | Term | Amharic (draft) | Definition |
 |---|---|---|
-| Telalaki | ተላላኪ | Product and brand name of the platform (formerly "DRY-Cargo"). |
+| Haqegna | ሀቀኛ | Product and brand name of the platform (formerly "DRY-Cargo"). |
 | Customer | ደንበኛ | Person or business that books delivery or transport of goods. |
 | Merchant | *(translator to provide, ACT-04)* | Business customer (supermarket, retail shop, furniture store, hotel…). Uses a normal customer account at MVP; dedicated merchant accounts from R1.2 (D-18). |
 | Order reference | *(translator to provide, ACT-04)* | Optional reference (≤ 64 characters) a customer or merchant attaches to a booking, e.g. a shop's own order number. |
@@ -31,7 +31,7 @@ Version 1.2.0 · 2026-12-05 · Amharic equivalents are **drafts** for translator
 | Upfront price | ቅድመ ዋጋ | Price shown and locked before booking. |
 | Fare (F) | ታሪፍ | Transport fare incl. helpers, waiting and approved adjustments, before discount. |
 | Total (T) | ጠቅላላ ክፍያ | Amount the customer pays (fare + service fee − discount). |
-| Commission (K) | ኮሚሽን | Telalaki's percentage share of the transport fare. |
+| Commission (K) | ኮሚሽን | Haqegna's percentage share of the transport fare. |
 | Service fee (S) | የአገልግሎት ክፍያ | Optional fixed platform fee paid by the customer. |
 | Driver earning (E) | የአሽከርካሪ ገቢ | Fare minus commission. |
 | Waiting charge | የመቆያ ክፍያ | Fee for waiting beyond free minutes. |
@@ -39,7 +39,7 @@ Version 1.2.0 · 2026-12-05 · Amharic equivalents are **drafts** for translator
 | No-show | ያልተገኘ | Customer not present at pickup after the waiting period. |
 | Delivery code | የማስረከቢያ ኮድ | 4-digit code shared with the receiver; entered by the driver to confirm delivery. |
 | Proof of delivery (POD) | የማስረከብ ማረጋገጫ | Evidence of delivery: code, photo, optional signature, time and location. |
-| Wallet | ዋሌት | Driver's account balance with Telalaki (positive = Telalaki owes the driver). |
+| Wallet | ዋሌት | Driver's account balance with Haqegna (positive = Haqegna owes the driver). |
 | Blocking limit | የማገጃ ገደብ | Negative wallet balance at which the driver cannot go online. |
 | Top-up | መሙላት | Driver payment to settle a negative balance. |
 | Payout | ክፍያ ማስተላለፍ | Transfer of driver earnings to bank/mobile wallet. |

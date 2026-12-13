@@ -333,6 +333,27 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.2.8"
+  haqegna_auth:
+    dependency: "direct main"
+    description:
+      path: "../../packages/haqegna_auth"
+      relative: true
+    source: path
+    version: "0.1.0"
+  haqegna_core:
+    dependency: "direct main"
+    description:
+      path: "../../packages/haqegna_core"
+      relative: true
+    source: path
+    version: "0.1.0"
+  haqegna_ui:
+    dependency: "direct main"
+    description:
+      path: "../../packages/haqegna_ui"
+      relative: true
+    source: path
+    version: "0.1.0"
   hooks:
     dependency: transitive
     description:
@@ -786,27 +807,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
-  telalaki_auth:
-    dependency: "direct main"
-    description:
-      path: "../../packages/telalaki_auth"
-      relative: true
-    source: path
-    version: "0.1.0"
-  telalaki_core:
-    dependency: "direct main"
-    description:
-      path: "../../packages/telalaki_core"
-      relative: true
-    source: path
-    version: "0.1.0"
-  telalaki_ui:
-    dependency: "direct main"
-    description:
-      path: "../../packages/telalaki_ui"
-      relative: true
-    source: path
-    version: "0.1.0"
   term_glyph:
     dependency: transitive
     description:

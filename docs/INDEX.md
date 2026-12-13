@@ -1,4 +1,4 @@
-# Telalaki — Documentation Index
+# Haqegna — Documentation Index
 
 Version 1.2.0 · 2026-12-05 · Owner: Technical Documentation Specialist
 

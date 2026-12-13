@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Telalaki image (DOC-20 §6): Next.js standalone output, non-root.
+# Haqegna image (DOC-20 §6): Next.js standalone output, non-root.
 FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./

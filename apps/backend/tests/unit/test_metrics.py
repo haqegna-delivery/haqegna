@@ -5,12 +5,12 @@ from collections.abc import Callable
 import httpx
 from fastapi import APIRouter, FastAPI
 
-from telalaki.core import metrics
+from haqegna.core import metrics
 
 
 def _count(method: str, route: str, status: str) -> float:
     value = metrics.registry.get_sample_value(
-        "telalaki_http_requests_total",
+        "haqegna_http_requests_total",
         {"app": "api", "method": method, "route": route, "status": status},
     )
     return value or 0.0
@@ -59,7 +59,7 @@ async def test_requests_are_counted_by_route_template(
         s.labels.get("route")
         for m in metrics.registry.collect()
         for s in m.samples
-        if s.name == "telalaki_http_requests_total"
+        if s.name == "haqegna_http_requests_total"
     }
     assert not any("secret-id" in (r or "") for r in labels)
 
@@ -73,5 +73,5 @@ def test_scrape_endpoint_serves_the_registry() -> None:
             text = r.read().decode()
     finally:
         server.shutdown()
-    assert "telalaki_drivers_online 7.0" in text
-    assert "telalaki_http_request_duration_seconds_bucket" in text
+    assert "haqegna_drivers_online 7.0" in text
+    assert "haqegna_http_request_duration_seconds_bucket" in text

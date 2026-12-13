@@ -26,7 +26,7 @@ export const TOKEN = /^[A-Za-z0-9_-]{20,100}$/;
 export const FINAL = new Set(["DELIVERED", "COMPLETED", "CANCELLED", "DELIVERY_FAILED", "RETURNED"]);
 
 export function apiUrl(env: NodeJS.ProcessEnv = process.env): string {
-  const production = env.NODE_ENV === "production" && env.TELALAKI_ENV !== "local";
+  const production = env.NODE_ENV === "production" && env.HAQEGNA_ENV !== "local";
   const url = env.PUBLIC_API_URL ?? (production ? "" : "http://localhost:8000");
   if (!url) throw new Error("PUBLIC_API_URL is required in production");
   return url.replace(/\/$/, "");

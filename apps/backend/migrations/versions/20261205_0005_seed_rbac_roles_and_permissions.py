@@ -1,6 +1,6 @@
 """Seed system roles and permissions from DOC-18 §4 (M2.3).
 
-Data is frozen here; ``telalaki.modules.admin.rbac`` is the runtime catalog and an
+Data is frozen here; ``haqegna.modules.admin.rbac`` is the runtime catalog and an
 integration test checks the database matches it. Role ids are fixed for every environment.
 
 Revision ID: 0005

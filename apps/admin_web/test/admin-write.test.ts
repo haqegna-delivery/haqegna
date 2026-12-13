@@ -28,7 +28,7 @@ function request(method: string, path: string, body: unknown, headers: Record<st
     headers: {
       "content-type": "application/json",
       origin: ORIGIN,
-      "x-telalaki-csrf": "1",
+      "x-haqegna-csrf": "1",
       ...(session ? { cookie: `${SESSION_COOKIE}=session-token` } : {}),
       ...headers,
     },
@@ -68,7 +68,7 @@ describe("admin write allowlist", () => {
 describe("handleAdminWrite", () => {
   it("rejects a request without the CSRF header", async () => {
     backend(204);
-    const res = await handleAdminWrite(request("POST", `drivers/${D}/approve`, {}, { "x-telalaki-csrf": "" }), ["drivers", D, "approve"]);
+    const res = await handleAdminWrite(request("POST", `drivers/${D}/approve`, {}, { "x-haqegna-csrf": "" }), ["drivers", D, "approve"]);
     expect(res.status).toBe(403);
     expect(calls).toHaveLength(0);
   });

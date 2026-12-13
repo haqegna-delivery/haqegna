@@ -19,13 +19,13 @@ Play App Signing (DOC-20 §12): Google holds the **app signing key**; we hold an
 
 Create the upload key once per app, on a trusted machine, by the release owner:
 
-    keytool -genkeypair -v -keystore telalaki-driver-upload.jks -alias upload \
+    keytool -genkeypair -v -keystore haqegna-driver-upload.jks -alias upload \
       -keyalg RSA -keysize 4096 -validity 10000
 
 - Store the `.jks` file and both passwords in the organisation's password manager or secret store, with a second copy offline. `*.jks`, `*.keystore` and `key.properties` are git-ignored, and gitleaks runs in CI.
 - **Local release build** (release owner only): create `apps/<app>/android/key.properties` (git-ignored):
 
-      storeFile=/absolute/path/telalaki-driver-upload.jks
+      storeFile=/absolute/path/haqegna-driver-upload.jks
       storePassword=…
       keyAlias=upload
       keyPassword=…
@@ -34,12 +34,12 @@ Create the upload key once per app, on a trusted machine, by the release owner:
 
   | Name | Kind | Value |
   |---|---|---|
-  | `TELALAKI_UPLOAD_KEYSTORE_B64` | secret | `base64 -w0 telalaki-<app>-upload.jks` |
-  | `TELALAKI_UPLOAD_STORE_PASSWORD`, `TELALAKI_UPLOAD_KEY_ALIAS`, `TELALAKI_UPLOAD_KEY_PASSWORD` | secret | |
-  | `TELALAKI_PROD_API_BASE_URL`, `TELALAKI_PROD_WS_URL` | variable | `https://…`, `wss://…` (the prod flavor refuses anything else) |
+  | `HAQEGNA_UPLOAD_KEYSTORE_B64` | secret | `base64 -w0 haqegna-<app>-upload.jks` |
+  | `HAQEGNA_UPLOAD_STORE_PASSWORD`, `HAQEGNA_UPLOAD_KEY_ALIAS`, `HAQEGNA_UPLOAD_KEY_PASSWORD` | secret | |
+  | `HAQEGNA_PROD_API_BASE_URL`, `HAQEGNA_PROD_WS_URL` | variable | `https://…`, `wss://…` (the prod flavor refuses anything else) |
 
   One environment holds one key, so the two apps need either one shared upload key or two environments. A shared key is simpler; separate keys limit the impact of a leak. **Decision for the release owner.**
-- Without a key, `flutter build apk|appbundle --release` stops with "No upload key", which CI checks on every change. `TELALAKI_ALLOW_DEBUG_SIGNING=true` allows a debug-signed release build for local tests only; Play rejects such builds.
+- Without a key, `flutter build apk|appbundle --release` stops with "No upload key", which CI checks on every change. `HAQEGNA_ALLOW_DEBUG_SIGNING=true` allows a debug-signed release build for local tests only; Play rejects such builds.
 - If the upload key is lost or leaked, ask Google Play support to reset it. The app signing key is unaffected.
 
 ## 3. Release artifacts
@@ -58,7 +58,7 @@ When a registry exists, the images step pushes by digest instead of saving tarba
 2. CI runs every migration from an empty database (backend integration suite) and the reference schema check (`security` workflow).
 3. **Before production:**
    - restore the latest production backup into staging (`verify_restore.py --dump …`);
-   - run `TELALAKI_PROCESS=migrate` against it and time it;
+   - run `HAQEGNA_PROCESS=migrate` against it and time it;
    - run the integration smoke against staging.
 4. **In production:** confirm the backup and WAL are healthy (DOC-26 §3). Then run the `migrate` process with the migrator credentials **before** updating application pods. On failure, stop: the old pods keep running on the unchanged schema.
 5. Never run `alembic downgrade` in production (DOC-20 §11). Fix forward; if data is damaged, use PITR to a new cluster (DOC-26 §5).
@@ -95,7 +95,7 @@ Keep the previous release's artifacts until the next release has run for 7 days.
 2. Run `migrate`.
 3. Create the first Super Admin with:
 
-       python -m telalaki.entrypoints.admin_bootstrap --email … --name "…"
+       python -m haqegna.entrypoints.admin_bootstrap --email … --name "…"
 
    Hand the printed single-use invite link (72 h) to that person over a secure channel; they set a password and an authenticator app. There are no default credentials.
 4. Configure in the admin portal:

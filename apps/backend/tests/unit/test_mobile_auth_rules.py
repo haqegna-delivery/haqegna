@@ -2,13 +2,13 @@ import datetime as dt
 
 import pytest
 
-from telalaki.core.config import Environment
-from telalaki.core.names import clean_person_name
-from telalaki.core.phone import InvalidPhoneError, mask_phone, normalize_et_mobile
-from telalaki.entrypoints.api import create_app
-from telalaki.integrations.sms import SmsConfigError, sms_sender_from_settings
-from telalaki.modules.drivers.service import age_on
-from telalaki.modules.identity.deps import IdentityConfigError
+from haqegna.core.config import Environment
+from haqegna.core.names import clean_person_name
+from haqegna.core.phone import InvalidPhoneError, mask_phone, normalize_et_mobile
+from haqegna.entrypoints.api import create_app
+from haqegna.integrations.sms import SmsConfigError, sms_sender_from_settings
+from haqegna.modules.drivers.service import age_on
+from haqegna.modules.identity.deps import IdentityConfigError
 from tests.conftest import make_settings
 
 

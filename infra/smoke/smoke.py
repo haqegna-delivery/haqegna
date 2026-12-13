@@ -49,7 +49,7 @@ _opener = urllib.request.build_opener(_NoRedirect)
 def get(url: str) -> Reply:
     if not url.startswith(("http://", "https://")):
         raise ValueError(f"only http(s) URLs are checked: {url!r}")
-    request = urllib.request.Request(url, headers={"User-Agent": "telalaki-smoke/1"})  # noqa: S310 - scheme checked above
+    request = urllib.request.Request(url, headers={"User-Agent": "haqegna-smoke/1"})  # noqa: S310 - scheme checked above
     try:
         with _opener.open(request, timeout=10) as r:
             return Reply(r.status, {k.lower(): v for k, v in r.headers.items()}, r.read())

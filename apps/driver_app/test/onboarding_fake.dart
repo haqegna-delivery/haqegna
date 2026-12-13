@@ -7,8 +7,8 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:image/image.dart' as img;
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_driver/onboarding/capture.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_driver/onboarding/capture.dart';
 
 /// A small real JPEG, as the camera would return.
 final testJpeg = Uint8List.fromList(

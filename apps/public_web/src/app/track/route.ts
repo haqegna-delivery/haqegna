@@ -18,7 +18,7 @@ export function GET(request: NextRequest): Response {
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="refresh" content="0;url=${target}">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<title>Telalaki</title></head>
+<title>Haqegna</title></head>
 <body><p><a href="${target}">Continue / ይቀጥሉ</a></p></body></html>`;
   return new Response(html, {
     status: 200,

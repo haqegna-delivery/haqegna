@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/testing.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_driver/main.dart';
+import 'package:haqegna_auth/testing.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_driver/main.dart';
 
 import 'onboarding_fake.dart';
 
@@ -16,7 +16,7 @@ Future<FakeBackend> _launch(
 }) async {
   final fake = backend ?? FakeBackend();
   OnboardingFake(fake); // the signed-in home loads the onboarding checklist
-  final store = TokenStore(fake.kv, TelalakiApp.driver);
+  final store = TokenStore(fake.kv, HaqegnaApp.driver);
   await store.writeLanguage('en');
   if (signedIn) {
     await store.writeTokens(
@@ -27,7 +27,7 @@ Future<FakeBackend> _launch(
       ),
     );
   }
-  final controller = fake.controller(TelalakiApp.driver);
+  final controller = fake.controller(HaqegnaApp.driver);
   await tester.pumpWidget(
     DriverApp(config: _config, controller: controller, locale: locale),
   );

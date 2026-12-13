@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import 'package:telalaki_core/telalaki_core.dart';
+import 'package:haqegna_core/haqegna_core.dart';
 
 /// Shapes of the customer booking API (DOC-10 API-016, API-031, API-037,
 /// API-040…047). Only the fields the app shows or sends.

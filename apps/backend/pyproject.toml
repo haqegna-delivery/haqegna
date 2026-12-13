@@ -1,7 +1,7 @@
 [project]
-name = "telalaki"
+name = "haqegna"
 version = "0.1.0"
-description = "Telalaki backend — FastAPI modular monolith (DOC-07 §6)"
+description = "Haqegna backend — FastAPI modular monolith (DOC-07 §6)"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -45,7 +45,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/telalaki"]
+packages = ["src/haqegna"]
 
 [tool.ruff]
 line-length = 100
@@ -64,7 +64,7 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src"
-packages = ["telalaki"]
+packages = ["haqegna"]
 
 [[tool.mypy.overrides]]
 module = ["celery.*", "geoalchemy2.*"]
@@ -80,14 +80,14 @@ markers = [
 addopts = "-m 'not integration' --strict-markers"
 
 [tool.importlinter]
-root_package = "telalaki"
+root_package = "haqegna"
 
 [[tool.importlinter.contracts]]
 name = "Layers: entrypoints -> modules -> integrations -> core (DOC-07 §6.2)"
 type = "layers"
 layers = [
-  "telalaki.entrypoints",
-  "telalaki.modules",
-  "telalaki.integrations",
-  "telalaki.core",
+  "haqegna.entrypoints",
+  "haqegna.modules",
+  "haqegna.integrations",
+  "haqegna.core",
 ]

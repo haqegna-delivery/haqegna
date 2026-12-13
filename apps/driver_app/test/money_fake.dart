@@ -5,7 +5,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:telalaki_auth/testing.dart';
+import 'package:haqegna_auth/testing.dart';
 
 class MoneyFake {
   MoneyFake(this.backend) {

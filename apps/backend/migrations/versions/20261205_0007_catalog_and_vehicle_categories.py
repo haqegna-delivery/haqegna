@@ -5,7 +5,7 @@ CR-001 §4 to §6. **All capacities, surcharges and size presets are [PLACEHOLDE
 PRODUCTION]**: vehicle capacities wait for field measurements (Q-20), Amharic names are drafts
 for translators (ACT-04), and the prohibited list waits for REG-01 Q-10.
 
-Two seeds depend on the environment the migration runs in (``TELALAKI_ENV``):
+Two seeds depend on the environment the migration runs in (``HAQEGNA_ENV``):
 
 - MOTORCYCLE, SEDAN and SUV_WAGON are active in Addis Ababa outside production and inactive
   in production until the legal gates Q-17/Q-18 close (DOC-09 §12, D-17). An admin activates
@@ -26,8 +26,8 @@ from alembic import op
 from geoalchemy2 import Geography
 from sqlalchemy.dialects import postgresql
 
-from telalaki.core.config import get_settings
-from telalaki.core.ids import uuid7
+from haqegna.core.config import get_settings
+from haqegna.core.ids import uuid7
 
 revision: str = "0007"
 down_revision: str | None = "0006"

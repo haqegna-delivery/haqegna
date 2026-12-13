@@ -7,7 +7,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from telalaki.modules.fleet.fit import (
+from haqegna.modules.fleet.fit import (
     Capacity,
     FitResult,
     Handling,

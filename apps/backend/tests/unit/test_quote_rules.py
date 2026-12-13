@@ -6,10 +6,10 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from telalaki.core.errors import AppError
-from telalaki.integrations.routes import DistanceSource, Point, estimated_route, great_circle_m
-from telalaki.modules.pricing.quoting import guard_rule_set
-from telalaki.modules.pricing.schemas import ItemIn
+from haqegna.core.errors import AppError
+from haqegna.integrations.routes import DistanceSource, Point, estimated_route, great_circle_m
+from haqegna.modules.pricing.quoting import guard_rule_set
+from haqegna.modules.pricing.schemas import ItemIn
 
 
 def test_estimated_route_is_straight_line_times_detour() -> None:

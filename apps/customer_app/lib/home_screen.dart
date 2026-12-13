@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import 'booking/booking_api.dart';
 import 'booking/common.dart';
@@ -78,7 +78,7 @@ class _Book extends ConsumerWidget {
         return RefreshIndicator(
           onRefresh: () async => reload(),
           child: ListView(
-            padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+            padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
             children: [
               if (name != null)
                 Text(
@@ -87,7 +87,7 @@ class _Book extends ConsumerWidget {
                 ),
               for (final t in active)
                 Card(
-                  color: TelalakiColors.primaryContainer,
+                  color: HaqegnaColors.primaryContainer,
                   child: ListTile(
                     key: Key('active-${t.id}'),
                     title: Text(statusLabel(l10n, t.status)),
@@ -99,27 +99,25 @@ class _Book extends ConsumerWidget {
                     },
                   ),
                 ),
-              const SizedBox(height: TelalakiSpacing.md),
+              const SizedBox(height: HaqegnaSpacing.md),
               Text(
                 l10n.whatSending,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
-              const SizedBox(height: TelalakiSpacing.md),
+              const SizedBox(height: HaqegnaSpacing.md),
               GridView.count(
                 crossAxisCount: 2,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: TelalakiSpacing.sm,
-                crossAxisSpacing: TelalakiSpacing.sm,
+                mainAxisSpacing: HaqegnaSpacing.sm,
+                crossAxisSpacing: HaqegnaSpacing.sm,
                 childAspectRatio: 1.6,
                 children: [
                   for (final s in services)
                     Card(
                       key: Key('service-${s.code}'),
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(
-                          TelalakiRadius.card,
-                        ),
+                        borderRadius: BorderRadius.circular(HaqegnaRadius.card),
                         onTap: () async {
                           await Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -132,7 +130,7 @@ class _Book extends ConsumerWidget {
                           reload();
                         },
                         child: Padding(
-                          padding: const EdgeInsets.all(TelalakiSpacing.md),
+                          padding: const EdgeInsets.all(HaqegnaSpacing.md),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

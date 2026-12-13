@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'job_screen.dart';
@@ -420,7 +420,7 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
       body: Listener(
         onPointerDown: (_) => _touchedAt = _now(),
         child: ListView(
-          padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+          padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
           children: [
             if (_idleAskedAt != null)
               Card(
@@ -444,23 +444,23 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
               ),
             ),
             if (_online) ...[
-              const SizedBox(height: TelalakiSpacing.sm),
+              const SizedBox(height: HaqegnaSpacing.sm),
               Text(l10n.trackingWhileOnline, style: text.bodySmall),
             ],
             if (_notice != null) Text(_notice!, key: const Key('work-notice')),
             if (_gpsProblem != null) ErrorMessage(_gpsProblem!),
             if (_reasons.isNotEmpty) ...[
-              const SizedBox(height: TelalakiSpacing.md),
+              const SizedBox(height: HaqegnaSpacing.md),
               Text(l10n.cannotGoOnline, style: text.titleSmall),
               for (final r in _reasons)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.block, color: TelalakiColors.error),
+                  leading: const Icon(Icons.block, color: HaqegnaColors.error),
                   title: Text(_ineligible(l10n, r)),
                 ),
             ],
             if (_error != null) ErrorMessage(_error!),
-            const SizedBox(height: TelalakiSpacing.lg),
+            const SizedBox(height: HaqegnaSpacing.lg),
             if (offer != null && left != null && left > 0)
               _OfferCard(
                 offer: offer,
@@ -472,7 +472,7 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
             else if (_online)
               Center(
                 child: Padding(
-                  padding: const EdgeInsets.all(TelalakiSpacing.lg),
+                  padding: const EdgeInsets.all(HaqegnaSpacing.lg),
                   child: Text(l10n.waitingForJobs, key: const Key('waiting')),
                 ),
               ),
@@ -504,9 +504,9 @@ class _OfferCard extends StatelessWidget {
     final size = offer.largestCm.isEmpty ? null : offer.largestCm.join(' × ');
     return Card(
       key: const Key('offer'),
-      color: TelalakiColors.primaryContainer,
+      color: HaqegnaColors.primaryContainer,
       child: Padding(
-        padding: const EdgeInsets.all(TelalakiSpacing.md),
+        padding: const EdgeInsets.all(HaqegnaSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -519,7 +519,7 @@ class _OfferCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: TelalakiSpacing.sm),
+            const SizedBox(height: HaqegnaSpacing.sm),
             Text(
               formatEtb(offer.earningSantim),
               key: const Key('offer-earning'),
@@ -539,7 +539,7 @@ class _OfferCard extends StatelessWidget {
                 formatKm(offer.tripDistanceM),
               ),
             ),
-            const SizedBox(height: TelalakiSpacing.sm),
+            const SizedBox(height: HaqegnaSpacing.sm),
             Text(
               [
                 l10n.pieces(offer.pieces),
@@ -557,14 +557,14 @@ class _OfferCard extends StatelessWidget {
               Text(l10n.orderRef(offer.orderReference!)),
             if (offer.upgrade)
               Text(l10n.categoryUpgrade, style: text.bodySmall),
-            const SizedBox(height: TelalakiSpacing.md),
+            const SizedBox(height: HaqegnaSpacing.md),
             PrimaryButton(
               key: const Key('accept'),
               label: l10n.accept,
               busy: busy,
               onPressed: onAccept,
             ),
-            const SizedBox(height: TelalakiSpacing.sm),
+            const SizedBox(height: HaqegnaSpacing.sm),
             Center(
               child: TextButton(
                 key: const Key('decline'),

@@ -1,6 +1,6 @@
-# Telalaki (customer app)
+# Haqegna (customer app)
 
-Telalaki customer app (DOC-11). Android package `et.telalaki.customer`.
+Haqegna customer app (DOC-11). Android package `et.haqegna.customer`.
 
 ```sh
 flutter pub get
@@ -16,7 +16,7 @@ Keystore/Keychain storage (`flutter_secure_storage`) and refreshed automatically
 a time. The code screen blocks screenshots on Android (`FLAG_SECURE`).
 
 Local sign-in: run the backend (`make up`), start the app on an Android emulator, and read the
-SMS code at http://localhost:8025 (Mailpit). The shared flow lives in `packages/telalaki_auth`.
+SMS code at http://localhost:8025 (Mailpit). The shared flow lives in `packages/haqegna_auth`.
 
 Not yet: Android SMS User Consent autofill (the code field accepts the system's one-time-code
 autofill and paste), links to the Terms and Privacy Notice (no published texts yet), and the

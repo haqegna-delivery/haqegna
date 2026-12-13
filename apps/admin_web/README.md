@@ -1,4 +1,4 @@
-# Telalaki Admin (admin_web)
+# Haqegna Admin (admin_web)
 
 Next.js (App Router, TypeScript strict, Tailwind). Port 3000. Requires Node 24 (see `.nvmrc` at the repository root).
 
@@ -20,7 +20,7 @@ milestones; opening one without permission shows "access denied".
 **BFF (DOC-07 §5.3):** the browser talks only to `/bff/auth/*` route handlers on this server.
 They call the Admin API with the admin's session token, which lives in an `HttpOnly`, `Secure`,
 `SameSite=Strict` cookie (`__Host-tl_admin`; the pre-MFA token in `__Host-tl_admin_mfa`, 5 min).
-JavaScript never sees a token. State-changing calls need the `X-Telalaki-CSRF: 1` header and a
+JavaScript never sees a token. State-changing calls need the `X-Haqegna-CSRF: 1` header and a
 same-origin `Origin` (DOC-18 §5). Every portal page checks the session with the backend, so
 revocation, deactivation and the 30-minute idle timeout apply at once; the browser warns at 25
 minutes (TC-ADM-004).

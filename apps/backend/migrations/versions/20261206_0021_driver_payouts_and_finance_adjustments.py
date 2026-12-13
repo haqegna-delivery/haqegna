@@ -55,13 +55,13 @@ TEMPLATES = (
             "en",
             "Payout method added",
             "A payout account ending {{last4}} was added. It can be used from {{usable_from}}."
-            " If this was not you, contact Telalaki support now.",
+            " If this was not you, contact Haqegna support now.",
         ),
         (
             "am",
             "የክፍያ መቀበያ ዘዴ ተጨምሯል",
             "በ{{last4}} የሚያልቅ የክፍያ መቀበያ ሂሳብ ተጨምሯል፤ ከ{{usable_from}} ጀምሮ ያገለግላል።"
-            " እርስዎ ካልሆኑ የተላላኪ ድጋፍ ሰጪን አሁኑኑ ያግኙ።",
+            " እርስዎ ካልሆኑ የሀቀኛ ድጋፍ ሰጪን አሁኑኑ ያግኙ።",
         ),
     ),
 )

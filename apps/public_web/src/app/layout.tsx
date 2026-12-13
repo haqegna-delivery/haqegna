@@ -5,7 +5,7 @@ import "./globals.css";
 // Fonts: Noto Sans + Noto Sans Ethiopic are self-hosted with the first real pages (DOC-14 §4);
 // no font is fetched from third parties at build or run time.
 export const metadata: Metadata = {
-  title: "Telalaki",
+  title: "Haqegna",
   description: "Send goods with the right vehicle",
 };
 

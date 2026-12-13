@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'booking_api.dart';
@@ -118,20 +118,20 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.vehicleTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
           if (q != null && q.placeholderPrices)
             Container(
-              padding: const EdgeInsets.all(TelalakiSpacing.md),
-              color: TelalakiColors.surfaceVariant,
+              padding: const EdgeInsets.all(HaqegnaSpacing.md),
+              color: HaqegnaColors.surfaceVariant,
               child: Text(
                 l10n.placeholderPrices,
-                style: const TextStyle(color: TelalakiColors.warning),
+                style: const TextStyle(color: HaqegnaColors.warning),
               ),
             ),
           if (q != null)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: TelalakiSpacing.sm),
+              padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.sm),
               child: Text(
                 q.estimatedDistance
                     ? l10n.distanceEstimated(
@@ -143,7 +143,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
           if (_error != null) ErrorRetry(message: _error!, onRetry: _quote),
           if (noneSuitable)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: TelalakiSpacing.md),
+              padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.md),
               child: Text(l10n.vehicleNoneSuitable),
             ),
           if (q != null)
@@ -199,7 +199,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
                   ),
               ],
             ),
-          const Divider(height: TelalakiSpacing.xl),
+          const Divider(height: HaqegnaSpacing.xl),
           if (d.service.offersHelpers)
             CountStepper(
               label: l10n.helpers,
@@ -224,7 +224,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
             max: 50,
             onChanged: (v) => _changed(() => d.floorsDropoff = v),
           ),
-          const SizedBox(height: TelalakiSpacing.lg),
+          const SizedBox(height: HaqegnaSpacing.lg),
           PrimaryButton(
             key: const Key('vehicle-continue'),
             label: l10n.continueButton,

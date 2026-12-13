@@ -1,4 +1,4 @@
-# Telalaki — Assumptions, Decisions and Open Questions Register
+# Haqegna — Assumptions, Decisions and Open Questions Register
 
 | Field | Value |
 |---|---|
@@ -27,10 +27,10 @@ This register is the **single place** where assumptions (A-xx), decisions (D-xx)
 
 | ID | Assumption | Impact if false | Validation owner | Validate by |
 |---|---|---|---|---|
-| A-01 | The product name is **Telalaki** (Amharic ተላላኪ), renamed from "DRY-Cargo". Domains `telalaki.et` / `telalaki.com` and package IDs `et.telalaki.customer`, `et.telalaki.driver` are used. Registration is action ACT-01. | Rebranding of apps, domains, package IDs | Sponsor / Legal | Phase 1 |
+| A-01 | The product name is **Haqegna** (Amharic ሀቀኛ), renamed from "DRY-Cargo". Domains `haqegna.et` / `haqegna.com` and package IDs `et.haqegna.customer`, `et.haqegna.driver` are used. Registration is action ACT-01. | Rebranding of apps, domains, package IDs | Sponsor / Legal | Phase 1 |
 | A-02 | Pilot launches in **Addis Ababa** only; other Ethiopian cities follow after pilot KPIs are met. | Service-area config, ops staffing | Product Manager | Phase 1 |
 | A-03 | **Android first.** iOS builds from the same Flutter code, published in R2. | Store accounts, QA scope | Sponsor | — (D-10) |
-| A-04 | Telalaki acts as a **technology intermediary** (marketplace) connecting customers with independent drivers/owner-operators; it is not itself the carrier. | Licensing, liability, tax, insurance | Legal | Before pilot (Q-01/Q-02) |
+| A-04 | Haqegna acts as a **technology intermediary** (marketplace) connecting customers with independent drivers/owner-operators; it is not itself the carrier. | Licensing, liability, tax, insurance | Legal | Before pilot (Q-01/Q-02) |
 | A-05 | MVP supports **on-demand bookings with one pickup and one drop-off**. Scheduled and multi-stop trips are R2. | Booking model, pricing | Product Manager | — |
 | A-06 | Single currency **ETB**; all amounts stored as integer **santim**. | Multi-currency later requires currency column (already designed) | Architect | — |
 | A-07 | Digital payments are collected **after delivery** (no pre-authorisation assumed from local providers). Cash collected by the driver at delivery. | Payment flow, credit risk | Finance / Architect | — (D-06) |
@@ -40,12 +40,12 @@ This register is the **single place** where assumptions (A-xx), decisions (D-xx)
 | A-11 | Drivers use Android smartphones (Android 8.0+, GPS, camera, mobile data); connectivity is intermittent. | Offline design of driver app | Mobile Architect | Phase 4 field test |
 | A-12 | One driver operates **one active vehicle** at a time; owner may differ from driver; fleet-owner accounts are R3. | Data model already supports owner ≠ driver | Product Manager | — |
 | A-13 | Loading/unloading **helpers** are supplied by the driver and priced per helper. | Pricing | Operations | Pilot review |
-| A-14 | Telalaki does **not** insure cargo at MVP; liability limited by Terms of Service (see Q-05 resolution). | Claims handling | Legal | Before pilot |
+| A-14 | Haqegna does **not** insure cargo at MVP; liability limited by Terms of Service (see Q-05 resolution). | Claims handling | Legal | Before pilot |
 | A-15 | Personal data of Ethiopian users is stored in Ethiopia (PDPP 1321/2024). Hosting is **in-country** (D-03). | Hosting choice, cost | Legal / Architect | — |
 | A-16 | Development team of 8–11 people (DOC-21). | Timeline | Sponsor | — |
 | A-17 | The **receiver** may differ from the customer and can receive SMS. | POD flow | Product Manager | — |
 | A-18 | Users identify by **Ethiopian mobile number** (`+2519…` Ethio telecom, `+2517…` Safaricom Ethiopia). | Validation rules | Architect | — |
-| A-19 | Ordinary passenger cars (sedans/hatchbacks), SUVs and station wagons may deliver goods that pass the fit rules (D-15). **No passenger is ever transported**; Telalaki is not a ride-hailing service. | Vehicle categories, legal gate Q-17 | Legal / Product Manager | Before pilot |
+| A-19 | Ordinary passenger cars (sedans/hatchbacks), SUVs and station wagons may deliver goods that pass the fit rules (D-15). **No passenger is ever transported**; Haqegna is not a ride-hailing service. | Vehicle categories, legal gate Q-17 | Legal / Product Manager | Before pilot |
 | A-20 | Service types (express, shopping, furniture…) are configuration data; adding, changing or deactivating one needs no code change. | Catalog design | Architect | — |
 | A-21 | Customers' item weights and dimensions are estimates; size presets, photos and the driver's check at pickup are the controls (DOC-15 §8). | Fit rules, mismatch handling | Operations | Pilot review |
 
@@ -65,7 +65,7 @@ This register is the **single place** where assumptions (A-xx), decisions (D-xx)
 | D-10 | Android-first launch; iOS in R2. | Market device share; budget | A-03 | **Approved** |
 | D-11 | Proof of delivery = 4-digit receiver code (primary) + ≥ 1 photo (mandatory) + optional signature; admin override with evidence. | Non-repudiation with low-tech receivers | DOC-15 §10 | **Approved** |
 | D-12 | Driver payouts **weekly (Monday)** plus on-request (1/day), minimum 500 ETB [BASELINE], 24 h cooling period on new payout methods. | Cash-flow for drivers; fraud control | DOC-16 §10 | **Approved** |
-| D-13 | **Scope:** Telalaki is an on-demand, **multi-vehicle goods delivery and transportation marketplace** serving individuals and businesses, for goods from a single document to furniture. Not passenger ride-hailing; not heavy freight at MVP. | Owner's business scope clarification | CR-001, DOC-01 §3 | **Approved** |
+| D-13 | **Scope:** Haqegna is an on-demand, **multi-vehicle goods delivery and transportation marketplace** serving individuals and businesses, for goods from a single document to furniture. Not passenger ride-hailing; not heavy freight at MVP. | Owner's business scope clarification | CR-001, DOC-01 §3 | **Approved** |
 | D-14 | **Service types** (EXPRESS, SHOPPING, SHOP_TO_CUSTOMER, FURNITURE, APPLIANCE, HOUSEHOLD_ITEMS, BUSINESS, GENERAL) as configurable entry points, and a **multi-item goods model** (1–20 item lines with size presets, weight in grams). | Simple entry for very different jobs; accurate fit and pricing | CR-001 §4, §6; DOC-05; DOC-09 | **Approved** |
 | D-15 | **Goods-to-vehicle fit rules F1–F7** (allowed category, total weight, heaviest item, item dimensions with rotation, volume with fill factor, pieces, handling), evaluated at quote time per vehicle category and at offer time per driver's own vehicle. Optional category upgrade at the booked price (default off). | Deterministic, explainable, testable; no unsafe assignments | CR-001 §7; DOC-15 §6; ADR-016 | **Approved** |
 | D-16 | **Placeholder pricing control:** new label [PLACEHOLDER — NOT FOR PRODUCTION]; rule sets carry `is_placeholder`; in production the system refuses to activate placeholder rule sets or to quote with them. Real prices only via maker-checker with Owner approval. | Owner requirement: placeholder prices never treated as production prices | DOC-16 §17; ADR-017 | **Approved** |
@@ -85,17 +85,17 @@ This register is the **single place** where assumptions (A-xx), decisions (D-xx)
 | Q-10 | Prohibited goods | Final MVP list: explosives & fireworks; flammable liquids/gases and fuel in non-approved containers; toxic, corrosive or radioactive materials; weapons, ammunition and parts; illegal drugs and controlled substances; live animals; human remains; cash, jewellery, precious metals; stolen, counterfeit or contraband goods; goods needing refrigeration; any item exceeding the vehicle's legal load. Shown in app (cargo categories with `is_prohibited`) and Terms. |
 | Q-11 | Data retention | Baseline retention in DOC-04 §5.3 adopted (financial 10 y, raw GPS 180 d, driver documents engagement + 2 y, OTP 30 d, logs 90 d / security 1 y, tickets 3 y). Implemented as configurable purge jobs; counsel confirms periods against PDPP and tax law before pilot (ACT-02). |
 | Q-12 | Police clearance / background checks | Document type `POLICE_CLEARANCE` supported and **optional** at MVP; made mandatory by configuration if counsel or regulator requires it. |
-| Q-13 | Brand | "Telalaki" and the DOC-14 colour palette are approved. Native-speaker marketing review of the name and Amharic strings is part of the translation task (ACT-04). |
+| Q-13 | Brand | "Haqegna" and the DOC-14 colour palette are approved. Native-speaker marketing review of the name and Amharic strings is part of the translation task (ACT-04). |
 | Q-14 | Ethiopian calendar display | Gregorian dates with Amharic month names at MVP; optional Ethiopian-calendar display for Amharic users in R2 (formatting layer only; storage stays UTC). |
 | Q-15 | Masked calling | Native dialer at MVP; masked calling / in-app calling evaluated in R2 subject to provider availability. |
-| Q-16 | SMS sender ID | Register sender ID **"TELALAKI"** with the SMS provider (ACT-05). |
+| Q-16 | SMS sender ID | Register sender ID **"HAQEGNA"** with the SMS provider (ACT-05). |
 
 ### 4.2 Open — external confirmation required (launch gate, not a development blocker)
 These cannot be decided by the project team because they depend on Ethiopian law, tax rules or third-party contracts. Development proceeds on the stated working position; each must be closed before the **pilot launch gate** (DOC-21 Phase 8).
 
 | ID | Question | Working position for development | Owner | Gate |
 |---|---|---|---|---|
-| Q-01 | Legal entity and trade-licence category for an app-based freight intermediary | Telalaki operates as a technology/marketplace company (A-04); licence fields and documents are configurable | Legal counsel | Before pilot |
+| Q-01 | Legal entity and trade-licence category for an app-based freight intermediary | Haqegna operates as a technology/marketplace company (A-04); licence fields and documents are configurable | Legal counsel | Before pilot |
 | Q-02 | Whether drivers need a freight transport operator licence (Road Transport Proclamation No. 1274/2022 and directives; Addis Ababa Transport Bureau) | Document type `OPERATOR_LICENCE` exists and can be made mandatory by configuration; vehicle categories carry `required_licence_classes` | Legal counsel | Before pilot |
 | Q-04 | VAT base (full fare vs platform fee), invoicing and withholding on driver payouts (VAT Proclamation No. 1341/2024) | Tax engine configurable (`tax.vat_rate_bps`, `tax.vat_base`); default `PLATFORM_FEE_ONLY` at 0 until advice; receipts reserve TIN/VAT fields | Tax advisor | Before pilot |
 | Q-06 | Merchant agreements and fees (Chapa, later telebirr) | Integrate against Chapa test mode; fee amounts configured when contracted | Finance | Phase 6 |
@@ -111,7 +111,7 @@ These cannot be decided by the project team because they depend on Ethiopian law
 ## 5. Action items
 | ID | Action | Owner | Due |
 |---|---|---|---|
-| ACT-01 | Register company name/trademark "Telalaki", domains `telalaki.et` and `telalaki.com`, Google Play developer account | Sponsor | Phase 1 |
+| ACT-01 | Register company name/trademark "Haqegna", domains `haqegna.et` and `haqegna.com`, Google Play developer account | Sponsor | Phase 1 |
 | ACT-02 | Engage Ethiopian legal counsel and tax advisor: Q-01, Q-02, Q-04, retention periods, Terms of Service, Privacy Notice, DPIA | Sponsor | Phase 1 start |
 | ACT-03 | Hosting RFP per D-03 criteria and contract | DevOps + Sponsor | Phase 1 |
 | ACT-04 | Professional English↔Amharic translation and native review | UX | Phases 3–5 |

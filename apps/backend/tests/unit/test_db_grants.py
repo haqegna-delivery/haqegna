@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from telalaki.core.db_grants import (
+from haqegna.core.db_grants import (
     APPEND_ONLY_TABLES,
     app_table_grants_sql,
     expected_app_privileges,
@@ -28,9 +28,9 @@ def test_regular_tables_get_runtime_dml_only() -> None:
 
 
 def test_grants_sql_revokes_then_grants_exact_set() -> None:
-    assert app_table_grants_sql("audit_logs", "telalaki_app") == [
-        'REVOKE ALL ON TABLE "audit_logs" FROM "telalaki_app"',
-        'GRANT SELECT, INSERT ON TABLE "audit_logs" TO "telalaki_app"',
+    assert app_table_grants_sql("audit_logs", "haqegna_app") == [
+        'REVOKE ALL ON TABLE "audit_logs" FROM "haqegna_app"',
+        'GRANT SELECT, INSERT ON TABLE "audit_logs" TO "haqegna_app"',
     ]
 
 
@@ -42,10 +42,10 @@ def test_identifiers_are_validated(name: str) -> None:
 
 def test_unknown_privilege_rejected() -> None:
     with pytest.raises(ValueError, match="invalid privilege set"):
-        grants_sql("t", "telalaki_app", frozenset({"ALL"}))
+        grants_sql("t", "haqegna_app", frozenset({"ALL"}))
 
 
 def test_role_names_in_settings_are_validated() -> None:
     with pytest.raises(ValidationError):
         make_settings(database_app_role="app; DROP ROLE x")
-    assert make_settings().database_migrator_role == "telalaki_migrator"
+    assert make_settings().database_migrator_role == "haqegna_migrator"

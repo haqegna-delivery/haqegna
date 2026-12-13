@@ -11,13 +11,13 @@ import asyncpg
 import httpx
 import pytest
 
-from telalaki.core.config import Settings
-from telalaki.core.security.breached_passwords import Sha1SetChecker
-from telalaki.core.security.field_encryption import LocalAesGcmEncryptor
-from telalaki.entrypoints.api import mount_admin
-from telalaki.modules.admin.deps import AdminStatic
-from telalaki.modules.drivers.api import end_due_suspensions
-from telalaki.modules.media.api import build_media_static
+from haqegna.core.config import Settings
+from haqegna.core.security.breached_passwords import Sha1SetChecker
+from haqegna.core.security.field_encryption import LocalAesGcmEncryptor
+from haqegna.entrypoints.api import mount_admin
+from haqegna.modules.admin.deps import AdminStatic
+from haqegna.modules.drivers.api import end_due_suspensions
+from haqegna.modules.media.api import build_media_static
 from tests.integration.admin_helpers import AdminEnv, CapturingEmail
 from tests.integration.admin_helpers import cleanup as admin_cleanup
 from tests.integration.auth_helpers import AuthEnv, make_auth_env, remove_ledger_rows

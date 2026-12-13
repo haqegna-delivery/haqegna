@@ -4,8 +4,8 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: telalaki-migrate
-  labels: {app.kubernetes.io/name: migrate, app.kubernetes.io/part-of: telalaki}
+  name: haqegna-migrate
+  labels: {app.kubernetes.io/name: migrate, app.kubernetes.io/part-of: haqegna}
 spec:
   backoffLimit: 0
   activeDeadlineSeconds: 1800
@@ -20,14 +20,14 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: migrate
-          image: telalaki-backend
+          image: haqegna-backend
           env:
-            - {name: TELALAKI_PROCESS, value: migrate}
+            - {name: HAQEGNA_PROCESS, value: migrate}
             # The overlay patches this to staging or production; the placeholder is not a valid
             # environment, so a forgotten patch fails at start instead of migrating the wrong way.
-            - {name: TELALAKI_ENV, value: set-by-overlay}
+            - {name: HAQEGNA_ENV, value: set-by-overlay}
             # The migrator role's credentials only (DOC-09 §9); never the application secret.
-            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: telalaki-migrator, key: DATABASE_URL}}}
+            - {name: DATABASE_URL, valueFrom: {secretKeyRef: {name: haqegna-migrator, key: DATABASE_URL}}}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

@@ -3,8 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'hub_screen.dart' show documentLabel, photoLabel;
@@ -151,10 +151,10 @@ class _VehicleFilesState extends ConsumerState<VehicleFilesScreen> {
             : vehicle == null
             ? Center(child: Text(l10n.addVehicleFirst))
             : ListView(
-                padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+                padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
                 children: [
                   Text(l10n.vehicleDocuments, style: text.titleMedium),
-                  const SizedBox(height: TelalakiSpacing.sm),
+                  const SizedBox(height: HaqegnaSpacing.sm),
                   for (final type in vehicle.requiredDocuments)
                     Builder(
                       builder: (context) {
@@ -184,11 +184,11 @@ class _VehicleFilesState extends ConsumerState<VehicleFilesScreen> {
                         );
                       },
                     ),
-                  const SizedBox(height: TelalakiSpacing.lg),
+                  const SizedBox(height: HaqegnaSpacing.lg),
                   Text(l10n.vehiclePhotos, style: text.titleMedium),
-                  const SizedBox(height: TelalakiSpacing.sm),
+                  const SizedBox(height: HaqegnaSpacing.sm),
                   Text(l10n.photoGuide, style: text.bodySmall),
-                  const SizedBox(height: TelalakiSpacing.sm),
+                  const SizedBox(height: HaqegnaSpacing.sm),
                   for (final angle in vehicle.requiredPhotos)
                     CaptureTile(
                       key: Key('photo-$angle'),

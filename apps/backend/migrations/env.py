@@ -2,7 +2,7 @@
 
 Migrations run only as the dedicated migrator role (DOC-09 §9): never as the application
 role and never as a superuser. Objects are then owned by the migrator, and the application
-role gets only the privileges in ``telalaki.core.db_grants``.
+role gets only the privileges in ``haqegna.core.db_grants``.
 """
 
 import asyncio
@@ -13,9 +13,9 @@ from alembic import context
 from geoalchemy2 import alembic_helpers
 from sqlalchemy.engine import Connection
 
-from telalaki.core.config import get_settings
-from telalaki.core.db import check_migration_role, create_engine
-from telalaki.entrypoints.schema import metadata
+from haqegna.core.config import get_settings
+from haqegna.core.db import check_migration_role, create_engine
+from haqegna.entrypoints.schema import metadata
 
 target_metadata = metadata
 

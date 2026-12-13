@@ -15,15 +15,15 @@ import httpx
 from cryptography.hazmat.primitives.asymmetric import ec
 from fastapi import FastAPI
 
-from telalaki.core.app_factory import build_app
-from telalaki.core.config import Settings
-from telalaki.core.rate_limit import limit_key
-from telalaki.core.security.jwt import AccessTokenService
-from telalaki.core.security.otp import OtpHasher
-from telalaki.entrypoints.api import mount_v1
-from telalaki.integrations.sms import SmsDeliveryError
-from telalaki.modules.identity.deps import IdentityStatic
-from telalaki.modules.identity.service import OTP_PHONE_15M, OTP_PHONE_RESEND
+from haqegna.core.app_factory import build_app
+from haqegna.core.config import Settings
+from haqegna.core.rate_limit import limit_key
+from haqegna.core.security.jwt import AccessTokenService
+from haqegna.core.security.otp import OtpHasher
+from haqegna.entrypoints.api import mount_v1
+from haqegna.integrations.sms import SmsDeliveryError
+from haqegna.modules.identity.deps import IdentityStatic
+from haqegna.modules.identity.service import OTP_PHONE_15M, OTP_PHONE_RESEND
 
 
 @dataclass

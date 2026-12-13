@@ -12,8 +12,8 @@ from collections.abc import Sequence
 
 from alembic import op
 
-from telalaki.core.config import get_settings
-from telalaki.core.db_grants import app_table_grants_sql, quote_ident
+from haqegna.core.config import get_settings
+from haqegna.core.db_grants import app_table_grants_sql, quote_ident
 
 revision: str = "0002"
 down_revision: str | None = "0001"

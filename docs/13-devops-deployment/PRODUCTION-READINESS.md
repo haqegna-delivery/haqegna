@@ -59,7 +59,7 @@ This choice depends on which hosting provider you select, so it is listed in §8
 ## 4. Deployment procedure additions (to DOC-20 §9)
 
 1. Images are built once per commit in CI and promoted by digest.
-2. `TELALAKI_PROCESS=migrate` runs before application pods are updated. On failure, stop.
+2. `HAQEGNA_PROCESS=migrate` runs before application pods are updated. On failure, stop.
 3. After the rollout:
 
        python infra/smoke/smoke.py --production \
@@ -84,20 +84,20 @@ This choice depends on which hosting provider you select, so it is listed in §8
 ## 6. Monitoring and alerting
 
 Implemented: `METRICS_PORT` exposes the following (scrape inside the cluster only; never route it through the ingress):
-- `telalaki_http_requests_total{app,method,route,status}` and `telalaki_http_request_duration_seconds` (histogram);
-- `telalaki_trips_active`, `telalaki_trips_searching` and `telalaki_drivers_online`;
-- `telalaki_outbox_backlog` and `telalaki_outbox_oldest_age_seconds`;
-- `telalaki_gauges_last_success_timestamp` (alert when older than 5 minutes).
+- `haqegna_http_requests_total{app,method,route,status}` and `haqegna_http_request_duration_seconds` (histogram);
+- `haqegna_trips_active`, `haqegna_trips_searching` and `haqegna_drivers_online`;
+- `haqegna_outbox_backlog` and `haqegna_outbox_oldest_age_seconds`;
+- `haqegna_gauges_last_success_timestamp` (alert when older than 5 minutes).
 
 Alert rules (thresholds from DOC-20 §14, [BASELINE]), implemented and unit-tested in `infra/monitoring/alerts.yml`:
 
 | Alert | Expression (sketch) |
 |---|---|
-| API 5xx ratio > 2 % for 10 min | `sum(rate(telalaki_http_requests_total{status=~"5.."}[10m])) / sum(rate(telalaki_http_requests_total[10m])) > 0.02` |
-| p95 latency > 1 s for 10 min | `histogram_quantile(0.95, sum by (le) (rate(telalaki_http_request_duration_seconds_bucket[10m]))) > 1` |
-| Outbox backlog > 1,000 or oldest > 5 min | `telalaki_outbox_backlog > 1000 or telalaki_outbox_oldest_age_seconds > 300` |
-| Trips stuck searching | `telalaki_trips_searching > 20` for 15 min (tune after pilot) |
-| Metrics stale | `time() - telalaki_gauges_last_success_timestamp > 300` |
+| API 5xx ratio > 2 % for 10 min | `sum(rate(haqegna_http_requests_total{status=~"5.."}[10m])) / sum(rate(haqegna_http_requests_total[10m])) > 0.02` |
+| p95 latency > 1 s for 10 min | `histogram_quantile(0.95, sum by (le) (rate(haqegna_http_request_duration_seconds_bucket[10m]))) > 1` |
+| Outbox backlog > 1,000 or oldest > 5 min | `haqegna_outbox_backlog > 1000 or haqegna_outbox_oldest_age_seconds > 300` |
+| Trips stuck searching | `haqegna_trips_searching > 20` for 15 min (tune after pilot) |
+| Metrics stale | `time() - haqegna_gauges_last_success_timestamp > 300` |
 | Readiness failing | Probe failures from Kubernetes or the uptime checker on `/readyz` |
 
 Not implemented yet:

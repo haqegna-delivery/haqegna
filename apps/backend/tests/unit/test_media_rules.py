@@ -5,12 +5,12 @@ import io
 import pytest
 from PIL import Image
 
-from telalaki.core.config import Settings
-from telalaki.core.security.jwt import App
-from telalaki.integrations.malware import ScannerConfigError, ScannerUnavailableError
-from telalaki.integrations.malware.clamd import parse_reply, scanner_from_settings
-from telalaki.integrations.storage import StorageConfigError, storage_from_settings
-from telalaki.modules.media.rules import (
+from haqegna.core.config import Settings
+from haqegna.core.security.jwt import App
+from haqegna.integrations.malware import ScannerConfigError, ScannerUnavailableError
+from haqegna.integrations.malware.clamd import parse_reply, scanner_from_settings
+from haqegna.integrations.storage import StorageConfigError, storage_from_settings
+from haqegna.modules.media.rules import (
     APP_PURPOSES,
     HEIC,
     JPEG,
@@ -143,16 +143,16 @@ S3 = {
 @pytest.mark.parametrize("env", ["staging", "production"])
 def test_storage_and_scanner_are_required_outside_local(env: str) -> None:
     with pytest.raises(StorageConfigError):
-        storage_from_settings(_settings(telalaki_env=env))
+        storage_from_settings(_settings(haqegna_env=env))
     with pytest.raises(ScannerConfigError):
-        scanner_from_settings(_settings(telalaki_env=env))
+        scanner_from_settings(_settings(haqegna_env=env))
     with pytest.raises(StorageConfigError, match="ENCRYPTION"):
-        storage_from_settings(_settings(telalaki_env=env, **S3))
+        storage_from_settings(_settings(haqegna_env=env, **S3))
     with pytest.raises(StorageConfigError, match="https"):
-        storage_from_settings(_settings(telalaki_env=env, s3_server_side_encryption=True, **S3))
+        storage_from_settings(_settings(haqegna_env=env, s3_server_side_encryption=True, **S3))
     assert storage_from_settings(
         _settings(
-            telalaki_env=env,
+            haqegna_env=env,
             s3_server_side_encryption=True,
             s3_public_endpoint="https://files.example.et",
             **S3,
@@ -161,14 +161,14 @@ def test_storage_and_scanner_are_required_outside_local(env: str) -> None:
 
 
 def test_local_may_run_without_storage_or_scanner() -> None:
-    assert storage_from_settings(_settings(telalaki_env="local")) is None
-    assert scanner_from_settings(_settings(telalaki_env="local")) is None
+    assert storage_from_settings(_settings(haqegna_env="local")) is None
+    assert scanner_from_settings(_settings(haqegna_env="local")) is None
     with pytest.raises(StorageConfigError, match="S3_BUCKET_PRIVATE"):
-        storage_from_settings(_settings(telalaki_env="local", **{**S3, "s3_bucket_private": None}))
+        storage_from_settings(_settings(haqegna_env="local", **{**S3, "s3_bucket_private": None}))
 
 
 def test_signed_put_binds_type_length_and_hash() -> None:
-    storage = storage_from_settings(_settings(telalaki_env="local", **S3))
+    storage = storage_from_settings(_settings(haqegna_env="local", **S3))
     assert storage is not None
     signed = storage.presign_put(
         "cargo_photo/2026/12/x", content_type=JPEG, size_bytes=123, sha256_hex="ab" * 32,

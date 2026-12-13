@@ -1,4 +1,4 @@
-# Telalaki (public_web)
+# Haqegna (public_web)
 
 Next.js (App Router, TypeScript strict, Tailwind). Port 3001. Requires Node 24 (see `.nvmrc` at the repository root).
 

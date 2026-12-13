@@ -10,9 +10,9 @@ import httpx
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from telalaki.core import db
-from telalaki.core.config import get_settings
-from telalaki.modules.ledger.api import Account, driver_wallet, post, reconcile
+from haqegna.core import db
+from haqegna.core.config import get_settings
+from haqegna.modules.ledger.api import Account, driver_wallet, post, reconcile
 from tests.integration.auth_helpers import AuthEnv
 from tests.integration.test_dispatch import _driver
 from tests.integration.test_trip_progress import AT_DROPOFF, _assigned, _event, _to_dropoff
@@ -94,7 +94,7 @@ async def test_cash_confirmation_completes_the_trip_and_posts_the_ledger(env: Au
         assert trip["payment"]["final_total"] == {"amount": total, "currency": "ETB"}
         assert trip["status_timeline"][-1]["status"] == "COMPLETED"
 
-        # The driver kept the cash, so they owe Telalaki T - E.
+        # The driver kept the cash, so they owe Haqegna T - E.
         wallet = (await d.get("/wallet")).json()
         assert wallet["balance"] == {"amount": -(total - earning), "currency": "ETB"}
         assert wallet["blocking_limit"]["amount"] == -200_000

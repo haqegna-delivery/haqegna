@@ -3,7 +3,7 @@
 Generated from the models and reviewed against docs/05-database-design/schema.sql.
 Additions to the reference schema (recorded in DOC-09): ``admin_auth_tokens`` and
 ``admin_recovery_codes``. ``audit_logs`` is append-only for the application role
-(``telalaki.core.db_grants``). Seeds the reference rows from DOC-09 §12 that identity
+(``haqegna.core.db_grants``). Seeds the reference rows from DOC-09 §12 that identity
 needs: languages en/am, country ET and the city Addis Ababa.
 
 Revision ID: 0003
@@ -18,8 +18,8 @@ from alembic import op
 from geoalchemy2 import Geography
 from sqlalchemy.dialects import postgresql
 
-from telalaki.core.config import get_settings
-from telalaki.core.db_grants import APPEND_ONLY_TABLES, app_table_grants_sql
+from haqegna.core.config import get_settings
+from haqegna.core.db_grants import APPEND_ONLY_TABLES, app_table_grants_sql
 
 revision: str = "0003"
 down_revision: str | None = "0002"

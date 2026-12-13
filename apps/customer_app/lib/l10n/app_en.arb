@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Telalaki",
+  "appTitle": "Haqegna",
   "@appTitle": {
     "description": "Application name shown in the app bar and task switcher."
   },
@@ -33,7 +33,7 @@
   "locationOff": "Turn on location services and try again.",
   "locationDenied": "Location permission is off. Allow it in settings, or use a saved place.",
   "locationUnavailable": "Your location could not be found. Try again outdoors.",
-  "placeOutside": "Telalaki is not yet available here.",
+  "placeOutside": "Haqegna is not yet available here.",
   "addressLabel": "Address",
   "addressHelp": "Area, street or building, as a driver would ask for it",
   "landmarkLabel": "Landmark (optional)",

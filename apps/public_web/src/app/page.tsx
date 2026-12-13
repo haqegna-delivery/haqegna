@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { fetchSiteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Telalaki — send goods with the right vehicle | ተላላኪ",
+  title: "Haqegna — send goods with the right vehicle | ሀቀኛ",
   description:
     "Book a motorcycle, car, cargo three-wheeler or pickup for your goods, see the price before you book, and follow your delivery to the door.",
 };
@@ -85,7 +85,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-12 p-6 sm:p-8">
       <header className="flex flex-col gap-3 pt-6">
         <p className="text-xl font-semibold text-primary">
-          Telalaki <span lang="am">ተላላኪ</span>
+          Haqegna <span lang="am">ሀቀኛ</span>
         </p>
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">
           <span className="block">Send goods with the right vehicle.</span>
@@ -124,9 +124,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </form>
         {invalid ? (
           <p id="track-error" role="alert" className="mt-2 text-red-700">
-            <span className="block">That is not a Telalaki tracking link. Check the SMS and try again.</span>
+            <span className="block">That is not a Haqegna tracking link. Check the SMS and try again.</span>
             <span className="block" lang="am">
-              ይህ የተላላኪ የመከታተያ ሊንክ አይደለም። ኤስኤምኤሱን አረጋግጠው እንደገና ይሞክሩ።
+              ይህ የሀቀኛ የመከታተያ ሊንክ አይደለም። ኤስኤምኤሱን አረጋግጠው እንደገና ይሞክሩ።
             </span>
           </p>
         ) : null}
@@ -167,22 +167,22 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </ul>
         <Bi
           className="mt-3 text-sm text-gray-700"
-          en="The app only offers vehicles that can carry your goods. Goods only: Telalaki never carries passengers, and dangerous or illegal goods are refused."
-          am="መተግበሪያው እቃዎን መሸከም የሚችሉ ተሽከርካሪዎችን ብቻ ያቀርባል። ለእቃ ብቻ፦ ተላላኪ ሰዎችን አያጓጉዝም፤ አደገኛ ወይም ሕገ-ወጥ እቃዎች አይቀበሉም።"
+          en="The app only offers vehicles that can carry your goods. Goods only: Haqegna never carries passengers, and dangerous or illegal goods are refused."
+          am="መተግበሪያው እቃዎን መሸከም የሚችሉ ተሽከርካሪዎችን ብቻ ያቀርባል። ለእቃ ብቻ፦ ሀቀኛ ሰዎችን አያጓጉዝም፤ አደገኛ ወይም ሕገ-ወጥ እቃዎች አይቀበሉም።"
         />
       </section>
 
       <section aria-labelledby="drivers">
         <h2 id="drivers" className="text-2xl font-semibold">
-          <span className="block">Drive with Telalaki</span>
+          <span className="block">Drive with Haqegna</span>
           <span className="block" lang="am">
-            ከተላላኪ ጋር ይስሩ
+            ከሀቀኛ ጋር ይስሩ
           </span>
         </h2>
         <Bi
           className="mt-3"
-          en="Own a motorcycle, car, three-wheeler or pickup? Register in the Telalaki Driver app with your licence and vehicle documents. After a review you choose when you are online, see each job's earnings before accepting, and request payouts to your bank or mobile wallet."
-          am="ሞተር ሳይክል፣ መኪና፣ ባጃጅ ወይም ፒክአፕ አለዎት? በተላላኪ ሾፌር መተግበሪያ በመንጃ ፈቃድዎ እና በተሽከርካሪ ሰነዶችዎ ይመዝገቡ። ከግምገማ በኋላ መቼ መስመር ላይ እንደሚሆኑ ይመርጣሉ፣ ከመቀበልዎ በፊት የእያንዳንዱን ስራ ገቢ ያያሉ፣ ክፍያዎን ወደ ባንክ ወይም የሞባይል ቦርሳ ይጠይቃሉ።"
+          en="Own a motorcycle, car, three-wheeler or pickup? Register in the Haqegna Driver app with your licence and vehicle documents. After a review you choose when you are online, see each job's earnings before accepting, and request payouts to your bank or mobile wallet."
+          am="ሞተር ሳይክል፣ መኪና፣ ባጃጅ ወይም ፒክአፕ አለዎት? በሀቀኛ ሾፌር መተግበሪያ በመንጃ ፈቃድዎ እና በተሽከርካሪ ሰነዶችዎ ይመዝገቡ። ከግምገማ በኋላ መቼ መስመር ላይ እንደሚሆኑ ይመርጣሉ፣ ከመቀበልዎ በፊት የእያንዳንዱን ስራ ገቢ ያያሉ፣ ክፍያዎን ወደ ባንክ ወይም የሞባይል ቦርሳ ይጠይቃሉ።"
         />
       </section>
 
@@ -195,14 +195,14 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </h2>
         <Bi
           className="mt-3"
-          en="The Telalaki and Telalaki Driver apps for Android and iPhone are being prepared for release. Download links will appear here."
-          am="የተላላኪ እና የተላላኪ ሾፌር መተግበሪያዎች ለአንድሮይድ እና ለአይፎን በመዘጋጀት ላይ ናቸው። የማውረጃ ሊንኮች እዚህ ይታያሉ።"
+          en="The Haqegna and Haqegna Driver apps for Android and iPhone are being prepared for release. Download links will appear here."
+          am="የሀቀኛ እና የሀቀኛ ሾፌር መተግበሪያዎች ለአንድሮይድ እና ለአይፎን በመዘጋጀት ላይ ናቸው። የማውረጃ ሊንኮች እዚህ ይታያሉ።"
         />
       </section>
 
       <footer className="mt-auto border-t border-gray-300 pt-6 text-sm text-gray-700">
         <Support />
-        <p className="mt-2">© Telalaki</p>
+        <p className="mt-2">© Haqegna</p>
       </footer>
     </main>
   );

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:telalaki_driver/work/location.dart';
-import 'package:telalaki_driver/work/work_api.dart';
+import 'package:haqegna_driver/work/location.dart';
+import 'package:haqegna_driver/work/work_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator_platform_interface/geolocator_platform_interface.dart';
 

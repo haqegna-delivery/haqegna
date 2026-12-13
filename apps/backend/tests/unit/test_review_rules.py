@@ -3,9 +3,9 @@
 import pytest
 from pydantic import ValidationError
 
-from telalaki.modules.catalog.admin_schemas import ServiceTypePatch
-from telalaki.modules.fleet.admin_schemas import VehicleCategoryIn
-from telalaki.modules.fleet.review_schemas import (
+from haqegna.modules.catalog.admin_schemas import ServiceTypePatch
+from haqegna.modules.fleet.admin_schemas import VehicleCategoryIn
+from haqegna.modules.fleet.review_schemas import (
     DocumentReviewIn,
     VehicleReviewIn,
     format_reason,

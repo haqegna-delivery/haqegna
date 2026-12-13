@@ -25,8 +25,8 @@ import sqlalchemy as sa
 from alembic import op
 from sqlalchemy.dialects import postgresql
 
-from telalaki.core.config import get_settings
-from telalaki.core.ids import uuid7
+from haqegna.core.config import get_settings
+from haqegna.core.ids import uuid7
 
 revision: str = "0009"
 down_revision: str | None = "0008"

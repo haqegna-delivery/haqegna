@@ -13,12 +13,12 @@
 1. Product overview · 2. Personas · 3. Product principles · 4. Feature catalogue · 5. User stories with acceptance criteria · 6. Release plan · 7. Product metrics · 8. Out of scope
 
 ## 1. Product overview
-Telalaki consists of three client applications sharing one backend:
+Haqegna consists of three client applications sharing one backend:
 | Product | Users | Platform |
 |---|---|---|
-| **Telalaki** (customer app) | Customers | Android (MVP), iOS (post-MVP) — Flutter |
-| **Telalaki Driver** | Drivers | Android (MVP), iOS (post-MVP) — Flutter |
-| **Telalaki Admin** | Internal staff | Web (desktop-first, responsive) — Next.js |
+| **Haqegna** (customer app) | Customers | Android (MVP), iOS (post-MVP) — Flutter |
+| **Haqegna Driver** | Drivers | Android (MVP), iOS (post-MVP) — Flutter |
+| **Haqegna Admin** | Internal staff | Web (desktop-first, responsive) — Next.js |
 
 ## 2. Personas
 | Persona | Profile | Goals | Frustrations |
@@ -29,7 +29,7 @@ Telalaki consists of three client applications sharing one backend:
 | **Dawit — moving selected household items** | 29, first-time user | Move a sofa, bed and fridge to a new apartment with 2 helpers | Doesn't know which vehicle fits or a fair price |
 | **Abebe — owner-operator driver** | 41, owns a pickup, basic smartphone skills, prefers Amharic | More jobs, fast payment, fewer empty trips | Commission, waiting at vehicle parks, late payment |
 | **Kebede / Yonas — motorcycle courier / sedan driver** | 26 / 33, earn from small deliveries in their own vehicle | Many short jobs that fit their vehicle; never asked to carry what cannot fit | Unsuitable requests, low earnings per job |
-| **Meron — operations officer** | 27, works in Telalaki office | Verify drivers fast, resolve trip issues | Manual document checks, no visibility |
+| **Meron — operations officer** | 27, works in Haqegna office | Verify drivers fast, resolve trip issues | Manual document checks, no visibility |
 | **Samuel — finance officer** | 38 | Reconcile cash and digital, pay drivers correctly | Mismatched records |
 
 ## 3. Product principles

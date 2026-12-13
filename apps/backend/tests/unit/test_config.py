@@ -5,7 +5,7 @@ import pytest
 from fastapi import FastAPI
 from pydantic import ValidationError
 
-from telalaki.core.config import Environment
+from haqegna.core.config import Environment
 from tests.conftest import make_settings
 
 
@@ -45,15 +45,15 @@ async def test_api_docs_hidden_in_production(app_factory: Callable[..., FastAPI]
 
 @pytest.mark.parametrize("env", ["staging", "production"])
 def test_public_links_must_be_secure_outside_local(env: str) -> None:
-    from telalaki.core.config import check_public_urls
+    from haqegna.core.config import check_public_urls
 
     settings = make_settings(Environment(env))
     with pytest.raises(RuntimeError, match="PUBLIC_TRACKING_BASE_URL"):
         check_public_urls(settings)
     secure = settings.model_copy(
         update={
-            "public_tracking_base_url": "https://telalaki.et/t",
-            "realtime_public_url": "wss://ws.telalaki.et/v1/ws",
+            "public_tracking_base_url": "https://haqegna.et/t",
+            "realtime_public_url": "wss://ws.haqegna.et/v1/ws",
         }
     )
     check_public_urls(secure)

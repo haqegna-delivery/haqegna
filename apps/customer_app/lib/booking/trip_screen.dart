@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:telalaki_auth/telalaki_auth.dart';
-import 'package:telalaki_core/telalaki_core.dart';
-import 'package:telalaki_ui/telalaki_ui.dart';
+import 'package:haqegna_auth/haqegna_auth.dart';
+import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import 'booking_api.dart';
@@ -114,7 +114,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(
-                padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+                padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
                 children: [
                   Text(
                     statusLabel(l10n, t.status),
@@ -122,9 +122,9 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                     style: text.headlineSmall,
                   ),
                   if (t.status == 'SEARCHING') ...[
-                    const SizedBox(height: TelalakiSpacing.md),
+                    const SizedBox(height: HaqegnaSpacing.md),
                     const LinearProgressIndicator(),
-                    const SizedBox(height: TelalakiSpacing.sm),
+                    const SizedBox(height: HaqegnaSpacing.sm),
                     Text(l10n.searchingBody),
                   ],
                   if (t.status == 'NO_DRIVER_FOUND') Text(l10n.noDriverBody),
@@ -137,10 +137,10 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                     ),
                   if (_error != null) ErrorMessage(_error),
                   if (t.driver != null && t.vehicle != null) ...[
-                    const SizedBox(height: TelalakiSpacing.lg),
+                    const SizedBox(height: HaqegnaSpacing.lg),
                     Card(
                       child: Padding(
-                        padding: const EdgeInsets.all(TelalakiSpacing.lg),
+                        padding: const EdgeInsets.all(HaqegnaSpacing.lg),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -153,7 +153,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                             Text(
                               '${t.vehicle!.colour} ${t.vehicle!.make} ${t.vehicle!.model}',
                             ),
-                            const SizedBox(height: TelalakiSpacing.sm),
+                            const SizedBox(height: HaqegnaSpacing.sm),
                             Text(
                               t.vehicle!.plate,
                               key: const Key('plate'),
@@ -171,9 +171,9 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                     ),
                   ],
                   if (t.deliveryCode != null) ...[
-                    const SizedBox(height: TelalakiSpacing.lg),
+                    const SizedBox(height: HaqegnaSpacing.lg),
                     Card(
-                      color: TelalakiColors.primaryContainer,
+                      color: HaqegnaColors.primaryContainer,
                       child: ListTile(
                         title: Text(l10n.deliveryCode),
                         subtitle: Text(l10n.deliveryCodeNote),
@@ -197,7 +197,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                       ),
                     ),
                   ],
-                  const SizedBox(height: TelalakiSpacing.lg),
+                  const SizedBox(height: HaqegnaSpacing.lg),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.trip_origin),
@@ -231,11 +231,11 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                   if (t.canRate) _Rate(tripId: t.id, onDone: _load),
                   if (t.myRating != null) Text(l10n.youRated(t.myRating!)),
                   if (t.canCancel) ...[
-                    const SizedBox(height: TelalakiSpacing.lg),
+                    const SizedBox(height: HaqegnaSpacing.lg),
                     OutlinedButton(
                       key: const Key('cancel-trip'),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: TelalakiColors.error,
+                        foregroundColor: HaqegnaColors.error,
                       ),
                       onPressed: _cancel,
                       child: Text(l10n.cancelTrip),
@@ -273,7 +273,7 @@ class _CancelSheetState extends State<_CancelSheet> {
     return SafeArea(
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.all(TelalakiSpacing.screenMargin),
+        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
           Text(l10n.cancelTitle, style: Theme.of(context).textTheme.titleLarge),
           Text(
@@ -359,7 +359,7 @@ class _RateState extends ConsumerState<_Rate> {
     };
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(TelalakiSpacing.lg),
+        padding: const EdgeInsets.all(HaqegnaSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -375,14 +375,14 @@ class _RateState extends ConsumerState<_Rate> {
                     tooltip: l10n.stars(s),
                     icon: Icon(
                       s <= _stars ? Icons.star : Icons.star_border,
-                      color: TelalakiColors.accent,
+                      color: HaqegnaColors.accent,
                     ),
                     onPressed: () => setState(() => _stars = s),
                   ),
               ],
             ),
             Wrap(
-              spacing: TelalakiSpacing.sm,
+              spacing: HaqegnaSpacing.sm,
               children: [
                 for (final e in tags.entries)
                   FilterChip(
