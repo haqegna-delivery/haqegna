@@ -22,7 +22,8 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /router /src/main.go
 FROM node:24-alpine
 WORKDIR /srv
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000
-RUN apk upgrade --no-cache
+RUN apk upgrade --no-cache && apk add --no-cache postgresql-client
+COPY infra/web/readiness.cjs ./
 COPY --from=public --chown=node:node /build/.next/standalone ./public
 COPY --from=public --chown=node:node /build/.next/static ./public/.next/static
 COPY --from=public --chown=node:node /build/public ./public/public

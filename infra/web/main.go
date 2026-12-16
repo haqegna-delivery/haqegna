@@ -55,6 +55,18 @@ func run() error {
 	if port == "" {
 		port = "3000"
 	}
+	// The two Next.js apps use the API and never need the add-on credentials.
+	if os.Getenv("DATABASE_URL") != "" || os.Getenv("REDIS_URL") != "" {
+		checkCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
+		check := exec.CommandContext(checkCtx, "node", "readiness.cjs")
+		check.Stdout = os.Stdout
+		if err := check.Run(); err != nil {
+			log.Print("HAQ_CHECK incomplete")
+		}
+		cancel()
+		os.Unsetenv("DATABASE_URL")
+		os.Unsetenv("REDIS_URL")
+	}
 	failed := make(chan error, 3)
 	for name, internal := range map[string]string{"public": "3101", "admin": "3102"} {
 		cmd := exec.CommandContext(ctx, "node", "server.js")
