@@ -19,8 +19,8 @@ case "${HAQEGNA_PROCESS:-api}:${HAQEGNA_ENV:-local}" in
 esac
 
 case "${HAQEGNA_PROCESS:-api}" in
-  api)       exec uvicorn haqegna.entrypoints.api:create_app --factory --host 0.0.0.0 --port 8000 --proxy-headers --no-server-header ;;
-  realtime)  exec uvicorn haqegna.entrypoints.realtime:create_app --factory --host 0.0.0.0 --port 8001 --proxy-headers --no-server-header ;;
+  api)       exec uvicorn haqegna.entrypoints.api:create_app --factory --host 0.0.0.0 --port "${PORT:-8000}" --proxy-headers --no-server-header ;;
+  realtime)  exec uvicorn haqegna.entrypoints.realtime:create_app --factory --host 0.0.0.0 --port "${PORT:-8001}" --proxy-headers --no-server-header ;;
   worker)    exec celery -A haqegna.entrypoints.worker worker -Q default,dispatch,notifications,payments,reports --loglevel INFO ;;
   scheduler) exec celery -A haqegna.entrypoints.worker beat --loglevel INFO --schedule /tmp/celerybeat-schedule ;;
   migrate)   exec alembic -c /app/alembic.ini upgrade head ;;
