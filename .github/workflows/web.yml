@@ -2,10 +2,10 @@ name: web
 
 on:
   pull_request:
-    paths: ["apps/admin_web/**", "apps/public_web/**", ".nvmrc", ".github/workflows/web.yml"]
+    paths: ["Dockerfile", ".dockerignore", "infra/web/**", "apps/admin_web/**", "apps/public_web/**", ".nvmrc", ".github/workflows/web.yml"]
   push:
     branches: [main]
-    paths: ["apps/admin_web/**", "apps/public_web/**", ".nvmrc", ".github/workflows/web.yml"]
+    paths: ["Dockerfile", ".dockerignore", "infra/web/**", "apps/admin_web/**", "apps/public_web/**", ".nvmrc", ".github/workflows/web.yml"]
 
 permissions:
   contents: read
@@ -40,3 +40,25 @@ jobs:
       - run: npm test --if-present
       - run: npm run build
       - run: npm audit --audit-level=high
+
+  combined:
+    name: Combined public and admin image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t haqegna-web .
+      - name: Check public and admin routing under the free plan memory limit
+        run: |
+          docker run -d --name web --memory=256m --memory-swap=256m -p 127.0.0.1:3100:3000 haqegna-web
+          trap 'docker logs web' EXIT
+          base=http://127.0.0.1:3100
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 2 "$base/healthz"
+          curl -fsS "$base/" > /tmp/public.html
+          grep -q 'Motorcycle courier' /tmp/public.html
+          curl -fsS "$base/admin/healthz"
+          curl -fsSL --max-redirs 3 "$base/admin" -o /tmp/login.html -w '%{url_effective}' | grep -F "$base/admin/login"
+          asset=$(grep -oE '/admin/_next/static/[^"]+\.js' /tmp/login.html | sed -n '1p')
+          test -n "$asset"
+          curl -fsS "$base$asset" -o /dev/null
+          test "$(curl -sS -X POST "$base/admin/bff/auth/login" -w '%{http_code}' -o /dev/null)" = 503
+          curl -fsS "$base/healthz"

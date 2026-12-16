@@ -6,7 +6,7 @@ export type BffResult<T> = { ok: true; data: T } | { ok: false; problem: Problem
 export async function bff<T = unknown>(action: string, body: unknown = {}): Promise<BffResult<T>> {
   let response: Response;
   try {
-    response = await fetch(`/bff/auth/${action}`, {
+    response = await fetch(`${process.env.NEXT_PUBLIC_ADMIN_BASE_PATH || ""}/bff/auth/${action}`, {
       method: "POST",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json", "X-Haqegna-CSRF": "1" },

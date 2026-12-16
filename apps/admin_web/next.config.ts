@@ -12,6 +12,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  basePath: process.env.NEXT_PUBLIC_ADMIN_BASE_PATH || "",
   output: "standalone", // small Docker image (DOC-20 §6)
   poweredByHeader: false,
   // Cache Components and partial prefetching are off: every admin page is rendered per request
