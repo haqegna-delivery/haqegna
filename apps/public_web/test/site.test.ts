@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import { fetchTrack } from "../src/lib/track";
 import { fetchSiteConfig, trackToken } from "../src/lib/site";
 
 const TOKEN = "AbCdEfGhIjKlMnOpQrStUv_-12";
@@ -42,4 +43,19 @@ describe("fetchSiteConfig", () => {
     expect(await fetchSiteConfig(down, "http://api")).toBeNull();
     expect(await fetchSiteConfig(error, "http://api")).toBeNull();
   });
+});
+
+it("keeps the site available without sending tracking tokens when production has no API URL", async () => {
+  vi.stubEnv("NODE_ENV", "production");
+  vi.stubEnv("HAQEGNA_ENV", "production");
+  vi.stubEnv("PUBLIC_API_URL", undefined);
+  const fetcher = vi.fn<typeof fetch>();
+  try {
+    expect(await fetchSiteConfig(fetcher)).toBeNull();
+    expect(await fetchTrack(TOKEN, null, fetcher)).toEqual({ kind: "error" });
+    expect(await fetchTrack("short", null, fetcher)).toEqual({ kind: "gone" });
+    expect(fetcher).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });

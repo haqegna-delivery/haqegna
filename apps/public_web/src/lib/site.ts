@@ -20,10 +20,10 @@ export type SiteConfig = {
 /** Public, non-personal app configuration (API-014); null when the API is unreachable. */
 export async function fetchSiteConfig(
   fetcher: typeof fetch = fetch,
-  base: string = apiUrl(),
+  base?: string,
 ): Promise<SiteConfig | null> {
   try {
-    const res = await fetcher(`${base}/v1/catalog/app-config`, {
+    const res = await fetcher(`${base ?? apiUrl()}/v1/catalog/app-config`, {
       next: { revalidate: 300 },
       signal: AbortSignal.timeout(3000),
     });

@@ -1,7 +1,7 @@
 /**
  * Receiver tracking (API-055, FR-CUS-29/30), fetched by this server only.
  * - PUBLIC_API_URL: backend base URL as seen from this server (never sent to browsers).
- * Production refuses to run without it. The backend limits requests per client IP, so the
+ * Production requests require it. The backend limits requests per client IP, so the
  * receiver's address is forwarded and this server must be one of the backend's trusted
  * forwarders (uvicorn --forwarded-allow-ips, DOC-20).
  */
@@ -36,12 +36,12 @@ export async function fetchTrack(
   token: string,
   forwardedFor: string | null,
   fetcher: typeof fetch = fetch,
-  base: string = apiUrl(),
+  base?: string,
 ): Promise<TrackResult> {
   if (!TOKEN.test(token)) return { kind: "gone" };
   let res: Response;
   try {
-    res = await fetcher(`${base}/v1/public/track/${encodeURIComponent(token)}`, {
+    res = await fetcher(`${base ?? apiUrl()}/v1/public/track/${encodeURIComponent(token)}`, {
       cache: "no-store",
       headers: {
         accept: "application/json",
