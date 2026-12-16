@@ -25,7 +25,7 @@ import signal
 import subprocess
 import sys
 import time
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import asyncpg  # type: ignore[import-untyped]
 
@@ -243,7 +243,22 @@ def _all_in_one(env: dict[str, str], owner_url: str | None) -> None:
     raise SystemExit(1)
 
 
+def _db_location_from_owner_url() -> None:
+    """Fill RENDER_DB_HOST/PORT/NAME from RENDER_DB_OWNER_URL when they are not set, so an
+    existing database can be used with its connection string alone."""
+    url = os.environ.get("RENDER_DB_OWNER_URL")
+    if not url:
+        return
+    parts = urlsplit("postgresql://" + url.split("://", 1)[1])
+    if parts.hostname:
+        os.environ.setdefault("RENDER_DB_HOST", parts.hostname)
+    os.environ.setdefault("RENDER_DB_PORT", str(parts.port or 5432))
+    if parts.path.strip("/"):
+        os.environ.setdefault("RENDER_DB_NAME", parts.path.strip("/"))
+
+
 def main() -> None:
+    _db_location_from_owner_url()
     command = sys.argv[1] if len(sys.argv) > 1 else "serve"
     env = dict(os.environ)
     owner_url = env.pop("RENDER_DB_OWNER_URL", None)  # only the release step uses it
