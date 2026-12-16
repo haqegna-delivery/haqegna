@@ -7,6 +7,7 @@ be pasted into URLs by hand:
     python -m haqegna.entrypoints.render release   # roles + extensions, then migrations
     python -m haqegna.entrypoints.render worker    # Celery worker with embedded beat
     python -m haqegna.entrypoints.render admin-bootstrap --email ... --name ...
+    python -m haqegna.entrypoints.render all-in-one  # free plan: all of the above in one service
     python -m haqegna.entrypoints.render           # HAQEGNA_PROCESS via scripts/entrypoint.sh
 
 Environment: RENDER_DB_OWNER_URL (the owner's connection string), RENDER_DB_HOST,
@@ -20,8 +21,10 @@ import base64
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
+import time
 from urllib.parse import quote
 
 import asyncpg  # type: ignore[import-untyped]
@@ -117,38 +120,146 @@ async def _bootstrap() -> None:
         await conn.close()
 
 
+CADDYFILE = """{
+\tadmin off
+\tauto_https off
+\tservers {
+\t\t# Render's proxy is the only way in; keep the client address it forwards.
+\t\ttrusted_proxies static 0.0.0.0/0 ::/0
+\t}
+}
+:{$PORT} {
+\thandle /mail* {
+\t\treverse_proxy 127.0.0.1:8025
+\t}
+\thandle {
+\t\treverse_proxy 127.0.0.1:8000
+\t}
+}
+"""
+
+
+def _release(env: dict[str, str]) -> int:
+    asyncio.run(_bootstrap())
+    menv = dict(env)
+    menv["DATABASE_URL"] = _url(MIGRATOR_ROLE, _env("HAQEGNA_MIGRATOR_PASSWORD"))
+    menv["HAQEGNA_PROCESS"] = "migrate"
+    return subprocess.call(  # noqa: S603 - fixed argv
+        [f"{VENV_BIN}/alembic", "-c", ALEMBIC_INI, "upgrade", "head"], env=menv
+    )
+
+
+def _worker_argv(pool_solo: bool) -> list[str]:
+    schedule = "/tmp/celerybeat-schedule"  # noqa: S108 - same as scripts/entrypoint.sh
+    argv = [
+        f"{VENV_BIN}/celery",
+        "-A",
+        "haqegna.entrypoints.worker",
+        "worker",
+        "-B",
+        "--schedule",
+        schedule,
+        "-Q",
+        QUEUES,
+        "--loglevel",
+        "INFO",
+    ]
+    if pool_solo:
+        argv += ["--pool", "solo"]
+    return argv
+
+
+def _all_in_one(env: dict[str, str], owner_url: str | None) -> None:
+    """Free plan: migrations, Mailpit, Celery worker+beat, API and Caddy in one container.
+    If any process exits, the others are stopped and the container exits for Render to
+    restart it."""
+    if not env.get("MP_UI_AUTH"):
+        raise SystemExit("MP_UI_AUTH (user:password) is required: the inbox holds OTP codes")
+    if owner_url:
+        os.environ["RENDER_DB_OWNER_URL"] = owner_url
+        code = _release(env)
+        os.environ.pop("RENDER_DB_OWNER_URL", None)
+        if code != 0:
+            raise SystemExit("migrations failed")
+    env.update(LOCAL_SMTP_HOST="127.0.0.1", LOCAL_SMTP_PORT="1025")
+    # No shell on the free plan: create the first Super Admin from the environment. The
+    # command refuses if one exists, so this is a no-op after the first start. The invite
+    # link appears in the service logs.
+    admin_email = env.pop("RENDER_BOOTSTRAP_ADMIN_EMAIL", "")
+    admin_name = env.pop("RENDER_BOOTSTRAP_ADMIN_NAME", "") or "Super Admin"
+    if admin_email:
+        subprocess.call(  # noqa: S603 - fixed argv
+            [
+                sys.executable,
+                "-m",
+                "haqegna.entrypoints.admin_bootstrap",
+                "--email",
+                admin_email,
+                "--name",
+                admin_name,
+            ],
+            env={k: v for k, v in env.items() if k != "MP_UI_AUTH"},
+        )
+    caddyfile = "/tmp/Caddyfile"  # noqa: S108 - container-private
+    with open(caddyfile, "w", encoding="utf-8") as fh:
+        fh.write(CADDYFILE)
+    mailpit = [
+        "/usr/local/bin/mailpit",
+        "--smtp",
+        "127.0.0.1:1025",
+        "--listen",
+        "127.0.0.1:8025",
+        "--webroot",
+        "/mail/",
+        "--database",
+        "/tmp/mailpit.db",  # noqa: S108 - container-private, lost on restart by design
+    ]
+    api_env = {**env, "HAQEGNA_PROCESS": "api", "PORT": "8000"}
+    worker_env = {**env, "HAQEGNA_PROCESS": "worker"}
+    worker_env.pop("MP_UI_AUTH", None)
+    api_env.pop("MP_UI_AUTH", None)
+    procs = [
+        subprocess.Popen(mailpit, env=env),  # noqa: S603 - fixed argv
+        subprocess.Popen(_worker_argv(pool_solo=True), env=worker_env),  # noqa: S603
+        subprocess.Popen(["/app/entrypoint.sh"], env=api_env),
+        subprocess.Popen(  # noqa: S603 - fixed argv
+            ["/usr/local/bin/caddy", "run", "--config", caddyfile, "--adapter", "caddyfile"],
+            env=env,
+        ),
+    ]
+    signal.signal(signal.SIGTERM, lambda *_: None)
+    try:
+        while all(p.poll() is None for p in procs):
+            time.sleep(1)
+    finally:
+        for p in procs:
+            if p.poll() is None:
+                p.terminate()
+        for p in procs:
+            try:
+                p.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                p.kill()
+    raise SystemExit(1)
+
+
 def main() -> None:
     command = sys.argv[1] if len(sys.argv) > 1 else "serve"
     env = dict(os.environ)
-    env.pop("RENDER_DB_OWNER_URL", None)  # only the release step uses the owner login
+    owner_url = env.pop("RENDER_DB_OWNER_URL", None)  # only the release step uses it
+    os.environ.pop("RENDER_DB_OWNER_URL", None)
     _derived_secrets(env)
     env.pop("RENDER_SECRET_SEED", None)
     if command == "release":
-        asyncio.run(_bootstrap())
-        env["DATABASE_URL"] = _url(MIGRATOR_ROLE, _env("HAQEGNA_MIGRATOR_PASSWORD"))
-        env["HAQEGNA_PROCESS"] = "migrate"
-        sys.exit(
-            subprocess.call(  # noqa: S603 - fixed argv
-                [f"{VENV_BIN}/alembic", "-c", ALEMBIC_INI, "upgrade", "head"], env=env
-            )
-        )
+        if owner_url:
+            os.environ["RENDER_DB_OWNER_URL"] = owner_url
+        sys.exit(_release(env))
     env["DATABASE_URL"] = _url(APP_ROLE, _env("HAQEGNA_APP_PASSWORD"))
+    if command == "all-in-one":
+        _all_in_one(env, owner_url)
     if command == "worker":
         env["HAQEGNA_PROCESS"] = "worker"
-        schedule = "/tmp/celerybeat-schedule"  # noqa: S108 - same as scripts/entrypoint.sh
-        argv = [
-            f"{VENV_BIN}/celery",
-            "-A",
-            "haqegna.entrypoints.worker",
-            "worker",
-            "-B",
-            "--schedule",
-            schedule,
-            "-Q",
-            QUEUES,
-            "--loglevel",
-            "INFO",
-        ]
+        argv = _worker_argv(pool_solo=False)
     elif command == "admin-bootstrap":
         argv = [sys.executable, "-m", "haqegna.entrypoints.admin_bootstrap", *sys.argv[2:]]
     else:
