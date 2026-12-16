@@ -52,7 +52,7 @@ jobs:
           docker run -d --name web --memory=256m --memory-swap=256m -p 127.0.0.1:3100:3000 haqegna-web
           trap 'docker logs web' EXIT
           base=http://127.0.0.1:3100
-          curl -fsS --retry 15 --retry-connrefused --retry-delay 2 "$base/healthz"
+          curl -fsS --retry 22 --retry-all-errors --max-time 5 --retry-delay 2 "$base/healthz"
           curl -fsS "$base/" > /tmp/public.html
           grep -q 'Motorcycle courier' /tmp/public.html
           curl -fsS "$base/admin/healthz"
