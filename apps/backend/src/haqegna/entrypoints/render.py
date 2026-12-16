@@ -173,8 +173,13 @@ def _all_in_one(env: dict[str, str], owner_url: str | None) -> None:
     """Free plan: migrations, Mailpit, Celery worker+beat, API and Caddy in one container.
     If any process exits, the others are stopped and the container exits for Render to
     restart it."""
-    if not env.get("MP_UI_AUTH"):
-        raise SystemExit("MP_UI_AUTH (user:password) is required: the inbox holds OTP codes")
+    auth = env.get("MP_UI_AUTH", "").strip()
+    if ":" not in auth or auth.startswith(":") or auth.endswith(":") or " " in auth:
+        raise SystemExit(
+            "MP_UI_AUTH must be user:password with no spaces (the inbox holds OTP codes)"
+        )
+    env["MP_UI_AUTH"] = auth
+    print("render: running database setup and migrations", flush=True)
     if owner_url:
         os.environ["RENDER_DB_OWNER_URL"] = owner_url
         code = _release(env)
@@ -218,6 +223,8 @@ def _all_in_one(env: dict[str, str], owner_url: str | None) -> None:
     worker_env = {**env, "HAQEGNA_PROCESS": "worker"}
     worker_env.pop("MP_UI_AUTH", None)
     api_env.pop("MP_UI_AUTH", None)
+    print("render: starting mailpit, worker, api, caddy", flush=True)
+    names = ["mailpit", "worker", "api", "caddy"]
     procs = [
         subprocess.Popen(mailpit, env=env),  # noqa: S603 - fixed argv
         subprocess.Popen(_worker_argv(pool_solo=True), env=worker_env),  # noqa: S603
@@ -231,6 +238,9 @@ def _all_in_one(env: dict[str, str], owner_url: str | None) -> None:
     try:
         while all(p.poll() is None for p in procs):
             time.sleep(1)
+        for name, p in zip(names, procs, strict=True):
+            if p.poll() is not None:
+                print(f"render: {name} exited with code {p.returncode}", flush=True)
     finally:
         for p in procs:
             if p.poll() is None:
