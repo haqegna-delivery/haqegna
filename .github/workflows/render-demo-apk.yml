@@ -1,0 +1,51 @@
+# Demo APKs for the Render environment (infra/render/README.md): debug-signed, never uploadable
+# to Google Play. The apps talk to https://haqegna-api.onrender.com and its realtime service.
+name: render-demo-apk
+on:
+  workflow_dispatch:
+  push:
+    branches: [deploy/render-demo]
+    paths:
+      - "apps/customer_app/**"
+      - "apps/driver_app/**"
+      - "packages/**"
+      - ".github/workflows/render-demo-apk.yml"
+permissions:
+  contents: read
+jobs:
+  apk:
+    name: demo apk (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [customer_app, driver_app]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.2"
+          cache: true
+      - run: flutter pub get
+      - name: Build release APK (debug-signed demo)
+        env:
+          HAQEGNA_ALLOW_DEBUG_SIGNING: "true"
+        run: >
+          flutter build apk --release
+          --dart-define=FLAVOR=staging
+          --dart-define=API_BASE_URL=https://haqegna-api.onrender.com
+          --dart-define=WS_URL=wss://haqegna-realtime.onrender.com/v1/ws
+      - run: cp build/app/outputs/flutter-apk/app-release.apk haqegna-${{ matrix.project }}-demo.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: haqegna-${{ matrix.project }}-demo
+          path: apps/${{ matrix.project }}/haqegna-${{ matrix.project }}-demo.apk
+          retention-days: 30
