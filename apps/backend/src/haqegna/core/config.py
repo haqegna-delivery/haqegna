@@ -81,6 +81,15 @@ class Settings(BaseSettings):
     database_app_role: str = "haqegna_app"
     database_migrator_role: str = "haqegna_migrator"
 
+    @field_validator("database_url")
+    @classmethod
+    def _async_postgres(cls, value: SecretStr) -> SecretStr:
+        """Managed databases commonly supply a driver-neutral PostgreSQL URI."""
+        url = value.get_secret_value()
+        if url.startswith(("postgres://", "postgresql://")):
+            return SecretStr("postgresql+asyncpg://" + url.split("://", 1)[1])
+        return value
+
     @field_validator("cors_allowed_origins", mode="before")
     @classmethod
     def _split_origins(cls, value: object) -> object:

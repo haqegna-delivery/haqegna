@@ -22,3 +22,12 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): BffConfig {
   }
   return { apiUrl: apiUrl.replace(/\/$/, ""), origin: new URL(origin).origin };
 }
+
+/** Fail closed before reading credentials or forwarding a request. */
+export function requestConfig(): BffConfig | null {
+  try {
+    return readConfig();
+  } catch {
+    return null;
+  }
+}

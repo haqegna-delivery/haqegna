@@ -26,7 +26,6 @@ const TIMEOUT_MS = 15_000;
 
 /** Calls the Admin API (`/v1/admin/...`). Network failures become a 503 problem. */
 export async function callBackend<T>(path: string, options: CallOptions = {}): Promise<BackendResult<T>> {
-  const { apiUrl } = readConfig();
   const headers: Record<string, string> = { Accept: "application/json", "X-Request-Id": crypto.randomUUID() };
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
@@ -36,6 +35,7 @@ export async function callBackend<T>(path: string, options: CallOptions = {}): P
   if (options.idempotencyKey) headers["Idempotency-Key"] = options.idempotencyKey;
   let response: Response;
   try {
+    const { apiUrl } = readConfig();
     response = await fetch(`${apiUrl}/v1/admin${path}`, {
       method: options.method ?? "GET",
       headers,

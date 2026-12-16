@@ -57,3 +57,11 @@ def test_public_links_must_be_secure_outside_local(env: str) -> None:
         }
     )
     check_public_urls(secure)
+
+
+@pytest.mark.parametrize("scheme", ["postgres", "postgresql", "postgresql+asyncpg"])
+def test_database_url_uses_async_driver(scheme: str) -> None:
+    connection = "app:p%40ss@db.internal:5432/haqegna?ssl=require"
+    settings = make_settings(database_url=f"{scheme}://{connection}")
+    assert settings.database_url.get_secret_value() == f"postgresql+asyncpg://{connection}"
+    assert connection not in repr(settings)
