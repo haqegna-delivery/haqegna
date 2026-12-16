@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     haqegna_env: Environment
     haqegna_process: Process = Process.API
     database_url: SecretStr
+    geoapify_api_key: SecretStr | None = None
     redis_url: SecretStr | None = None
     cors_allowed_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
     log_level: str = "INFO"

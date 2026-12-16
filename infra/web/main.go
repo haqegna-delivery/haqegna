@@ -67,6 +67,7 @@ func run() error {
 		os.Unsetenv("DATABASE_URL")
 		os.Unsetenv("REDIS_URL")
 	}
+	os.Unsetenv("GEOAPIFY_API_KEY")
 	failed := make(chan error, 3)
 	for name, internal := range map[string]string{"public": "3101", "admin": "3102"} {
 		cmd := exec.CommandContext(ctx, "node", "server.js")

@@ -6,6 +6,7 @@
     "requestId": "Reference: {id}",
     "errors": {
       "generic": "Something went wrong. Please try again.",
+      "unavailable": "The admin service is temporarily unavailable. Please try again later.",
       "offline": "The service is not reachable. Check your connection and try again.",
       "rateLimited": "Too many attempts. Try again in {time}.",
       "validation": "Check the highlighted fields.",
