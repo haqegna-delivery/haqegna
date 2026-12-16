@@ -229,6 +229,12 @@ class BookingFake {
             _cat(weaponsId, 'WEAPONS', 'Weapons', prohibited: true),
           ],
         });
+      case 'POST /v1/customer/address-search':
+        return _json({
+          'items': [
+            {'lat': 8.98, 'lng': 38.79, 'address_text': 'Bole, Addis Ababa'},
+          ],
+        });
       case 'GET /v1/customer/saved-places':
         return _json({
           'items': [

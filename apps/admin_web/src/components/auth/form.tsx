@@ -75,8 +75,9 @@ export function useProblemText() {
   return (problem: Problem): string => {
     switch (problem.code) {
       case "NETWORK_ERROR":
-      case "SERVICE_UNAVAILABLE":
         return t("errors.offline");
+      case "SERVICE_UNAVAILABLE":
+        return t("errors.unavailable");
       case "RATE_LIMITED":
         return t("errors.rateLimited", { time: formatWait(problem.retry_after ?? 60) });
       case "VALIDATION_ERROR": {

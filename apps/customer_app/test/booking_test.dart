@@ -303,4 +303,16 @@ void main() {
     await _tap(tester, find.byKey(const Key('place-continue')));
     expect(find.text('Where should we deliver?'), findsOneWidget);
   });
+
+  testWidgets('selecting an address search result checks the service area', (
+    tester,
+  ) async {
+    await _launch(tester);
+    await _tap(tester, find.byKey(const Key('service-EXPRESS')));
+    await _enter(tester, find.byKey(const Key('address')), 'Bole');
+    await _tap(tester, find.byKey(const Key('search-address')));
+    await _tap(tester, find.text('Bole, Addis Ababa'));
+    await _tap(tester, find.byKey(const Key('place-continue')));
+    expect(find.text('Where should we deliver?'), findsOneWidget);
+  });
 }

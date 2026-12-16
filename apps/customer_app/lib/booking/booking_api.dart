@@ -46,6 +46,20 @@ class BookingApi {
     ];
   }
 
+  Future<List<Place>> searchAddresses(String text) async {
+    final result = (await _call(
+      (api, bearer) => api.post(
+        '/v1/customer/address-search',
+        bearer: bearer,
+        body: {'text': text},
+      ),
+    ))!;
+    return [
+      for (final row in result['items']! as List<Object?>)
+        Place.fromJson(row! as Json),
+    ];
+  }
+
   Future<List<SavedPlace>> savedPlaces() async {
     final j = (await _call(
       (api, b) => api.get('/v1/customer/saved-places', bearer: b),

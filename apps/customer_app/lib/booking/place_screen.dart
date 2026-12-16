@@ -10,9 +10,7 @@ import 'draft.dart';
 import 'items_screen.dart';
 import 'models.dart';
 
-/// CS-07 without a map: the point comes from the phone's location or a saved
-/// place, and the customer describes the address and a landmark. Address
-/// search and the map pin need the Google Maps key, which is not configured.
+/// CS-07: GPS, saved places and explicit Geoapify address searches.
 class PlaceScreen extends ConsumerStatefulWidget {
   const PlaceScreen({super.key, required this.draft, required this.pickup});
 
@@ -28,6 +26,8 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
   final _landmark = TextEditingController();
   (double, double)? _point;
   String? _source;
+  List<Place> _matches = const [];
+  bool _fromSearch = false;
   bool _busy = false;
   String? _error;
   late final Future<List<SavedPlace>> _saved = ref
@@ -52,6 +52,38 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
     super.dispose();
   }
 
+  Future<void> _search() async {
+    final text = _address.text.trim();
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _busy = true;
+      _matches = const [];
+      _error = null;
+    });
+    try {
+      final matches = await ref.read(bookingApiProvider).searchAddresses(text);
+      if (!mounted) return;
+      setState(() {
+        _matches = matches;
+        if (matches.isEmpty) _error = l10n.noMatches;
+      });
+    } on Object {
+      if (mounted) setState(() => _error = l10n.searchUnavailable);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _selectMatch(Place place) => setState(() {
+    _address.text = place.addressText;
+    _point = (place.lat, place.lng);
+    _source = place.addressText;
+    _fromSearch = true;
+    _matches = const [];
+    _landmark.clear();
+    _error = null;
+  });
+
   Future<void> _useLocation() async {
     final l10n = AppLocalizations.of(context);
     setState(() {
@@ -60,11 +92,16 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
     });
     try {
       final p = await ref.read(locationSourceProvider).current();
+      if (!mounted) return;
       setState(() {
+        _matches = const [];
+        if (_fromSearch) _address.clear();
+        _fromSearch = false;
         _point = p;
         _source = l10n.placeFromLocation;
       });
     } on LocationException catch (e) {
+      if (!mounted) return;
       setState(
         () => _error = switch (e.failure) {
           LocationFailure.serviceOff => l10n.locationOff,
@@ -79,6 +116,8 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
   }
 
   void _useSaved(SavedPlace s) => setState(() {
+    _matches = const [];
+    _fromSearch = false;
     _point = (s.place.lat, s.place.lng);
     _address.text = s.place.addressText;
     _landmark.text = s.place.landmarkNote ?? '';
@@ -99,6 +138,7 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
       final city = await ref
           .read(bookingApiProvider)
           .serviceAreaCity(point.$1, point.$2);
+      if (!mounted) return;
       if (city == null) {
         setState(() => _error = l10n.placeOutside);
         return;
@@ -140,7 +180,7 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
       body: ListView(
         padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
         children: [
-          Text(l10n.placeNoMap, style: Theme.of(context).textTheme.bodySmall),
+          Text(l10n.placeOptions, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: HaqegnaSpacing.md),
           OutlinedButton.icon(
             key: const Key('use-location'),
@@ -163,7 +203,7 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
                       ActionChip(
                         avatar: const Icon(Icons.bookmark_outline, size: 18),
                         label: Text(s.label),
-                        onPressed: () => _useSaved(s),
+                        onPressed: _busy ? null : () => _useSaved(s),
                       ),
                   ],
                 ),
@@ -187,12 +227,40 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
             key: const Key('address'),
             controller: _address,
             maxLength: 300,
-            onChanged: (_) => setState(() {}),
+            enabled: !_busy,
+            onChanged: (_) => setState(() {
+              _matches = const [];
+              _error = null;
+              if (_fromSearch) {
+                _point = null;
+                _source = null;
+                _fromSearch = false;
+              }
+            }),
             decoration: InputDecoration(
               labelText: l10n.addressLabel,
               helperText: l10n.addressHelp,
             ),
           ),
+          TextButton.icon(
+            key: const Key('search-address'),
+            onPressed: _busy || _address.text.trim().length < 3
+                ? null
+                : _search,
+            icon: const Icon(Icons.search),
+            label: Text(l10n.searchAddress),
+          ),
+          for (final place in _matches)
+            ListTile(
+              leading: const Icon(Icons.place_outlined),
+              title: Text(place.addressText),
+              onTap: _busy ? null : () => _selectMatch(place),
+            ),
+          if (_matches.isNotEmpty || _fromSearch)
+            Text(
+              'Powered by Geoapify · © OpenStreetMap contributors',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           TextField(
             key: const Key('landmark'),
             controller: _landmark,
