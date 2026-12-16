@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import type { Problem } from "@/lib/shared/problem";
 
-import { readConfig } from "./config";
+import { requestConfig } from "./config";
 import { clientIp, csrfProblem } from "./csrf";
 import { SESSION_COOKIE, clearCookie } from "./session";
 
@@ -20,7 +20,9 @@ function problem(p: Problem): NextResponse {
  * rather than a link, so another site cannot trigger the audited download; never cached.
  */
 export async function handleTransferFile(request: NextRequest, batchId: string): Promise<NextResponse> {
-  const { origin, apiUrl } = readConfig();
+  const config = requestConfig();
+  if (!config) return problem({ status: 503, code: "SERVICE_UNAVAILABLE", title: "Service unavailable" });
+  const { origin, apiUrl } = config;
   const rejected = csrfProblem(request, origin);
   if (rejected) return problem(rejected);
   if (!UUID.test(batchId)) return problem({ status: 404, code: "NOT_FOUND" });

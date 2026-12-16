@@ -7,7 +7,7 @@ import { z } from "zod";
 import type { Problem } from "@/lib/shared/problem";
 
 import { callBackend } from "./backend";
-import { readConfig } from "./config";
+import { requestConfig } from "./config";
 import { clientIp, csrfProblem } from "./csrf";
 import { MFA_COOKIE, SESSION_COOKIE, clearCookie, setMfaCookie, setSessionCookie } from "./session";
 
@@ -49,7 +49,9 @@ function problem(p: Problem): NextResponse {
 
 /** One BFF auth action: validates, calls the Admin API and manages the cookies. */
 export async function handleAuthAction(action: AuthAction, request: NextRequest): Promise<NextResponse> {
-  const { origin } = readConfig();
+  const config = requestConfig();
+  if (!config) return problem({ status: 503, code: "SERVICE_UNAVAILABLE", title: "Service unavailable" });
+  const { origin } = config;
   const rejected = csrfProblem(request, origin);
   if (rejected) return problem(rejected);
 

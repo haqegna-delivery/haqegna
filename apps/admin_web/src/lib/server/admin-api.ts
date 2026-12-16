@@ -33,8 +33,8 @@ export type City = { id: string; name_en: string; name_am: string };
 
 /** Active cities from the public app configuration (API-014), for names in lists and forms. */
 export async function activeCities(): Promise<City[]> {
-  const { apiUrl } = readConfig();
   try {
+    const { apiUrl } = readConfig();
     const response = await fetch(`${apiUrl}/v1/catalog/app-config`, {
       headers: { Accept: "application/json" },
       cache: "no-store",

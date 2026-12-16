@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Problem } from "@/lib/shared/problem";
 
 import { callBackend } from "./backend";
-import { readConfig } from "./config";
+import { requestConfig } from "./config";
 import { clientIp, csrfProblem } from "./csrf";
 import { SESSION_COOKIE, clearCookie } from "./session";
 
@@ -84,7 +84,9 @@ function problem(p: Problem): NextResponse {
 
 /** Forwards one allowed admin write with the session from the HttpOnly cookie. */
 export async function handleAdminWrite(request: NextRequest, segments: string[]): Promise<NextResponse> {
-  const { origin } = readConfig();
+  const config = requestConfig();
+  if (!config) return problem({ status: 503, code: "SERVICE_UNAVAILABLE", title: "Service unavailable" });
+  const { origin } = config;
   const rejected = csrfProblem(request, origin);
   if (rejected) return problem(rejected);
 

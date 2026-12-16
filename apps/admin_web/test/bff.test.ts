@@ -226,3 +226,14 @@ describe("step-up (REAUTH_REQUIRED)", () => {
     expect(res.status).toBe(401);
   });
 });
+
+it("returns a controlled 503 without forwarding credentials when production configuration is missing", async () => {
+  backend({});
+  vi.stubEnv("NODE_ENV", "production");
+  vi.stubEnv("HAQEGNA_ENV", "production");
+  vi.stubEnv("ADMIN_API_URL", undefined);
+  const res = await handleAuthAction("login", request("login", { email: "a@example.org", password: "example" }));
+  expect(res.status).toBe(503);
+  expect(res.headers.get("cache-control")).toBe("no-store");
+  expect(calls).toHaveLength(0);
+});

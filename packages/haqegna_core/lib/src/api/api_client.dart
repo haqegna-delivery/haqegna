@@ -62,24 +62,28 @@ class ApiClient {
       path: '${_base.path.replaceAll(RegExp(r'/$'), '')}$path',
       queryParameters: query,
     );
-    final request = http.Request(method, uri)
-      ..headers.addAll({
-        'Accept': 'application/json',
-        'Accept-Language': language,
-        'X-App-Version': appVersion,
-        if (bearer != null) 'Authorization': 'Bearer $bearer',
-        ...?headers,
-      });
+    final abort = Completer<void>();
+    final request =
+        http.AbortableRequest(method, uri, abortTrigger: abort.future)
+          ..headers.addAll({
+            'Accept': 'application/json',
+            'Accept-Language': language,
+            'X-App-Version': appVersion,
+            if (bearer != null) 'Authorization': 'Bearer $bearer',
+            ...?headers,
+          });
     if (body != null) {
       request.headers['Content-Type'] = 'application/json';
       request.body = jsonEncode(body);
     }
     final http.Response response;
     try {
-      response = await http.Response.fromStream(
-        await _http.send(request).timeout(timeout),
-      );
+      response = await _http
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(timeout);
     } on TimeoutException {
+      abort.complete();
       throw const ApiException.network();
     } on SocketException {
       throw const ApiException.network();
