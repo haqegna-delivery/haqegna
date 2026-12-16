@@ -20,7 +20,11 @@ RUN apt-get update \
  && useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin haqegna
 WORKDIR /app
 COPY --from=axllent/mailpit:v1.34.1 /mailpit /usr/local/bin/mailpit
-COPY --from=caddy:2.10-alpine /usr/bin/caddy /usr/local/bin/caddy
+# The official binary carries cap_net_bind_service, which a non-root process under
+# no-new-privileges may not exec (EPERM). `install` copies it without file capabilities;
+# Caddy only listens on Render's unprivileged $PORT.
+COPY --from=caddy:2.10-alpine /usr/bin/caddy /tmp/caddy
+RUN install -m 0755 /tmp/caddy /usr/local/bin/caddy && rm /tmp/caddy
 COPY --from=builder /opt/venv /opt/venv
 COPY alembic.ini ./
 COPY migrations ./migrations
