@@ -22,7 +22,7 @@ export async function adminWrite<T = unknown>(
   if (ifMatch) headers["If-Match"] = ifMatch;
   if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
   try {
-    response = await fetch(`/bff/admin/${path}`, {
+    response = await fetch(`${process.env.NEXT_PUBLIC_ADMIN_BASE_PATH || ""}/bff/admin/${path}`, {
       method,
       credentials: "same-origin",
       headers,

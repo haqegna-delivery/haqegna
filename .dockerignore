@@ -1,0 +1,14 @@
+**
+!apps/
+!apps/admin_web/
+!apps/admin_web/**
+!apps/public_web/
+!apps/public_web/**
+!infra/
+!infra/web/
+!infra/web/main.go
+**/node_modules
+**/.next
+**/.env*
+**/*.tsbuildinfo
+**/*.log

@@ -26,7 +26,10 @@ export function proxy(request: NextRequest): NextResponse {
   const path = request.nextUrl.pathname;
   const isPublic = PUBLIC_PATHS.some((p) => path === p || path.startsWith(p.endsWith("/") ? p : `${p}/`));
   if (!isPublic && !request.cookies.has(SESSION_COOKIE)) {
-    return NextResponse.redirect(new URL("/login", request.url));
+    const login = request.nextUrl.clone();
+    login.pathname = "/login";
+    login.search = "";
+    return NextResponse.redirect(login);
   }
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");

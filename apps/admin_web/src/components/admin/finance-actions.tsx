@@ -48,7 +48,7 @@ function useFinanceWrite() {
     setError(null);
     let ok = false;
     try {
-      const res = await fetch("/bff/auth/step-up", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_ADMIN_BASE_PATH || ""}/bff/auth/step-up`, {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json", "X-Haqegna-CSRF": "1" },
@@ -135,7 +135,7 @@ export function BatchActions({
     w.attempt(async () => {
       let res: Response;
       try {
-        res = await fetch(`/bff/finance/transfer-file/${batchId}`, {
+        res = await fetch(`${process.env.NEXT_PUBLIC_ADMIN_BASE_PATH || ""}/bff/finance/transfer-file/${batchId}`, {
           method: "POST",
           credentials: "same-origin",
           headers: { "X-Haqegna-CSRF": "1" },
