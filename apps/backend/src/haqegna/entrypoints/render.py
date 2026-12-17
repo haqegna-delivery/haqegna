@@ -150,7 +150,7 @@ def _release(env: dict[str, str]) -> int:
 
 
 def _worker_argv(pool_solo: bool) -> list[str]:
-    schedule = "/tmp/celerybeat-schedule"  # noqa: S108 - same as scripts/entrypoint.sh
+    schedule = "/tmp/celerybeat-schedule"  # noqa: S108  # nosec B108 - as in entrypoint.sh
     argv = [
         f"{VENV_BIN}/celery",
         "-A",
@@ -205,7 +205,7 @@ def _all_in_one(env: dict[str, str], owner_url: str | None) -> None:
             ],
             env={k: v for k, v in env.items() if k != "MP_UI_AUTH"},
         )
-    caddyfile = "/tmp/Caddyfile"  # noqa: S108 - container-private
+    caddyfile = "/tmp/Caddyfile"  # noqa: S108  # nosec B108 - container-private
     with open(caddyfile, "w", encoding="utf-8") as fh:
         fh.write(CADDYFILE)
     mailpit = [
@@ -217,7 +217,7 @@ def _all_in_one(env: dict[str, str], owner_url: str | None) -> None:
         "--webroot",
         "/mail/",
         "--database",
-        "/tmp/mailpit.db",  # noqa: S108 - container-private, lost on restart by design
+        "/tmp/mailpit.db",  # noqa: S108  # nosec B108 - lost on restart by design
     ]
     api_env = {**env, "HAQEGNA_PROCESS": "api", "PORT": "8000"}
     worker_env = {**env, "HAQEGNA_PROCESS": "worker"}
