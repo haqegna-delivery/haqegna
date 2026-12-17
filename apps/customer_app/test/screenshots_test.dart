@@ -127,7 +127,9 @@ void main() {
     final fake = FakeBackend();
     BookingFake(fake);
     final controller = fake.controller(HaqegnaApp.customer);
-    await tester.pumpWidget(CustomerApp(config: _config, controller: controller));
+    await tester.pumpWidget(
+      CustomerApp(config: _config, controller: controller),
+    );
     await tester.runAsync(controller.start);
     await _shot(tester, '01-language');
     await _tap(tester, find.text('English'));
@@ -149,7 +151,9 @@ void main() {
     BookingFake(fake);
     final controller = fake.controller(HaqegnaApp.customer);
     await TokenStore(fake.kv, HaqegnaApp.customer).writeLanguage('en');
-    await tester.pumpWidget(CustomerApp(config: _config, controller: controller));
+    await tester.pumpWidget(
+      CustomerApp(config: _config, controller: controller),
+    );
     await tester.runAsync(controller.start);
     await _shot(tester, '07-update-required');
   });
@@ -169,7 +173,9 @@ void main() {
       ),
     );
     final controller = backend.controller(HaqegnaApp.customer);
-    await tester.pumpWidget(CustomerApp(config: _config, controller: controller));
+    await tester.pumpWidget(
+      CustomerApp(config: _config, controller: controller),
+    );
     await tester.runAsync(controller.start);
     await _shot(tester, '08-home-amharic');
   });

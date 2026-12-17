@@ -9,7 +9,9 @@ abstract final class HaqegnaColors {
   static const primaryDeep = Color(0xFF073D2D);
   static const primaryContainer = Color(0xFFE8F5EF);
   static const accent = Color(0xFFF2A900); // never with white text
-  static const accentText = Color(0xFF8A6100); // amber-toned text on white, 5.54:1
+  static const accentText = Color(
+    0xFF8A6100,
+  ); // amber-toned text on white, 5.54:1
   static const accentContainer = Color(0xFFFFF4D6);
   static const textPrimary = Color(0xFF1A1A1A);
   static const textSecondary = Color(0xFF5F6368);

@@ -9,7 +9,9 @@ import 'tokens.dart';
 abstract final class HaqegnaTheme {
   static const fontFamily = 'NotoSans';
   static const package = 'haqegna_ui';
-  static const _fallback = ['NotoSansEthiopic']; // prefixed with the package by TextStyle
+  static const _fallback = [
+    'NotoSansEthiopic',
+  ]; // prefixed with the package by TextStyle
 
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
@@ -52,7 +54,12 @@ abstract final class HaqegnaTheme {
   }
 
   static TextTheme _text(Color ink, Color muted) {
-    TextStyle s(double size, FontWeight w, {double height = 1.4, Color? color}) => TextStyle(
+    TextStyle s(
+      double size,
+      FontWeight w, {
+      double height = 1.4,
+      Color? color,
+    }) => TextStyle(
       fontFamily: fontFamily,
       package: package,
       fontFamilyFallback: _fallback,
@@ -82,7 +89,9 @@ abstract final class HaqegnaTheme {
     final ink = scheme.onSurface;
     final muted = dark ? Colors.white70 : HaqegnaColors.textSecondary;
     final text = _text(ink, muted);
-    final controlShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(HaqegnaRadius.control));
+    final controlShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(HaqegnaRadius.control),
+    );
     const buttonSize = Size(64, HaqegnaSize.button);
     final cardColor = dark ? HaqegnaColors.darkSurfaceHigh : Colors.white;
     OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
@@ -150,16 +159,25 @@ abstract final class HaqegnaTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: dark ? HaqegnaColors.darkSurfaceHigh : Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
         border: border(dark ? Colors.white38 : HaqegnaColors.field),
         enabledBorder: border(dark ? Colors.white38 : HaqegnaColors.field),
         focusedBorder: border(scheme.primary, 2),
         errorBorder: border(scheme.error),
         focusedErrorBorder: border(scheme.error, 2),
         labelStyle: text.bodyLarge?.copyWith(color: muted),
-        floatingLabelStyle: text.bodyMedium?.copyWith(color: scheme.primary, fontWeight: FontWeight.w600),
+        floatingLabelStyle: text.bodyMedium?.copyWith(
+          color: scheme.primary,
+          fontWeight: FontWeight.w600,
+        ),
         helperStyle: text.bodySmall,
-        errorStyle: text.bodySmall?.copyWith(color: scheme.error, fontWeight: FontWeight.w600),
+        errorStyle: text.bodySmall?.copyWith(
+          color: scheme.error,
+          fontWeight: FontWeight.w600,
+        ),
         helperMaxLines: 3,
         errorMaxLines: 3,
       ),
@@ -168,22 +186,30 @@ abstract final class HaqegnaTheme {
         side: BorderSide(color: dark ? Colors.white38 : HaqegnaColors.border),
         labelStyle: text.labelMedium,
         backgroundColor: cardColor,
-        selectedColor: dark ? scheme.primary.withValues(alpha: 0.25) : HaqegnaColors.primaryContainer,
+        selectedColor: dark
+            ? scheme.primary.withValues(alpha: 0.25)
+            : HaqegnaColors.primaryContainer,
         checkmarkColor: scheme.primary,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       ),
       listTileTheme: ListTileThemeData(
-        contentPadding: const EdgeInsets.symmetric(horizontal: HaqegnaSpacing.lg),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: HaqegnaSpacing.lg,
+        ),
         minVerticalPadding: HaqegnaSpacing.md,
         titleTextStyle: text.titleSmall,
         subtitleTextStyle: text.bodySmall,
         iconColor: scheme.primary,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HaqegnaRadius.card)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HaqegnaRadius.card),
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: dark ? HaqegnaColors.darkSurfaceHigh : Colors.white,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: dark ? scheme.primary.withValues(alpha: 0.25) : HaqegnaColors.primaryContainer,
+        indicatorColor: dark
+            ? scheme.primary.withValues(alpha: 0.25)
+            : HaqegnaColors.primaryContainer,
         elevation: 2,
         height: 72,
         labelTextStyle: WidgetStateProperty.resolveWith(
@@ -192,7 +218,9 @@ abstract final class HaqegnaTheme {
           ),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
-          (s) => IconThemeData(color: s.contains(WidgetState.selected) ? scheme.primary : muted),
+          (s) => IconThemeData(
+            color: s.contains(WidgetState.selected) ? scheme.primary : muted,
+          ),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -200,30 +228,47 @@ abstract final class HaqegnaTheme {
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(HaqegnaRadius.bottomSheetTop)),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(HaqegnaRadius.bottomSheetTop),
+          ),
         ),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: dark ? HaqegnaColors.darkSurfaceHigh : Colors.white,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HaqegnaRadius.card + 4)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HaqegnaRadius.card + 4),
+        ),
         titleTextStyle: text.titleLarge,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: dark ? Colors.white : HaqegnaColors.textPrimary,
-        contentTextStyle: text.bodyMedium?.copyWith(color: dark ? HaqegnaColors.textPrimary : Colors.white),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HaqegnaRadius.control)),
+        contentTextStyle: text.bodyMedium?.copyWith(
+          color: dark ? HaqegnaColors.textPrimary : Colors.white,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(HaqegnaRadius.control),
+        ),
       ),
-      dividerTheme: DividerThemeData(color: dark ? Colors.white12 : HaqegnaColors.border, space: 1, thickness: 1),
+      dividerTheme: DividerThemeData(
+        color: dark ? Colors.white12 : HaqegnaColors.border,
+        space: 1,
+        thickness: 1,
+      ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: scheme.primary),
       switchTheme: SwitchThemeData(
         trackOutlineColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? Colors.transparent : HaqegnaColors.field,
+          (s) => s.contains(WidgetState.selected)
+              ? Colors.transparent
+              : HaqegnaColors.field,
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
-        style: SegmentedButton.styleFrom(minimumSize: const Size(48, 48), textStyle: text.labelMedium),
+        style: SegmentedButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          textStyle: text.labelMedium,
+        ),
       ),
     );
   }

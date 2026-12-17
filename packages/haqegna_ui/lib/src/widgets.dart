@@ -26,11 +26,25 @@ class _MarkPainter extends CustomPainter {
       return p..close();
     }
 
-    void fill(List<double> xy, Color c) => canvas.drawPath(poly(xy), Paint()..color = c);
+    void fill(List<double> xy, Color c) =>
+        canvas.drawPath(poly(xy), Paint()..color = c);
     fill([32, 3, 57, 17.5, 32, 32, 7, 17.5], const Color(0xFF13A06F));
     fill([7, 17.5, 32, 32, 32, 61, 7, 46.5], HaqegnaColors.primary);
     fill([57, 17.5, 32, 32, 32, 61, 57, 46.5], const Color(0xFF0A5A41));
-    fill([32, 21.5, 41.5, 27, 41.5, 38, 32, 43.5, 22.5, 38, 22.5, 27], HaqegnaColors.accent);
+    fill([
+      32,
+      21.5,
+      41.5,
+      27,
+      41.5,
+      38,
+      32,
+      43.5,
+      22.5,
+      38,
+      22.5,
+      27,
+    ], HaqegnaColors.accent);
     fill([32, 21.5, 41.5, 27, 32, 32.5, 22.5, 27], const Color(0xFFFFD25C));
   }
 
@@ -73,7 +87,9 @@ class HaqegnaBrand extends StatelessWidget {
                   'ሀቀኛ',
                   style: t.labelMedium?.copyWith(
                     height: 1.2,
-                    color: onDark ? HaqegnaColors.accent : HaqegnaColors.primary,
+                    color: onDark
+                        ? HaqegnaColors.accent
+                        : HaqegnaColors.primary,
                   ),
                 ),
               ],
@@ -89,7 +105,12 @@ class HaqegnaBrand extends StatelessWidget {
 enum StatusTone { progress, success, warning, error, neutral }
 
 class StatusPill extends StatelessWidget {
-  const StatusPill({super.key, required this.label, this.tone = StatusTone.progress, this.textKey});
+  const StatusPill({
+    super.key,
+    required this.label,
+    this.tone = StatusTone.progress,
+    this.textKey,
+  });
 
   final String label;
   final StatusTone tone;
@@ -100,14 +121,37 @@ class StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg, icon) = switch (tone) {
-      StatusTone.progress => (HaqegnaColors.primaryContainer, HaqegnaColors.primary, Icons.schedule_rounded),
-      StatusTone.success => (const Color(0xFFE6F4EA), HaqegnaColors.success, Icons.check_circle_rounded),
-      StatusTone.warning => (const Color(0xFFFDF1E6), HaqegnaColors.warning, Icons.warning_amber_rounded),
-      StatusTone.error => (const Color(0xFFFCE8E8), HaqegnaColors.error, Icons.cancel_rounded),
-      StatusTone.neutral => (HaqegnaColors.surfaceVariant, HaqegnaColors.textSecondary, Icons.circle_outlined),
+      StatusTone.progress => (
+        HaqegnaColors.primaryContainer,
+        HaqegnaColors.primary,
+        Icons.schedule_rounded,
+      ),
+      StatusTone.success => (
+        const Color(0xFFE6F4EA),
+        HaqegnaColors.success,
+        Icons.check_circle_rounded,
+      ),
+      StatusTone.warning => (
+        const Color(0xFFFDF1E6),
+        HaqegnaColors.warning,
+        Icons.warning_amber_rounded,
+      ),
+      StatusTone.error => (
+        const Color(0xFFFCE8E8),
+        HaqegnaColors.error,
+        Icons.cancel_rounded,
+      ),
+      StatusTone.neutral => (
+        HaqegnaColors.surfaceVariant,
+        HaqegnaColors.textSecondary,
+        Icons.circle_outlined,
+      ),
     };
     return DecoratedBox(
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(999),
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         child: Row(
@@ -119,7 +163,8 @@ class StatusPill extends StatelessWidget {
               child: Text(
                 label,
                 key: textKey,
-                style: Theme.of(context).textTheme.labelMedium?.copyWith(color: fg),
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: fg),
               ),
             ),
           ],
@@ -137,7 +182,10 @@ class SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: HaqegnaSpacing.lg, bottom: HaqegnaSpacing.sm),
+    padding: const EdgeInsets.only(
+      top: HaqegnaSpacing.lg,
+      bottom: HaqegnaSpacing.sm,
+    ),
     child: Text(
       text.toUpperCase(),
       style: Theme.of(context).textTheme.labelSmall?.copyWith(
@@ -150,7 +198,12 @@ class SectionLabel extends StatelessWidget {
 
 /// Nothing to show yet: icon, one sentence and an optional action (NN/g empty states).
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.message, this.action});
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.message,
+    this.action,
+  });
 
   final IconData icon;
   final String message;
@@ -166,12 +219,22 @@ class EmptyState extends StatelessWidget {
           Container(
             width: 64,
             height: 64,
-            decoration: const BoxDecoration(color: HaqegnaColors.primaryContainer, shape: BoxShape.circle),
+            decoration: const BoxDecoration(
+              color: HaqegnaColors.primaryContainer,
+              shape: BoxShape.circle,
+            ),
             child: Icon(icon, size: 32, color: HaqegnaColors.primary),
           ),
           const SizedBox(height: HaqegnaSpacing.lg),
-          Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
-          if (action != null) ...[const SizedBox(height: HaqegnaSpacing.lg), action!],
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          if (action != null) ...[
+            const SizedBox(height: HaqegnaSpacing.lg),
+            action!,
+          ],
         ],
       ),
     ),
@@ -180,7 +243,12 @@ class EmptyState extends StatelessWidget {
 
 /// A rounded tile with an icon in a tinted square (service types, menu entries).
 class IconBadge extends StatelessWidget {
-  const IconBadge(this.icon, {super.key, this.size = 44, this.tone = HaqegnaColors.primary});
+  const IconBadge(
+    this.icon, {
+    super.key,
+    this.size = 44,
+    this.tone = HaqegnaColors.primary,
+  });
 
   final IconData icon;
   final double size;
@@ -191,9 +259,15 @@ class IconBadge extends StatelessWidget {
     width: size,
     height: size,
     decoration: BoxDecoration(
-      color: tone == HaqegnaColors.accent ? HaqegnaColors.accentContainer : HaqegnaColors.primaryContainer,
+      color: tone == HaqegnaColors.accent
+          ? HaqegnaColors.accentContainer
+          : HaqegnaColors.primaryContainer,
       borderRadius: BorderRadius.circular(HaqegnaRadius.control),
     ),
-    child: Icon(icon, size: size * 0.55, color: tone == HaqegnaColors.accent ? HaqegnaColors.accentText : tone),
+    child: Icon(
+      icon,
+      size: size * 0.55,
+      color: tone == HaqegnaColors.accent ? HaqegnaColors.accentText : tone,
+    ),
   );
 }
