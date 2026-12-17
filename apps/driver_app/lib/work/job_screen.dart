@@ -316,19 +316,40 @@ class _JobScreenState extends ConsumerState<JobScreen> {
     });
   }
 
-  Widget _place(String label, JobPlace p, int floors) {
+  Widget _place(String label, JobPlace p, int floors, {required bool start}) {
     final l10n = AppLocalizations.of(context);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.place),
-      title: Text(p.address),
-      subtitle: Text(
-        [
-          label,
-          if (p.landmark != null && p.landmark!.isNotEmpty) p.landmark!,
-          if (floors > 0) l10n.floorsCount(floors),
-          '${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)}',
-        ].join(' · '),
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.sm),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            start ? Icons.trip_origin : Icons.place,
+            color: start ? scheme.primary : HaqegnaColors.accentText,
+          ),
+          const SizedBox(width: HaqegnaSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(p.address, style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 2),
+                Text(
+                  [
+                    label,
+                    if (p.landmark != null && p.landmark!.isNotEmpty)
+                      p.landmark!,
+                    if (floors > 0) l10n.floorsCount(floors),
+                    '${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)}',
+                  ].join(' · '),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -446,53 +467,55 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                       child: ErrorMessage(workErrorText(context, p)),
                     ),
             ),
-            Text(
-              jobStatusLabel(l10n, _status),
-              key: const Key('job-status'),
-              style: text.headlineSmall,
-            ),
-            Text(l10n.youEarn(formatEtb(j.earningSantim))),
-            const SizedBox(height: HaqegnaSpacing.md),
-            _place(l10n.pickupLabel, j.pickup, j.floorsPickup),
-            _place(l10n.dropoffLabel, j.dropoff, j.floorsDropoff),
             Card(
-              child: ListTile(
-                leading: const Icon(Icons.person),
-                title: Text(toPickup ? j.customerName : j.receiverName),
-                subtitle: Text(toPickup ? j.customerPhone : j.receiverPhone),
-                trailing: IconButton(
-                  key: const Key('call'),
-                  tooltip: l10n.callTooltip,
-                  icon: const Icon(Icons.call),
-                  onPressed: () =>
-                      _call(toPickup ? j.customerPhone : j.receiverPhone),
+              child: Padding(
+                padding: const EdgeInsets.all(HaqegnaSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        IconBadge(
+                          _statusIcon(_status),
+                          tone: _statusTone(_status),
+                        ),
+                        const SizedBox(width: HaqegnaSpacing.md),
+                        Expanded(
+                          child: Text(
+                            jobStatusLabel(l10n, _status),
+                            key: const Key('job-status'),
+                            style: text.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (_stageOf(_status) != null) ...[
+                      const SizedBox(height: HaqegnaSpacing.md),
+                      _StageBar(stage: _stageOf(_status)!),
+                    ],
+                    const SizedBox(height: HaqegnaSpacing.md),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.payments_outlined,
+                          size: 20,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        const SizedBox(width: HaqegnaSpacing.sm),
+                        Expanded(
+                          child: Text(
+                            l10n.youEarn(formatEtb(j.earningSantim)),
+                            style: text.titleSmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
-            if (_notice != null) Text(_notice!),
-            const SizedBox(height: HaqegnaSpacing.md),
-            Text(l10n.goodsTitle, style: text.titleSmall),
-            for (final i in j.items)
-              Text(
-                [
-                  '${i.quantity} × ${i.description}',
-                  '${(i.weightG / 1000).toStringAsFixed(1)} kg',
-                  if (i.dimensionsCm != null)
-                    '${i.dimensionsCm!.join(' × ')} cm',
-                  ...i.handling.map((h) => handlingLabel(l10n, h)),
-                ].join(' · '),
-              ),
-            if (j.cargoNote != null) Text(j.cargoNote!),
-            Text(
-              [
-                if (j.helpers > 0) l10n.helpersCount(j.helpers),
-                if (j.orderReference != null) l10n.orderRef(j.orderReference!),
-                j.paymentMethod == 'CASH'
-                    ? l10n.collectCashOnDelivery(formatEtb(j.quotedSantim))
-                    : l10n.payDigital,
-              ].join(' · '),
-            ),
-            const SizedBox(height: HaqegnaSpacing.lg),
             for (final s in queued)
               if (s.failed)
                 _FailedStep(
@@ -515,6 +538,68 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                   title: Text(jobStepLabel(l10n, s.type)),
                   subtitle: Text(l10n.savedWaitingForNetwork),
                 ),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HaqegnaSpacing.lg,
+                  vertical: HaqegnaSpacing.sm,
+                ),
+                child: Column(
+                  children: [
+                    _place(
+                      l10n.pickupLabel,
+                      j.pickup,
+                      j.floorsPickup,
+                      start: true,
+                    ),
+                    const Divider(height: 1, indent: 36),
+                    _place(
+                      l10n.dropoffLabel,
+                      j.dropoff,
+                      j.floorsDropoff,
+                      start: false,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: HaqegnaSpacing.lg,
+                  vertical: HaqegnaSpacing.xs,
+                ),
+                leading: CircleAvatar(
+                  backgroundColor: HaqegnaColors.primaryContainer,
+                  foregroundColor: HaqegnaColors.primary,
+                  child: Icon(
+                    toPickup ? Icons.person : Icons.person_pin_circle,
+                  ),
+                ),
+                title: Text(toPickup ? j.customerName : j.receiverName),
+                subtitle: Text(toPickup ? j.customerPhone : j.receiverPhone),
+                trailing: IconButton.filled(
+                  key: const Key('call'),
+                  style: IconButton.styleFrom(
+                    backgroundColor: HaqegnaColors.primary,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(48, 48),
+                  ),
+                  tooltip: l10n.callTooltip,
+                  icon: const Icon(Icons.call),
+                  onPressed: () =>
+                      _call(toPickup ? j.customerPhone : j.receiverPhone),
+                ),
+              ),
+            ),
+            if (_notice != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: HaqegnaSpacing.sm,
+                ),
+                child: Text(_notice!),
+              ),
+            const SizedBox(height: HaqegnaSpacing.sm),
             if (_error != null) ErrorMessage(_error!),
             ..._actions(l10n),
             if (j.cashSantim != null)
@@ -553,6 +638,53 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ],
+            const SizedBox(height: HaqegnaSpacing.lg),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(HaqegnaSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.inventory_2_outlined, size: 20),
+                        const SizedBox(width: HaqegnaSpacing.sm),
+                        Text(l10n.goodsTitle, style: text.titleSmall),
+                      ],
+                    ),
+                    const SizedBox(height: HaqegnaSpacing.sm),
+                    for (final i in j.items)
+                      Text(
+                        [
+                          '${i.quantity} × ${i.description}',
+                          '${(i.weightG / 1000).toStringAsFixed(1)} kg',
+                          if (i.dimensionsCm != null)
+                            '${i.dimensionsCm!.join(' × ')} cm',
+                          ...i.handling.map((h) => handlingLabel(l10n, h)),
+                        ].join(' · '),
+                      ),
+                    if (j.cargoNote != null) Text(j.cargoNote!),
+                    const SizedBox(height: HaqegnaSpacing.xs),
+                    Text(
+                      [
+                        if (j.helpers > 0) l10n.helpersCount(j.helpers),
+                        if (j.orderReference != null)
+                          l10n.orderRef(j.orderReference!),
+                        j.paymentMethod == 'CASH'
+                            ? l10n.collectCashOnDelivery(
+                                formatEtb(j.quotedSantim),
+                              )
+                            : l10n.payDigital,
+                      ].join(' · '),
+                      style: text.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: HaqegnaSpacing.lg),
           ],
         ),
       ),
@@ -663,8 +795,13 @@ class _ProofSheetState extends ConsumerState<ProofSheet> {
     return SafeArea(
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
-        children: [
+        padding: const EdgeInsets.fromLTRB(
+          HaqegnaSpacing.screenMargin,
+          HaqegnaSpacing.sm,
+          HaqegnaSpacing.screenMargin,
+          HaqegnaSpacing.screenMargin,
+        ),
+        children: _spaced([
           Text(widget.title, style: Theme.of(context).textTheme.titleLarge),
           if (widget.warning != null) Text(widget.warning!),
           if (widget.reasons != null)
@@ -732,7 +869,7 @@ class _ProofSheetState extends ConsumerState<ProofSheet> {
             busy: _busy,
             onPressed: _ready ? _submit : null,
           ),
-        ],
+        ]),
       ),
     );
   }
@@ -783,10 +920,10 @@ class _CashCardState extends State<CashCard> {
     return Card(
       color: HaqegnaColors.primaryContainer,
       child: Padding(
-        padding: const EdgeInsets.all(HaqegnaSpacing.md),
+        padding: const EdgeInsets.all(HaqegnaSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: _spaced([
             Text(
               l10n.collectCash(formatEtb(widget.expectedSantim)),
               style: Theme.of(context).textTheme.titleMedium,
@@ -834,7 +971,7 @@ class _CashCardState extends State<CashCard> {
                     }
                   : null,
             ),
-          ],
+          ]),
         ),
       ),
     );
@@ -983,3 +1120,66 @@ class _FailedStep extends StatelessWidget {
     );
   }
 }
+
+/// Stage (0-4) of the trip for the progress bar; null once it has ended.
+int? _stageOf(String status) => switch (status) {
+  'DRIVER_ASSIGNED' => 0,
+  'ARRIVED_AT_PICKUP' || 'LOADING' => 1,
+  'IN_TRANSIT' => 2,
+  'ARRIVED_AT_DROPOFF' => 3,
+  'DELIVERED' || 'COMPLETED' => 4,
+  _ => null,
+};
+
+IconData _statusIcon(String status) => switch (status) {
+  'DRIVER_ASSIGNED' => Icons.navigation_outlined,
+  'ARRIVED_AT_PICKUP' || 'ARRIVED_AT_DROPOFF' => Icons.place_outlined,
+  'LOADING' => Icons.inventory_2_outlined,
+  'IN_TRANSIT' => Icons.local_shipping_outlined,
+  'DELIVERED' || 'COMPLETED' => Icons.check_circle_outline,
+  'CANCELLED' || 'DELIVERY_FAILED' => Icons.cancel_outlined,
+  _ => Icons.info_outline,
+};
+
+Color _statusTone(String status) => switch (status) {
+  'DELIVERED' || 'COMPLETED' => HaqegnaColors.success,
+  'CANCELLED' || 'DELIVERY_FAILED' => HaqegnaColors.error,
+  _ => HaqegnaColors.primary,
+};
+
+/// Five segments: done in green, current in amber.
+class _StageBar extends StatelessWidget {
+  const _StageBar({required this.stage});
+
+  final int stage;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      for (var i = 0; i < 5; i++) ...[
+        if (i > 0) const SizedBox(width: HaqegnaSpacing.xs),
+        Expanded(
+          child: Container(
+            height: 6,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(3),
+              color: i < stage || stage == 4
+                  ? HaqegnaColors.primary
+                  : i == stage
+                  ? HaqegnaColors.accent
+                  : Theme.of(context).colorScheme.outlineVariant,
+            ),
+          ),
+        ),
+      ],
+    ],
+  );
+}
+
+/// Children of a form, [HaqegnaSpacing.md] apart.
+List<Widget> _spaced(List<Widget> children) => [
+  for (var i = 0; i < children.length; i++) ...[
+    if (i > 0) const SizedBox(height: HaqegnaSpacing.md),
+    children[i],
+  ],
+];

@@ -15,6 +15,8 @@ import 'package:haqegna_driver/work/work_screen.dart';
 import 'onboarding_fake.dart';
 import 'work_fake.dart';
 
+import 'shot.dart';
+
 final _config = AppConfig.parse(flavor: 'dev');
 
 class _Env {
@@ -190,6 +192,7 @@ void main() {
     'cash job: online, offer, geofence, pickup photos, code, cash, rating',
     (tester) async {
       final env = await _launch(tester);
+      await shot(tester, '20-offline');
 
       // Not eligible: the reasons are shown and the driver stays offline.
       env.work.ineligible = ['WALLET_BLOCKED'];
@@ -199,6 +202,7 @@ void main() {
         find.text('Your wallet balance is blocked. Settle it with Haqegna.'),
         findsOneWidget,
       );
+      await shot(tester, '21-not-eligible');
       env.work.ineligible = const [];
 
       // Online: the position is reported at once and on every heartbeat.
@@ -208,6 +212,7 @@ void main() {
       expect(find.byKey(const Key('waiting')), findsOneWidget);
       await _heartbeat(tester);
       expect(env.work.pings, hasLength(2));
+      await shot(tester, '22-online-waiting');
 
       // An offer: areas, earnings and goods, no address yet.
       env.work.offered = true;
@@ -216,10 +221,12 @@ void main() {
       expect(find.text('Pickup: Merkato (1.8 km away)'), findsOneWidget);
       expect(find.textContaining('180 × 85 × 80 cm'), findsOneWidget);
       expect(find.textContaining('Merkato, Anwar mosque'), findsNothing);
+      await shot(tester, '23-offer');
       await _tap(tester, find.byKey(const Key('accept')));
       expect(env.work.acceptKeys.single, matches(RegExp(r'^[0-9a-f-]{36}$')));
       expect(await _status(tester), 'Go to pickup');
       expect(find.text('Merkato, Anwar mosque'), findsOneWidget);
+      await shot(tester, '24-go-to-pickup');
 
       // Calling the customer opens the dialler.
       await _tap(tester, find.byKey(const Key('call')));
@@ -229,6 +236,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('event-ARRIVED_AT_PICKUP')));
       expect(find.textContaining('Arrive within 300 m.'), findsOneWidget);
       expect(find.byKey(const Key('override-reason')), findsNothing);
+      await shot(tester, '25-too-far');
       // Poor fix: the driver may arrive by saying where they are.
       env.gps.accuracy = 250;
       await _tap(tester, find.byKey(const Key('event-ARRIVED_AT_PICKUP')));
@@ -237,6 +245,7 @@ void main() {
         find.byKey(const Key('override-reason')),
         'At the blue gate behind the mosque',
       );
+      await shot(tester, '26-arrive-anyway');
       await _tap(tester, find.byKey(const Key('arrive-anyway')));
       expect(await _status(tester), 'At pickup');
       final arrival = env.work.events.single;
@@ -256,6 +265,7 @@ void main() {
       expect(_enabled(tester, const Key('submit-proof')), isFalse);
       await _tap(tester, find.byKey(const Key('take-photo')));
       expect(find.text('1 photo'), findsOneWidget);
+      await shot(tester, '27-pickup-proof');
       await _tap(tester, find.byKey(const Key('submit-proof')));
       expect(await _status(tester), 'Delivering');
       final picked = env.work.events.last;
@@ -267,6 +277,7 @@ void main() {
       expect(find.text('Mulu Alemu'), findsOneWidget);
       await _tap(tester, find.byKey(const Key('event-ARRIVED_AT_DROPOFF')));
       expect(await _status(tester), 'At drop-off');
+      await shot(tester, '28-at-dropoff');
 
       // Delivery: a wrong code keeps the sheet open with the attempts left.
       await _tap(tester, find.byKey(const Key('event-DELIVERED')));
@@ -274,9 +285,11 @@ void main() {
       await _enter(tester, find.byKey(const Key('delivery-code')), '1111');
       await _tap(tester, find.byKey(const Key('submit-proof')));
       expect(find.text('Wrong code. 4 attempts left.'), findsOneWidget);
+      await shot(tester, '29-delivery-code-wrong');
       await _enter(tester, find.byKey(const Key('delivery-code')), '4821');
       await _tap(tester, find.byKey(const Key('submit-proof')));
       expect(await _status(tester), 'Delivered');
+      await shot(tester, '30-delivered-cash');
       final delivered = env.work.events.last['payload']! as Map;
       expect(delivered['receiver_name'], 'Mulu Alemu');
       expect(delivered['delivery_code'], '4821');
@@ -293,6 +306,7 @@ void main() {
       // Rating the customer, then back to work.
       await _tap(tester, find.byKey(const Key('star-5')));
       await _tap(tester, find.text('Ready on time'));
+      await shot(tester, '31-rate-customer');
       await _tap(tester, find.byKey(const Key('send-rating')));
       expect(env.work.rating!['stars'], 5);
       expect(env.work.rating!['tags'], ['READY_ON_TIME']);
@@ -316,6 +330,7 @@ void main() {
     env.work.offered = true;
     await _heartbeat(tester);
     await _tap(tester, find.byKey(const Key('decline')));
+    await shot(tester, '32-decline-reasons');
     await _tap(tester, find.byKey(const Key('decline-TOO_FAR')));
     expect(env.work.declines.single, 'TOO_FAR');
     expect(find.byKey(const Key('offer')), findsNothing);
@@ -329,6 +344,7 @@ void main() {
     await _tap(tester, find.byKey(const Key('call')));
     await _tap(tester, find.byKey(const Key('event-CUSTOMER_NO_SHOW')));
     expect(find.textContaining('called the customer 1 times'), findsOneWidget);
+    await shot(tester, '33-no-show');
     await _tap(tester, find.byKey(const Key('confirm-no-show')));
     expect(
       find.text('Call the customer at least twice from the app first.'),
@@ -341,6 +357,7 @@ void main() {
     final calls = (env.work.events.last['payload']! as Map)['call_attempts'];
     expect(calls, hasLength(2));
     expect(find.byKey(const Key('back-to-work')), findsOneWidget);
+    await shot(tester, '34-cancelled');
     await _close(tester);
   });
 
@@ -361,6 +378,7 @@ void main() {
     expect(find.text('Collect 950.00 ETB'), findsOneWidget);
     await _enter(tester, find.byKey(const Key('cash-amount')), '900');
     expect(_enabled(tester, const Key('confirm-cash')), isFalse);
+    await shot(tester, '35-cash-different');
     await _enter(
       tester,
       find.byKey(const Key('cash-note')),
@@ -385,6 +403,7 @@ void main() {
     await _tap(tester, find.byKey(const Key('online')));
     expect(env.work.online, isFalse);
     expect(find.textContaining('Location permission is off'), findsOneWidget);
+    await shot(tester, '36-location-off');
     await _close(tester);
   });
 
