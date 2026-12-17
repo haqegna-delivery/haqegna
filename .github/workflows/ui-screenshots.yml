@@ -44,7 +44,7 @@ jobs:
         run: |
           set -o pipefail
           for p in packages/haqegna_ui apps/customer_app apps/driver_app; do
-            (cd $p && flutter test --reporter expanded 2>&1 | tail -60 | tee -a $GITHUB_WORKSPACE/tests.log)
+            (cd $p && flutter test --reporter expanded 2>&1 | tail -300 | tee -a $GITHUB_WORKSPACE/tests.log)
           done
       - name: Screenshots
         continue-on-error: true

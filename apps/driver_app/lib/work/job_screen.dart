@@ -516,6 +516,28 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 ),
               ),
             ),
+            for (final s in queued)
+              if (s.failed)
+                _FailedStep(
+                  step: s,
+                  supportPhone: ref
+                      .watch(authControllerProvider)
+                      .config
+                      ?.supportPhone,
+                  onCall: _call,
+                  onDismiss: () async {
+                    await ref.read(outboxProvider).dismiss(s);
+                    await _reload();
+                  },
+                )
+              else
+                ListTile(
+                  key: Key('queued-${s.type}'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.cloud_upload_outlined),
+                  title: Text(jobStepLabel(l10n, s.type)),
+                  subtitle: Text(l10n.savedWaitingForNetwork),
+                ),
             Card(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -572,6 +594,46 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 ),
                 child: Text(_notice!),
               ),
+            const SizedBox(height: HaqegnaSpacing.sm),
+            if (_error != null) ErrorMessage(_error!),
+            ..._actions(l10n),
+            if (j.cashSantim != null)
+              CashCard(
+                key: const Key('cash'),
+                expectedSantim: j.cashSantim!,
+                onConfirm: (santim, note) async {
+                  final job = await _api.confirmCash(
+                    j.id,
+                    santim,
+                    note,
+                    newUuid(),
+                  );
+                  if (!mounted) return;
+                  if (job == null) {
+                    setState(() => _notice = l10n.cashToSupport);
+                    await _reload();
+                  } else {
+                    setState(() => _job = job);
+                  }
+                },
+              ),
+            if (j.canRate && j.myStars == null)
+              RateCustomer(
+                onSend: (stars, tags) async {
+                  await _api.rate(j.id, stars, tags);
+                  await _reload();
+                },
+              ),
+            if (j.myStars != null) Text(l10n.youRatedCustomer(j.myStars!)),
+            if (finished) ...[
+              const SizedBox(height: HaqegnaSpacing.lg),
+              PrimaryButton(
+                key: const Key('back-to-work'),
+                label: l10n.backToWork,
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ],
+            const SizedBox(height: HaqegnaSpacing.lg),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(HaqegnaSpacing.lg),
@@ -618,66 +680,6 @@ class _JobScreenState extends ConsumerState<JobScreen> {
               ),
             ),
             const SizedBox(height: HaqegnaSpacing.lg),
-            for (final s in queued)
-              if (s.failed)
-                _FailedStep(
-                  step: s,
-                  supportPhone: ref
-                      .watch(authControllerProvider)
-                      .config
-                      ?.supportPhone,
-                  onCall: _call,
-                  onDismiss: () async {
-                    await ref.read(outboxProvider).dismiss(s);
-                    await _reload();
-                  },
-                )
-              else
-                ListTile(
-                  key: Key('queued-${s.type}'),
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.cloud_upload_outlined),
-                  title: Text(jobStepLabel(l10n, s.type)),
-                  subtitle: Text(l10n.savedWaitingForNetwork),
-                ),
-            if (_error != null) ErrorMessage(_error!),
-            ..._actions(l10n),
-            if (j.cashSantim != null)
-              CashCard(
-                key: const Key('cash'),
-                expectedSantim: j.cashSantim!,
-                onConfirm: (santim, note) async {
-                  final job = await _api.confirmCash(
-                    j.id,
-                    santim,
-                    note,
-                    newUuid(),
-                  );
-                  if (!mounted) return;
-                  if (job == null) {
-                    setState(() => _notice = l10n.cashToSupport);
-                    await _reload();
-                  } else {
-                    setState(() => _job = job);
-                  }
-                },
-              ),
-            if (j.canRate && j.myStars == null)
-              RateCustomer(
-                onSend: (stars, tags) async {
-                  await _api.rate(j.id, stars, tags);
-                  await _reload();
-                },
-              ),
-            if (j.myStars != null) Text(l10n.youRatedCustomer(j.myStars!)),
-            if (finished) ...[
-              const SizedBox(height: HaqegnaSpacing.lg),
-              PrimaryButton(
-                key: const Key('back-to-work'),
-                label: l10n.backToWork,
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
           ],
         ),
       ),
