@@ -1,0 +1,65 @@
+00:00 +0: loading /home/runner/work/haqegna/haqegna/packages/haqegna_ui/test/theme_test.dart
+00:00 +0: light theme uses the Haqegna primary colour
+00:00 +1: dark theme uses the night primary colour
+00:00 +2: body text keeps line height >= 1.5 for Amharic
+00:00 +3: All tests passed!
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_ui 1.1.7 (1.1.8 available)
+  dbus 0.7.15 (0.8.1 available)
+  geolocator 14.1.2 (14.2.0 available)
+  geolocator_android 5.2.1 (5.3.1 available)
+  geolocator_apple 2.4.4 (2.5.0 available)
+  geolocator_linux 0.2.6 (0.3.0 available)
+  geolocator_platform_interface 4.4.1 (4.5.0 available)
+  geolocator_web 4.1.4 (4.2.0 available)
+  geolocator_windows 0.2.5 (0.3.1 available)
+  go_router 18.1.5 (18.2.1 available)
+  gsettings 0.2.8 (0.2.9 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.12.0 (1.14.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+22 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/runner/work/haqegna/haqegna/apps/customer_app/test/version_floor_test.dart
+00:00 +0: /home/runner/work/haqegna/haqegna/apps/customer_app/test/version_floor_test.dart: pubspec version is at least the backend default minimum (1.0.0)
+lib/main.dart:90:13: Error: Duplicated named argument 'debugShowCheckedModeBanner'.
+            debugShowCheckedModeBanner: !widget.config.isProduction,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+00:08 +1 -1: loading /home/runner/work/haqegna/haqegna/apps/customer_app/test/app_test.dart [E]
+  Failed to load "/home/runner/work/haqegna/haqegna/apps/customer_app/test/app_test.dart":
+  Compilation failed for testPath=/home/runner/work/haqegna/haqegna/apps/customer_app/test/app_test.dart: lib/main.dart:90:13: Error: Duplicated named argument 'debugShowCheckedModeBanner'.
+              debugShowCheckedModeBanner: !widget.config.isProduction,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  .
+lib/main.dart:90:13: Error: Duplicated named argument 'debugShowCheckedModeBanner'.
+            debugShowCheckedModeBanner: !widget.config.isProduction,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+00:17 +1 -2: loading /home/runner/work/haqegna/haqegna/apps/customer_app/test/booking_test.dart [E]
+  Failed to load "/home/runner/work/haqegna/haqegna/apps/customer_app/test/booking_test.dart":
+  Compilation failed for testPath=/home/runner/work/haqegna/haqegna/apps/customer_app/test/booking_test.dart: lib/main.dart:90:13: Error: Duplicated named argument 'debugShowCheckedModeBanner'.
+              debugShowCheckedModeBanner: !widget.config.isProduction,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  .
+lib/main.dart:90:13: Error: Duplicated named argument 'debugShowCheckedModeBanner'.
+            debugShowCheckedModeBanner: !widget.config.isProduction,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+00:27 +1 -3: loading /home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart [E]
+  Failed to load "/home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart":
+  Compilation failed for testPath=/home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart: lib/main.dart:90:13: Error: Duplicated named argument 'debugShowCheckedModeBanner'.
+              debugShowCheckedModeBanner: !widget.config.isProduction,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  .
+00:27 +1 -3: Some tests failed.
+
+Failing tests:
+  /home/runner/work/haqegna/haqegna/apps/customer_app/test/app_test.dart: loading /home/runner/work/haqegna/haqegna/apps/customer_app/test/app_test.dart
+  /home/runner/work/haqegna/haqegna/apps/customer_app/test/booking_test.dart: loading /home/runner/work/haqegna/haqegna/apps/customer_app/test/booking_test.dart
+  /home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart: loading /home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart

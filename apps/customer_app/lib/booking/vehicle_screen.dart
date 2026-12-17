@@ -218,9 +218,8 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
                         ),
                         subtitle: Text(
                           style: o.suitable
-                              ? Theme.of(context).textTheme.titleSmall?.copyWith(
-                                  color: HaqegnaColors.primary,
-                                )
+                              ? Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(color: HaqegnaColors.primary)
                               : Theme.of(context).textTheme.bodySmall,
                           o.suitable
                               ? [
@@ -261,30 +260,30 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
               ),
               child: Column(
                 children: [
-          if (d.service.offersHelpers)
-            CountStepper(
-              label: l10n.helpers,
-              value: d.helpers,
-              min: 0,
-              // The largest category's limit; categories that take fewer are
-              // shown as unsuitable (HELPERS_EXCEED_MAX).
-              max: 6,
-              onChanged: (v) => _changed(() => d.helpers = v),
-            ),
-          CountStepper(
-            label: l10n.floorsPickup,
-            value: d.floorsPickup,
-            min: 0,
-            max: 50,
-            onChanged: (v) => _changed(() => d.floorsPickup = v),
-          ),
-          CountStepper(
-            label: l10n.floorsDropoff,
-            value: d.floorsDropoff,
-            min: 0,
-            max: 50,
-            onChanged: (v) => _changed(() => d.floorsDropoff = v),
-          ),
+                  if (d.service.offersHelpers)
+                    CountStepper(
+                      label: l10n.helpers,
+                      value: d.helpers,
+                      min: 0,
+                      // The largest category's limit; categories that take fewer are
+                      // shown as unsuitable (HELPERS_EXCEED_MAX).
+                      max: 6,
+                      onChanged: (v) => _changed(() => d.helpers = v),
+                    ),
+                  CountStepper(
+                    label: l10n.floorsPickup,
+                    value: d.floorsPickup,
+                    min: 0,
+                    max: 50,
+                    onChanged: (v) => _changed(() => d.floorsPickup = v),
+                  ),
+                  CountStepper(
+                    label: l10n.floorsDropoff,
+                    value: d.floorsDropoff,
+                    min: 0,
+                    max: 50,
+                    onChanged: (v) => _changed(() => d.floorsDropoff = v),
+                  ),
                 ],
               ),
             ),

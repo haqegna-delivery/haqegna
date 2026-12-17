@@ -159,9 +159,8 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                             const SizedBox(height: HaqegnaSpacing.sm),
                             Text(
                               l10n.updatedAt(
-                                TimeOfDay.fromDateTime(
-                                  _updatedAt!,
-                                ).format(context),
+                                TimeOfDay.fromDateTime(_updatedAt!)
+                                    .format(context),
                               ),
                               style: text.bodySmall,
                             ),
