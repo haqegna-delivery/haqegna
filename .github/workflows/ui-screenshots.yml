@@ -1,0 +1,71 @@
+# UI redesign branches: format, analyze and test the Flutter apps, then take review screenshots
+# (test/screenshots_test.dart, SCREENSHOTS=1) and commit the formatted code and screenshots back.
+name: ui-screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["ui/**"]
+    paths: ["apps/customer_app/**", "apps/driver_app/**", "packages/**", ".github/workflows/ui-screenshots.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ui-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.2"
+          cache: true
+      - name: Format (written back)
+        run: |
+          for p in packages/haqegna_core packages/haqegna_ui packages/haqegna_auth apps/customer_app apps/driver_app; do
+            (cd $p && flutter pub get >/dev/null && dart format lib test)
+          done
+      - name: Analyze
+        id: analyze
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          for p in packages/haqegna_ui packages/haqegna_auth apps/customer_app apps/driver_app; do
+            (cd $p && flutter analyze 2>&1 | tee -a $GITHUB_WORKSPACE/analyze.log)
+          done
+      - name: Tests
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          for p in packages/haqegna_ui apps/customer_app apps/driver_app; do
+            (cd $p && flutter test --reporter expanded 2>&1 | tail -60 | tee -a $GITHUB_WORKSPACE/tests.log)
+          done
+      - name: Screenshots
+        continue-on-error: true
+        env:
+          SCREENSHOTS: "1"
+        run: |
+          for app in customer_app driver_app; do
+            if [ -f apps/$app/test/screenshots_test.dart ]; then
+              (cd apps/$app && flutter test --update-goldens test/screenshots_test.dart 2>&1 | tail -40 | tee -a $GITHUB_WORKSPACE/screenshots.log)
+              mkdir -p docs/design/screenshots/${app//_/-}
+              cp apps/$app/test/screenshots/*.png docs/design/screenshots/${app//_/-}/ 2>/dev/null || true
+              rm -rf apps/$app/test/screenshots
+            fi
+          done
+      - name: Commit results
+        run: |
+          mkdir -p docs/design/ci
+          for f in analyze tests screenshots; do [ -f $f.log ] && mv $f.log docs/design/ci/$f.txt; done
+          echo "analyze=${{ steps.analyze.outcome }} tests=${{ steps.tests.outcome }}" > docs/design/ci/status.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A apps packages docs/design
+          git commit -m "CI: format, screenshots and logs [skip ci]" || echo "nothing to commit"
+          git push

@@ -50,16 +50,37 @@ class AuthScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: title == null ? null : Text(title!),
         automaticallyImplyLeading: false,
         leading: onBack == null ? null : BackButton(onPressed: onBack),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
+          padding: const EdgeInsets.fromLTRB(
+            HaqegnaSpacing.xl,
+            HaqegnaSpacing.sm,
+            HaqegnaSpacing.xl,
+            HaqegnaSpacing.xl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: children,
+            children: [
+              const Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: HaqegnaBrand(size: 44),
+              ),
+              const SizedBox(height: HaqegnaSpacing.xl),
+              if (title != null) ...[
+                Semantics(
+                  header: true,
+                  child: Text(
+                    title!,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+                const SizedBox(height: HaqegnaSpacing.lg),
+              ],
+              ...children,
+            ],
           ),
         ),
       ),
@@ -80,9 +101,25 @@ class ErrorMessage extends StatelessWidget {
       padding: const EdgeInsets.only(top: HaqegnaSpacing.sm),
       child: Semantics(
         liveRegion: true,
-        child: Text(
-          message!,
-          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              Icons.error_outline_rounded,
+              size: 20,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            const SizedBox(width: HaqegnaSpacing.sm),
+            Expanded(
+              child: Text(
+                message!,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.error,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -106,11 +143,16 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FilledButton(
       onPressed: busy ? null : onPressed,
-      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(HaqegnaSize.primaryAction),
+      ),
       child: busy
           ? const SizedBox.square(
-              dimension: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
+              dimension: 22,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: Colors.white,
+              ),
             )
           : Text(label),
     );
