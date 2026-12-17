@@ -35,6 +35,7 @@ jobs:
           flutter-version: "3.50.2"
           cache: true
       - run: flutter pub get
+      - run: flutter test
       - name: Build release APK (debug-signed demo)
         env:
           HAQEGNA_ALLOW_DEBUG_SIGNING: "true"
