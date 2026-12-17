@@ -304,8 +304,8 @@ void main() {
     expect(find.text('Support: +251911000000'), findsOneWidget);
     expect(find.byKey(const Key('step-selfie')), findsOneWidget);
     expect(find.byKey(const Key('review-submit')), findsNothing);
+    await shot(tester, '19-rejected');
   });
-  await shot(tester, '19-rejected');
 
   test('sharpness separates sharp edges from flat images', () {
     final flat = img.Image(width: 64, height: 64)
