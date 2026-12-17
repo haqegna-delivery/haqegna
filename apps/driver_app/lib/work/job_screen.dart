@@ -333,10 +333,7 @@ class _JobScreenState extends ConsumerState<JobScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  p.address,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
+                Text(p.address, style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: 2),
                 Text(
                   [
@@ -346,9 +343,8 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                     if (floors > 0) l10n.floorsCount(floors),
                     '${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)}',
                   ].join(' · '),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: scheme.onSurfaceVariant),
                 ),
               ],
             ),
@@ -479,7 +475,10 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                   children: [
                     Row(
                       children: [
-                        IconBadge(_statusIcon(_status), tone: _statusTone(_status)),
+                        IconBadge(
+                          _statusIcon(_status),
+                          tone: _statusTone(_status),
+                        ),
                         const SizedBox(width: HaqegnaSpacing.md),
                         Expanded(
                           child: Text(
@@ -525,9 +524,19 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 ),
                 child: Column(
                   children: [
-                    _place(l10n.pickupLabel, j.pickup, j.floorsPickup, start: true),
+                    _place(
+                      l10n.pickupLabel,
+                      j.pickup,
+                      j.floorsPickup,
+                      start: true,
+                    ),
                     const Divider(height: 1, indent: 36),
-                    _place(l10n.dropoffLabel, j.dropoff, j.floorsDropoff, start: false),
+                    _place(
+                      l10n.dropoffLabel,
+                      j.dropoff,
+                      j.floorsDropoff,
+                      start: false,
+                    ),
                   ],
                 ),
               ),
@@ -541,7 +550,9 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 leading: CircleAvatar(
                   backgroundColor: HaqegnaColors.primaryContainer,
                   foregroundColor: HaqegnaColors.primary,
-                  child: Icon(toPickup ? Icons.person : Icons.person_pin_circle),
+                  child: Icon(
+                    toPickup ? Icons.person : Icons.person_pin_circle,
+                  ),
                 ),
                 title: Text(toPickup ? j.customerName : j.receiverName),
                 subtitle: Text(toPickup ? j.customerPhone : j.receiverPhone),
@@ -556,7 +567,9 @@ class _JobScreenState extends ConsumerState<JobScreen> {
             ),
             if (_notice != null)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.sm),
+                padding: const EdgeInsets.symmetric(
+                  vertical: HaqegnaSpacing.sm,
+                ),
                 child: Text(_notice!),
               ),
             Card(
@@ -1095,7 +1108,6 @@ class _FailedStep extends StatelessWidget {
     );
   }
 }
-
 
 /// Stage (0-4) of the trip for the progress bar; null once it has ended.
 int? _stageOf(String status) => switch (status) {

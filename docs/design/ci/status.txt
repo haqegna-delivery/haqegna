@@ -1,1 +1,1 @@
-analyze=failure tests=success
+analyze=failure tests=failure

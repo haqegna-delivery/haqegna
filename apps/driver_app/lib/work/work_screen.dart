@@ -453,7 +453,10 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
                   ),
                   const SizedBox(width: HaqegnaSpacing.sm),
                   Expanded(
-                    child: Text(l10n.trackingWhileOnline, style: text.bodySmall),
+                    child: Text(
+                      l10n.trackingWhileOnline,
+                      style: text.bodySmall,
+                    ),
                   ),
                 ],
               ),
@@ -596,9 +599,7 @@ class _OfferCard extends StatelessWidget {
             ),
             Text(
               l10n.youEarnOf(formatEtb(offer.fareSantim)),
-              style: text.bodyMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
+              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             const SizedBox(height: HaqegnaSpacing.md),
             const Divider(height: 1),
