@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
-import { Denied, PageHeader, ProblemPanel, formatDateTime, param } from "@/components/admin/ui";
+import { Denied, EmptyState, PageHeader, ProblemPanel, formatDateTime, param } from "@/components/admin/ui";
 import { adminGet } from "@/lib/server/admin-api";
 import { getAdmin } from "@/lib/server/session";
 import type { AuditLogsOut } from "@/lib/shared/ops-types";
@@ -43,7 +43,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
     <div>
       <PageHeader title={t("title")} />
       <form action="/audit" className="mb-4 flex flex-wrap gap-2 text-sm" role="search">
-        <select name="actor_type" defaultValue={actorType ?? ""} className="rounded-md border border-border px-2 py-1.5" aria-label={t("actor")}>
+        <select name="actor_type" defaultValue={actorType ?? ""} className="field" aria-label={t("actor")}>
           <option value="">{t("anyActor")}</option>
           {ACTORS.map((a) => (
             <option key={a} value={a}>
@@ -51,45 +51,45 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
             </option>
           ))}
         </select>
-        <input name="action" defaultValue={action ?? ""} placeholder={t("actionPlaceholder")} className="w-48 rounded-md border border-border px-2 py-1.5" aria-label={t("action")} />
-        <input name="entity_type" defaultValue={entityType ?? ""} placeholder={t("entityPlaceholder")} className="w-36 rounded-md border border-border px-2 py-1.5" aria-label={t("entity")} />
-        <input name="entity_id" defaultValue={entityId ?? ""} placeholder={t("entityIdPlaceholder")} className="w-80 rounded-md border border-border px-2 py-1.5 font-mono" aria-label={t("entityId")} />
-        <button type="submit" className="rounded-md border border-border px-3 py-1.5 hover:bg-primary-container">
+        <input name="action" defaultValue={action ?? ""} placeholder={t("actionPlaceholder")} className="field w-48" aria-label={t("action")} />
+        <input name="entity_type" defaultValue={entityType ?? ""} placeholder={t("entityPlaceholder")} className="field w-36" aria-label={t("entity")} />
+        <input name="entity_id" defaultValue={entityId ?? ""} placeholder={t("entityIdPlaceholder")} className="field w-80 font-mono" aria-label={t("entityId")} />
+        <button type="submit" className="btn btn-plain">
           {t("filter")}
         </button>
       </form>
       {!result.ok ? (
         <ProblemPanel problem={result.problem} />
       ) : result.data.items.length === 0 ? (
-        <p className="text-text-secondary">{t("empty")}</p>
+        <EmptyState>{t("empty")}</EmptyState>
       ) : (
         <>
-          <table className="w-full border-collapse bg-white text-sm">
+          <div className="table-wrap"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("at")}</th>
-                <th className="p-2">{t("actor")}</th>
-                <th className="p-2">{t("action")}</th>
-                <th className="p-2">{t("entity")}</th>
-                <th className="p-2">{t("reason")}</th>
-                <th className="p-2">{t("change")}</th>
+              <tr>
+                <th >{t("at")}</th>
+                <th >{t("actor")}</th>
+                <th >{t("action")}</th>
+                <th >{t("entity")}</th>
+                <th >{t("reason")}</th>
+                <th >{t("change")}</th>
               </tr>
             </thead>
             <tbody>
               {result.data.items.map((row) => (
-                <tr key={row.id} className="border-b border-border align-top">
-                  <td className="p-2 whitespace-nowrap">{formatDateTime(row.occurred_at)}</td>
-                  <td className="p-2">
+                <tr key={row.id} className="align-top">
+                  <td className="whitespace-nowrap">{formatDateTime(row.occurred_at)}</td>
+                  <td >
                     {row.actor_type}
                     {row.actor_id && <span className="block font-mono text-xs text-text-secondary">{row.actor_id}</span>}
                   </td>
-                  <td className="p-2 font-mono">{row.action}</td>
-                  <td className="p-2">
+                  <td className="font-mono">{row.action}</td>
+                  <td >
                     {row.entity_type}
                     <span className="block font-mono text-xs text-text-secondary">{row.entity_id}</span>
                   </td>
-                  <td className="p-2">{row.reason ?? "—"}</td>
-                  <td className="p-2">
+                  <td >{row.reason ?? "—"}</td>
+                  <td >
                     <details>
                       <summary className="cursor-pointer text-primary">{t("show")}</summary>
                       <pre className="mt-1 max-w-md overflow-x-auto whitespace-pre-wrap text-xs">
@@ -100,10 +100,10 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           {result.data.next_before_id !== null && (
             <p className="mt-4 text-sm">
-              <Link className="text-primary underline" href={`/audit?${new URLSearchParams([...keep, ["before_id", String(result.data.next_before_id)]])}`}>
+              <Link className="link" href={`/audit?${new URLSearchParams([...keep, ["before_id", String(result.data.next_before_id)]])}`}>
                 {t("older")}
               </Link>
             </p>

@@ -69,7 +69,7 @@ export function ResetForm() {
     return (
       <Card title={t("title")}>
         <Alert>{t("linkInvalid")}</Alert>
-        <Link href="/forgot-password" className="text-primary underline">
+        <Link href="/forgot-password" className="link">
           {tf("submit")}
         </Link>
       </Card>

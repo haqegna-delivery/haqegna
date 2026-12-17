@@ -6,6 +6,8 @@ import { useState } from "react";
 
 import { bff } from "@/lib/client/bff";
 
+import { Icon } from "./icons";
+
 export function LogoutButton() {
   const t = useTranslations("portal");
   const router = useRouter();
@@ -14,7 +16,7 @@ export function LogoutButton() {
     <button
       type="button"
       disabled={busy}
-      className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-primary-container"
+      className="btn btn-plain"
       onClick={async () => {
         setBusy(true);
         await bff("logout");
@@ -22,7 +24,9 @@ export function LogoutButton() {
         router.refresh();
       }}
     >
-      {t("logout")}
+      <Icon name="logout" className="h-4 w-4" />
+      <span className="hidden sm:inline">{t("logout")}</span>
+      <span className="sr-only sm:hidden">{t("logout")}</span>
     </button>
   );
 }

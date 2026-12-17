@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { Icon, type IconName } from "@/components/portal/icons";
 import type { Problem } from "@/lib/shared/problem";
 
 const TZ = "Africa/Addis_Ababa";
@@ -20,26 +21,39 @@ export function formatDate(value: string | null | undefined): string {
   return new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: TZ }).format(date);
 }
 
-const TONES: Record<string, string> = {
-  ACTIVE: "bg-green-50 text-success border-success",
-  APPROVED: "bg-green-50 text-success border-success",
-  PROVIDED: "bg-green-50 text-success border-success",
-  PENDING: "bg-amber-50 text-warning border-warning",
-  PENDING_REVIEW: "bg-amber-50 text-warning border-warning",
-  CHANGES_REQUESTED: "bg-amber-50 text-warning border-warning",
-  REJECTED: "bg-red-50 text-error border-error",
-  SUSPENDED: "bg-red-50 text-error border-error",
-  EXPIRED: "bg-red-50 text-error border-error",
-  MISSING: "bg-white text-text-secondary border-border",
+type Tone = "success" | "warning" | "error" | "info" | "neutral" | "progress";
+
+const TONE_OF: Record<string, Tone> = {
+  ACTIVE: "success", APPROVED: "success", PROVIDED: "success", COMPLETED: "success", DELIVERED: "success",
+  SUCCEEDED: "success", RESOLVED: "success",
+  PENDING: "warning", PENDING_REVIEW: "warning", CHANGES_REQUESTED: "warning", WAITING_ON_USER: "warning",
+  PARTIALLY_FAILED: "warning", ESCALATED: "warning", NO_DRIVER_FOUND: "warning", RETURNING: "warning",
+  REJECTED: "error", SUSPENDED: "error", EXPIRED: "error", CANCELLED: "error", FAILED: "error",
+  DELIVERY_FAILED: "error", DEACTIVATED: "error",
+  SEARCHING: "progress", DRIVER_ASSIGNED: "progress", ARRIVED_AT_PICKUP: "progress", LOADING: "progress",
+  IN_TRANSIT: "progress", ARRIVED_AT_DROPOFF: "progress", PROCESSING: "progress", IN_PROGRESS: "progress",
+  OPEN: "info", REOPENED: "info", SCHEDULED: "info", REGISTERED: "info",
 };
 
+const TONE_STYLE: Record<Tone, { chip: string; icon: IconName }> = {
+  success: { chip: "bg-green-50 text-success ring-success/30", icon: "check" },
+  warning: { chip: "bg-amber-50 text-warning ring-warning/30", icon: "alert" },
+  error: { chip: "bg-red-50 text-error ring-error/30", icon: "x" },
+  info: { chip: "bg-blue-50 text-info ring-info/30", icon: "info" },
+  progress: { chip: "bg-primary-container text-primary ring-primary/30", icon: "clock" },
+  neutral: { chip: "bg-surface-variant text-text-secondary ring-border", icon: "dot" },
+};
+
+/** Status as icon + word + tone: never colour alone (WCAG 1.4.1). */
 export async function StatusChip({ status }: { status: string }) {
   const t = await getTranslations("status");
   const label = t.has(status) ? t(status) : status;
+  const tone = TONE_STYLE[TONE_OF[status] ?? "neutral"];
   return (
     <span
-      className={`inline-block rounded-full border px-2 py-0.5 text-xs font-medium ${TONES[status] ?? "border-border bg-white text-text-secondary"}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset ${tone.chip}`}
     >
+      <Icon name={tone.icon} className="h-3.5 w-3.5" />
       {label}
     </span>
   );
@@ -48,9 +62,12 @@ export async function StatusChip({ status }: { status: string }) {
 export async function Denied() {
   const t = await getTranslations("portal");
   return (
-    <div role="alert" className="max-w-xl">
-      <h1 className="mb-2 text-2xl font-semibold">{t("denied")}</h1>
-      <p>{t("deniedBody")}</p>
+    <div role="alert" className="card mx-auto mt-8 flex max-w-lg flex-col items-center gap-3 p-8 text-center">
+      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-surface-variant text-text-secondary">
+        <Icon name="lock" className="h-6 w-6" />
+      </span>
+      <h1 className="text-xl font-semibold">{t("denied")}</h1>
+      <p className="text-text-secondary">{t("deniedBody")}</p>
     </div>
   );
 }
@@ -67,9 +84,24 @@ export async function ProblemPanel({ problem }: { problem: Problem }) {
           ? t("errors.offline")
           : t("errors.generic");
   return (
-    <div role="alert" className="max-w-xl rounded-md border-l-4 border-error bg-white px-4 py-3">
-      <p>{message}</p>
-      {problem.request_id && <p className="text-sm text-text-secondary">{t("requestId", { id: problem.request_id })}</p>}
+    <div role="alert" className="flex max-w-xl gap-3 rounded-xl border border-error/30 bg-red-50 px-4 py-3">
+      <Icon name="alert" className="mt-0.5 h-5 w-5 shrink-0 text-error" />
+      <div>
+        <p className="font-medium text-ink">{message}</p>
+        {problem.request_id && <p className="text-sm text-text-secondary">{t("requestId", { id: problem.request_id })}</p>}
+      </div>
+    </div>
+  );
+}
+
+/** A list with nothing in it: says so plainly instead of a blank area. */
+export function EmptyState({ children, icon = "inbox" }: { children: ReactNode; icon?: IconName }) {
+  return (
+    <div className="card flex flex-col items-center gap-3 px-6 py-12 text-center">
+      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-container text-primary">
+        <Icon name={icon} className="h-6 w-6" />
+      </span>
+      <p className="max-w-md text-text-secondary">{children}</p>
     </div>
   );
 }
@@ -77,7 +109,7 @@ export async function ProblemPanel({ problem }: { problem: Problem }) {
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-ink">{title}</h1>
       {children}
     </div>
   );
@@ -85,8 +117,8 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
 
 export function Panel({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="mb-6 rounded-lg border border-border bg-white p-5">
-      <h2 id={id ? `${id}-title` : undefined} className="mb-4 text-lg font-semibold">
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="card mb-6 p-5">
+      <h2 id={id ? `${id}-title` : undefined} className="mb-4 text-base font-semibold text-ink">
         {title}
       </h2>
       {children}
@@ -96,11 +128,11 @@ export function Panel({ title, children, id }: { title: string; children: ReactN
 
 export function Facts({ rows }: { rows: [string, ReactNode][] }) {
   return (
-    <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 text-sm">
+    <dl className="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-[max-content_1fr] sm:gap-y-2">
       {rows.map(([label, value]) => (
         <div key={label} className="contents">
           <dt className="text-text-secondary">{label}</dt>
-          <dd>{value ?? "—"}</dd>
+          <dd className="mb-2 min-w-0 break-words font-medium text-ink sm:mb-0">{value ?? "—"}</dd>
         </div>
       ))}
     </dl>
@@ -132,15 +164,15 @@ export async function Pagination({
   const from = total === 0 ? 0 : offset + 1;
   const to = Math.min(offset + limit, total);
   return (
-    <nav aria-label={t("pages")} className="mt-4 flex items-center gap-4 text-sm">
-      <span>{t("range", { from, to, total })}</span>
+    <nav aria-label={t("pages")} className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+      <span className="mr-auto text-text-secondary">{t("range", { from, to, total })}</span>
       {offset > 0 && (
-        <Link className="text-primary underline" href={href(Math.max(0, offset - limit))}>
+        <Link className="btn btn-plain" href={href(Math.max(0, offset - limit))}>
           {t("previous")}
         </Link>
       )}
       {to < total && (
-        <Link className="text-primary underline" href={href(offset + limit)}>
+        <Link className="btn btn-plain" href={href(offset + limit)}>
           {t("next")}
         </Link>
       )}
@@ -167,12 +199,19 @@ export function formatMoney(santim: number | null | undefined): string {
 }
 
 /** A labelled figure on the dashboard. */
-export function Tile({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
+export function Tile({ label, value, hint, icon }: { label: string; value: ReactNode; hint?: ReactNode; icon?: IconName }) {
   return (
-    <div className="rounded-lg border border-border bg-white p-4">
-      <p className="text-sm text-text-secondary">{label}</p>
-      <p className="mt-1 text-2xl font-semibold">{value}</p>
-      {hint && <p className="mt-1 text-xs text-text-secondary">{hint}</p>}
+    <div className="card flex flex-col gap-1 p-4">
+      <p className="flex items-center gap-2 text-sm font-medium text-text-secondary">
+        {icon && (
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary-container text-primary">
+            <Icon name={icon} className="h-4 w-4" />
+          </span>
+        )}
+        {label}
+      </p>
+      <p className="mt-1 text-2xl font-bold tabular-nums text-ink">{value}</p>
+      {hint && <p className="text-xs text-text-secondary">{hint}</p>}
     </div>
   );
 }

@@ -45,7 +45,7 @@ export default async function RuleSetPage({ params }: PageProps<"/pricing/[id]">
   return (
     <div>
       <p className="mb-2 text-sm">
-        <Link className="text-primary underline" href={`/pricing?city=${rs.city_id}`}>
+        <Link className="link" href={`/pricing?city=${rs.city_id}`}>
           {t("back")}
         </Link>
       </p>

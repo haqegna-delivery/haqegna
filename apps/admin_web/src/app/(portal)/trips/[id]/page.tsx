@@ -38,165 +38,164 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
   const cityName = cities.find((c) => c.id === d.city_id)?.name_en ?? "—";
   const person = (p: { full_name: string | null; phone: string } | null) => (p ? `${p.full_name ?? "—"} · ${p.phone}` : "—");
 
+  const canAssign = can("trips.dispatch") && ASSIGNABLE.has(trip.status);
+  const canOverride = can("trips.pod_override") && POD_OVERRIDABLE.has(trip.status);
+  const canCancel = Boolean(options?.ok && options.data.allowed);
+  const actionsVisible = canAssign || canOverride || canCancel || Boolean(d.fit_override_by);
   return (
-    <div className="max-w-6xl">
-      <p className="mb-2 text-sm">
-        <Link href="/trips" className="text-primary underline">
+    <div className="max-w-7xl">
+      <p className="mb-3 text-sm">
+        <Link href="/trips" className="link">
           {t("back")}
         </Link>
       </p>
       <PageHeader title={trip.reference}>
         <StatusChip status={trip.status} />
       </PageHeader>
+      <p className="-mt-4 mb-6 text-sm text-text-secondary">
+        {[trip.vehicle_category.name_en, trip.service_type.name_en, cityName].join(" · ")}
+      </p>
 
-      {(can("trips.cancel") || can("trips.dispatch") || can("trips.pod_override")) && (
-        <Panel title={t("actions")}>
-          <div className="flex flex-wrap items-start gap-3">
-            {can("trips.dispatch") && ASSIGNABLE.has(trip.status) && <AssignTrip tripId={id} reassign={trip.status !== "SEARCHING"} />}
-            {can("trips.pod_override") && POD_OVERRIDABLE.has(trip.status) && <PodOverride tripId={id} />}
-            {options?.ok && options.data.allowed && <CancelTrip tripId={id} options={options.data} />}
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0">
+          <section className="card mb-6 p-5" aria-label={`${t("pickup")} → ${t("dropoff")}`}>
+            <ol className="relative flex flex-col gap-5">
+              <span aria-hidden className="absolute top-3 bottom-3 left-[0.6875rem] w-0.5 border-l-2 border-dashed border-border" />
+              {[
+                [t("pickup"), trip.pickup, "bg-primary"],
+                [t("dropoff"), trip.dropoff, "bg-accent"],
+              ].map(([label, stop, dot]) => {
+                const st = stop as typeof trip.pickup;
+                return (
+                  <li key={label as string} className="relative flex gap-4">
+                    <span className={`relative z-10 mt-0.5 h-6 w-6 shrink-0 rounded-full border-4 border-white ${dot as string} shadow`} aria-hidden />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold tracking-wide text-text-secondary uppercase">{label as string}</p>
+                      <p className="font-medium break-words text-ink">{st.address_text}</p>
+                      {st.landmark_note && <p className="text-sm text-text-secondary">{st.landmark_note}</p>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <Panel title={t("summary")}>
+              <Facts
+                rows={[
+                  [t("city"), cityName],
+                  [t("service"), trip.service_type.name_en],
+                  [t("vehicle"), trip.vehicle_category.name_en],
+                  [t("orderReference"), trip.customer_order_reference],
+                  [t("helpers"), trip.helpers_count],
+                  [t("payment"), `${trip.payment.method} · ${trip.payment.status}`],
+                ]}
+              />
+            </Panel>
+            <Panel title={t("parties")}>
+              <Facts
+                rows={[
+                  [
+                    t("customer"),
+                    can("customers.view") ? (
+                      <Link href={`/customers/${d.customer.id}`} className="link">
+                        {person(d.customer)}
+                      </Link>
+                    ) : (
+                      person(d.customer)
+                    ),
+                  ],
+                  [
+                    t("driver"),
+                    d.driver ? (
+                      <Link href={`/drivers/${d.driver.id}`} className="link">
+                        {person(d.driver)}
+                      </Link>
+                    ) : (
+                      "—"
+                    ),
+                  ],
+                  [t("receiver"), `${trip.receiver.name} · ${trip.receiver.phone}`],
+                  [t("cancelledBy"), d.cancelled_by ? `${d.cancelled_by} · ${d.cancel_reason_code ?? ""} ${d.cancel_reason_note ?? ""}` : null],
+                ]}
+              />
+            </Panel>
           </div>
-          {d.fit_override_by && (
-            <p className="mt-3 rounded-md bg-amber-50 p-2 text-sm">{t("fitOverridden", { reason: d.fit_override_reason ?? "" })}</p>
+
+          <Panel title={t("timeline")}>
+            <ol className="relative flex flex-col gap-4">
+              <span aria-hidden className="absolute top-2 bottom-2 left-[0.4375rem] w-0.5 bg-border" />
+              {d.timeline.map((e, i) => (
+                <li key={`${e.at}-${i}`} className="relative flex gap-4">
+                  <span
+                    aria-hidden
+                    className={`relative z-10 mt-1 h-4 w-4 shrink-0 rounded-full border-[3px] border-white shadow ${i === d.timeline.length - 1 ? "bg-primary" : "bg-field"}`}
+                  />
+                  <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 text-sm">
+                    <p className="font-medium text-ink">
+                      {e.from_status ?? "—"} → {e.to_status}
+                    </p>
+                    <p className="text-xs text-text-secondary">{formatDateTime(e.at)}</p>
+                    <p className="basis-full text-text-secondary">
+                      {e.actor_type}
+                      {[e.reason_code, e.note].filter(Boolean).length > 0 && ` · ${[e.reason_code, e.note].filter(Boolean).join(" · ")}`}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Panel>
+
+          {d.proofs.length > 0 && (
+            <Panel title={t("proofs")}>
+              <ul className="flex flex-col gap-2 text-sm">
+                {d.proofs.map((p) => (
+                  <li key={`${p.proof_type}-${p.at}`} className="subcard p-3">
+                    <span className="font-semibold">{p.proof_type}</span> · {p.method} · {p.receiver_name ?? "—"} · {formatDateTime(p.at)}
+                    {p.distance_to_stop_m !== null && ` · ${p.distance_to_stop_m} m`}
+                    {p.override_reason && <span className="block text-text-secondary">{t("override", { reason: p.override_reason })}</span>}
+                  </li>
+                ))}
+              </ul>
+            </Panel>
           )}
-        </Panel>
-      )}
-
-      <div className="grid gap-6 md:grid-cols-2">
-        <Panel title={t("summary")}>
-          <Facts
-            rows={[
-              [t("city"), cityName],
-              [t("service"), trip.service_type.name_en],
-              [t("vehicle"), trip.vehicle_category.name_en],
-              [t("orderReference"), trip.customer_order_reference],
-              [t("pickup"), `${trip.pickup.address_text}${trip.pickup.landmark_note ? ` (${trip.pickup.landmark_note})` : ""}`],
-              [t("dropoff"), `${trip.dropoff.address_text}${trip.dropoff.landmark_note ? ` (${trip.dropoff.landmark_note})` : ""}`],
-              [t("helpers"), trip.helpers_count],
-              [t("payment"), `${trip.payment.method} · ${trip.payment.status}`],
-            ]}
-          />
-        </Panel>
-        <Panel title={t("parties")}>
-          <Facts
-            rows={[
-              [
-                t("customer"),
-                can("customers.view") ? (
-                  <Link href={`/customers/${d.customer.id}`} className="text-primary underline">
-                    {person(d.customer)}
-                  </Link>
-                ) : (
-                  person(d.customer)
-                ),
-              ],
-              [
-                t("driver"),
-                d.driver ? (
-                  <Link href={`/drivers/${d.driver.id}`} className="text-primary underline">
-                    {person(d.driver)}
-                  </Link>
-                ) : (
-                  "—"
-                ),
-              ],
-              [t("receiver"), `${trip.receiver.name} · ${trip.receiver.phone}`],
-              [t("cancelledBy"), d.cancelled_by ? `${d.cancelled_by} · ${d.cancel_reason_code ?? ""} ${d.cancel_reason_note ?? ""}` : null],
-            ]}
-          />
-        </Panel>
-      </div>
-
-      <Panel title={t("money")}>
-        <Facts
-          rows={[
-            [t("quoted"), money(d.money.quoted_total)],
-            [t("waitingFee"), money(d.money.waiting_fee)],
-            [t("adjustment"), money(d.money.adjustment)],
-            [t("discount"), money(d.money.discount)],
-            [t("cancellationFee"), money(d.money.cancellation_fee)],
-            [t("priorBalance"), money(d.money.prior_balance)],
-            [t("finalTotal"), money(d.money.final_total)],
-            [t("commission"), money(d.money.commission)],
-            [t("driverEarning"), money(d.money.driver_earning)],
-          ]}
-        />
-      </Panel>
-
-      <Panel title={t("timeline")}>
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-border text-left">
-              <th className="p-2">{t("at")}</th>
-              <th className="p-2">{t("status")}</th>
-              <th className="p-2">{t("actor")}</th>
-              <th className="p-2">{t("reason")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {d.timeline.map((e, i) => (
-              <tr key={`${e.at}-${i}`} className="border-b border-border">
-                <td className="p-2">{formatDateTime(e.at)}</td>
-                <td className="p-2">
-                  {e.from_status ?? "—"} → {e.to_status}
-                </td>
-                <td className="p-2">{e.actor_type}</td>
-                <td className="p-2">{[e.reason_code, e.note].filter(Boolean).join(" · ") || "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Panel>
-
-      {d.proofs.length > 0 && (
-        <Panel title={t("proofs")}>
-          <ul className="space-y-1 text-sm">
-            {d.proofs.map((p) => (
-              <li key={`${p.proof_type}-${p.at}`}>
-                <span className="font-medium">{p.proof_type}</span> · {p.method} · {p.receiver_name ?? "—"} · {formatDateTime(p.at)}
-                {p.distance_to_stop_m !== null && ` · ${p.distance_to_stop_m} m`}
-                {p.override_reason && <span className="block text-text-secondary">{t("override", { reason: p.override_reason })}</span>}
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      )}
 
       <Panel title={t("offers")}>
         {d.offers.length === 0 ? (
           <p className="text-sm text-text-secondary">{t("none")}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
+          <div className="-mx-5 overflow-x-auto border-y border-border"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("round")}</th>
-                <th className="p-2">{t("driver")}</th>
-                <th className="p-2 text-right">{t("distance")}</th>
-                <th className="p-2">{t("status")}</th>
-                <th className="p-2">{t("sent")}</th>
+              <tr>
+                <th>{t("round")}</th>
+                <th>{t("driver")}</th>
+                <th className="text-right">{t("distance")}</th>
+                <th>{t("status")}</th>
+                <th>{t("sent")}</th>
               </tr>
             </thead>
             <tbody>
               {d.offers.map((o) => (
-                <tr key={o.id} className="border-b border-border">
-                  <td className="p-2">
+                <tr key={o.id}>
+                  <td>
                     {o.round}.{o.rank_in_round}
                   </td>
-                  <td className="p-2">
-                    <Link href={`/drivers/${o.driver_id}`} className="font-mono text-primary underline">
+                  <td>
+                    <Link href={`/drivers/${o.driver_id}`} className="link font-mono">
                       {o.driver_id.slice(0, 8)}
                     </Link>
                   </td>
-                  <td className="p-2 text-right">{(o.pickup_distance_m / 1000).toFixed(1)} km</td>
-                  <td className="p-2">
+                  <td className="text-right">{(o.pickup_distance_m / 1000).toFixed(1)} km</td>
+                  <td>
                     {o.status}
                     {o.decline_reason ? ` · ${o.decline_reason}` : ""}
                   </td>
-                  <td className="p-2">{formatDateTime(o.sent_at)}</td>
+                  <td>{formatDateTime(o.sent_at)}</td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Panel>
 
@@ -247,6 +246,54 @@ export default async function TripPage({ params }: PageProps<"/trips/[id]">) {
           </ul>
         </Panel>
       )}
+        </div>
+
+        <aside className="flex min-w-0 flex-col xl:sticky xl:top-24">
+          {actionsVisible && (
+            <Panel title={t("actions")}>
+              <div className="flex flex-col items-stretch gap-3 [&_button]:w-full">
+                {canAssign && <AssignTrip tripId={id} reassign={trip.status !== "SEARCHING"} />}
+                {canOverride && <PodOverride tripId={id} />}
+                {canCancel && options?.ok && <CancelTrip tripId={id} options={options.data} />}
+              </div>
+              {d.fit_override_by && (
+                <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm">{t("fitOverridden", { reason: d.fit_override_reason ?? "" })}</p>
+              )}
+            </Panel>
+          )}
+          <Panel title={t("money")}>
+            <dl className="flex flex-col gap-2 text-sm tabular-nums">
+              {(
+                [
+                  [t("quoted"), d.money.quoted_total],
+                  [t("waitingFee"), d.money.waiting_fee],
+                  [t("adjustment"), d.money.adjustment],
+                  [t("discount"), d.money.discount],
+                  [t("cancellationFee"), d.money.cancellation_fee],
+                  [t("priorBalance"), d.money.prior_balance],
+                ] as const
+              ).map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-4">
+                  <dt className="text-text-secondary">{label}</dt>
+                  <dd>{money(value)}</dd>
+                </div>
+              ))}
+              <div className="mt-1 flex justify-between gap-4 border-t border-border pt-3 text-base font-bold">
+                <dt>{t("finalTotal")}</dt>
+                <dd>{money(d.money.final_total)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-text-secondary">{t("commission")}</dt>
+                <dd>{money(d.money.commission)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-text-secondary">{t("driverEarning")}</dt>
+                <dd>{money(d.money.driver_earning)}</dd>
+              </div>
+            </dl>
+          </Panel>
+        </aside>
+      </div>
     </div>
   );
 }

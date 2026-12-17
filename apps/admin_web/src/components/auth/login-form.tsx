@@ -45,7 +45,7 @@ export function LoginForm({ notice }: { notice?: "idle" | "expired" | "reset" })
         <SubmitButton busy={busy}>{t("submit")}</SubmitButton>
       </form>
       <p className="mt-4 text-center text-sm">
-        <Link href="/forgot-password" className="text-primary underline">
+        <Link href="/forgot-password" className="link">
           {t("forgot")}
         </Link>
       </p>

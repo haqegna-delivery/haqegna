@@ -42,7 +42,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
     ) : (
       <ul className="flex flex-col gap-3">
         {r.data.items.map((c) => (
-          <li key={c.id} className="rounded-md border border-border bg-white p-4">
+          <li key={c.id} className="subcard">
             <div className="mb-2 flex flex-wrap items-baseline gap-3">
               <h2 className="font-semibold">
                 {c.name_en} · {c.name_am}
@@ -105,7 +105,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
     ) : (
       <ul className="flex flex-col gap-3">
         {r.data.items.map((c) => (
-          <li key={c.id} className="rounded-md border border-border bg-white p-4">
+          <li key={c.id} className="subcard">
             <div className="mb-2 flex flex-wrap items-baseline gap-3">
               <h2 className="font-semibold">
                 {c.name_en} · {c.name_am}
@@ -145,7 +145,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
     ) : (
       <ul className="flex flex-col gap-3">
         {r.data.items.map((s) => (
-          <li key={s.id} className="rounded-md border border-border bg-white p-4">
+          <li key={s.id} className="subcard">
             <div className="mb-2 flex flex-wrap items-baseline gap-3">
               <h2 className="font-semibold">
                 {s.name_en} · {s.name_am}
@@ -187,13 +187,13 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
   return (
     <div>
       <PageHeader title={t("title")} />
-      <nav aria-label={t("tabs")} className="mb-4 flex gap-1 border-b border-border">
+      <nav aria-label={t("tabs")} className="tabs">
         {TABS.map((key) => (
           <Link
             key={key}
             href={`/catalog?tab=${key}`}
             aria-current={key === tab ? "page" : undefined}
-            className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm aria-[current=page]:border-primary aria-[current=page]:font-medium"
+            className="tab"
           >
             {t(`tab.${key}`)}
           </Link>

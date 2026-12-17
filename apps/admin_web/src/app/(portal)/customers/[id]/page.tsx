@@ -32,7 +32,7 @@ export default async function CustomerPage({ params }: PageProps<"/customers/[id
   return (
     <div className="max-w-6xl">
       <p className="mb-2 text-sm">
-        <Link href="/customers" className="text-primary underline">
+        <Link href="/customers" className="link">
           {t("back")}
         </Link>
       </p>
@@ -74,7 +74,7 @@ export default async function CustomerPage({ params }: PageProps<"/customers/[id
           <ul className="space-y-1 text-sm">
             {d.trips.items.map((trip) => (
               <li key={trip.id}>
-                <Link href={`/trips/${trip.id}`} className="font-mono text-primary underline">
+                <Link href={`/trips/${trip.id}`} className="link font-mono">
                   {trip.reference}
                 </Link>{" "}
                 · {trip.status} · {trip.vehicle_category} · {formatMoney(trip.total.amount)} · {formatDateTime(trip.requested_at)}
