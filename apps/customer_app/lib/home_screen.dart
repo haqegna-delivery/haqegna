@@ -247,6 +247,7 @@ class _Trips extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Flexible(
                                   child: StatusPill(
@@ -255,7 +256,6 @@ class _Trips extends ConsumerWidget {
                                   ),
                                 ),
                                 const SizedBox(width: HaqegnaSpacing.sm),
-                                const Spacer(),
                                 Text(
                                   formatEtb(t.totalSantim),
                                   style: theme.textTheme.titleSmall,

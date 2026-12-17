@@ -141,7 +141,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                               ),
                             ],
                           ),
-                          if (_stage(t.status) != null) ...[
+                          if (_stage(t.status) != null && t.status != 'SEARCHING') ...[
                             const SizedBox(height: HaqegnaSpacing.lg),
                             _StageBar(stage: _stage(t.status)!),
                           ],
