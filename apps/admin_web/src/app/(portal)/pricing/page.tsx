@@ -55,7 +55,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/pricing"
             <CreateDraftButton cityId={cityId} />
           </div>
         )}
-        <table className="w-full text-sm">
+        <div className="table-wrap"><table className="data-table">
           <thead>
             <tr className="text-left">
               <th scope="col">{t("version")}</th>
@@ -69,7 +69,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/pricing"
             {sets.data.items.map((s) => (
               <tr key={s.id} className="border-t border-border">
                 <td className="py-1">
-                  <Link className="text-primary underline" href={`/pricing/${s.id}`}>
+                  <Link className="link" href={`/pricing/${s.id}`}>
                     v{s.version}
                   </Link>
                 </td>
@@ -86,14 +86,14 @@ export default async function PricingPage({ searchParams }: PageProps<"/pricing"
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Panel>
 
       <Panel title={t("commission")} id="commission">
         {!commissions.ok ? (
           <ProblemPanel problem={commissions.problem} />
         ) : (
-          <table className="mb-4 w-full text-sm">
+          <div className="table-wrap mb-4"><table className="data-table">
             <thead>
               <tr className="text-left">
                 <th scope="col">{t("commissionScope")}</th>
@@ -114,7 +114,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/pricing"
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
         {admin.permissions.includes("pricing.approve") && reference.ok && (
           <CommissionForm cityId={cityId} categories={reference.data.vehicle_categories.map((v) => v.code)} />

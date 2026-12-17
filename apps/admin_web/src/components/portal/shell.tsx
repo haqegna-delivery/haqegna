@@ -1,46 +1,56 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import type { AdminMe } from "@/lib/server/session";
 import { visibleSections } from "@/lib/shared/navigation";
 
+import { Frame, type NavItem } from "./frame";
+import type { IconName } from "./icons";
 import { IdleWatcher } from "./idle-watcher";
 import { LogoutButton } from "./logout-button";
+
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? "")
+    .join("");
+}
 
 /** Portal frame (DOC-13 §1): sidebar with only the sections the admin may open, top bar. */
 export async function Shell({ admin, children }: { admin: AdminMe; children: ReactNode }) {
   const t = await getTranslations();
-  const sections = visibleSections(admin.permissions);
+  const items: NavItem[] = [
+    ...(admin.permissions.includes("dashboard.view") ? [{ href: "/", label: t("nav.dashboard"), icon: "dashboard" as IconName }] : []),
+    ...visibleSections(admin.permissions).map((s) => ({ href: `/${s.slug}`, label: t(`nav.${s.key}`), icon: s.key as IconName })),
+  ];
   return (
-    <div className="flex min-h-screen">
-      <nav aria-label="Main" className="w-60 shrink-0 border-r border-border bg-white p-4">
-        <p className="mb-6 text-lg font-semibold text-primary">{t("common.appName")}</p>
-        <ul className="flex flex-col gap-1">
-          {admin.permissions.includes("dashboard.view") && (
-            <li>
-              <Link href="/" className="block rounded px-3 py-2 hover:bg-primary-container">
-                {t("nav.dashboard")}
-              </Link>
-            </li>
-          )}
-          {sections.map((s) => (
-            <li key={s.slug}>
-              <Link href={`/${s.slug}`} className="block rounded px-3 py-2 hover:bg-primary-container">
-                {t(`nav.${s.key}`)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-end gap-4 border-b border-border bg-white px-6 py-3">
-          <span className="text-sm text-text-secondary">{t("portal.signedInAs", { name: admin.full_name })}</span>
-          <LogoutButton />
-        </header>
-        <main className="flex-1 p-8">{children}</main>
-      </div>
+    <>
+      <Frame
+        appName={t("portal.appSubtitle")}
+        navLabel={t("portal.mainNav")}
+        menuLabel={t("portal.openMenu")}
+        closeLabel={t("portal.closeMenu")}
+        items={items}
+        account={
+          <>
+            <span className="hidden items-center gap-2 sm:flex">
+              <span
+                aria-hidden
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary-container text-sm font-bold text-primary"
+              >
+                {initials(admin.full_name)}
+              </span>
+              <span className="text-sm text-text-secondary">{t("portal.signedInAs", { name: admin.full_name })}</span>
+            </span>
+            <LogoutButton />
+          </>
+        }
+      >
+        {children}
+      </Frame>
       <IdleWatcher sessionExpiresAt={admin.session_expires_at} />
-    </div>
+    </>
   );
 }

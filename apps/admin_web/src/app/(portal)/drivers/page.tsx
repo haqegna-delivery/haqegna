@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
-import { Denied, Pagination, PageHeader, ProblemPanel, StatusChip, formatDateTime, offsetParam, param } from "@/components/admin/ui";
+import { Denied, EmptyState, PageHeader, Pagination, ProblemPanel, StatusChip, formatDateTime, offsetParam, param } from "@/components/admin/ui";
 import { activeCities, adminGet } from "@/lib/server/admin-api";
 import { getAdmin } from "@/lib/server/session";
 import type { DriverRow, Page } from "@/lib/shared/admin-types";
@@ -57,20 +57,20 @@ export default async function DriversPage({ searchParams }: PageProps<"/drivers"
             minLength={2}
             maxLength={100}
             placeholder={t("searchPlaceholder")}
-            className="w-72 rounded-md border border-border px-3 py-1.5 text-sm"
+            className="field w-72"
           />
-          <button type="submit" className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-primary-container">
+          <button type="submit" className="btn btn-plain">
             {t("search")}
           </button>
         </form>
       </PageHeader>
-      <nav aria-label={t("tabs")} className="mb-4 flex gap-1 border-b border-border">
+      <nav aria-label={t("tabs")} className="tabs">
         {(Object.keys(TABS) as Tab[]).map((key) => (
           <Link
             key={key}
             href={`/drivers?tab=${key}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
             aria-current={key === tab ? "page" : undefined}
-            className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm aria-[current=page]:border-primary aria-[current=page]:font-medium"
+            className="tab"
           >
             {t(`tab.${key}`)}
           </Link>
@@ -79,36 +79,36 @@ export default async function DriversPage({ searchParams }: PageProps<"/drivers"
       {!result.ok ? (
         <ProblemPanel problem={result.problem} />
       ) : result.data.items.length === 0 ? (
-        <p className="text-text-secondary">{t("empty")}</p>
+        <EmptyState>{t("empty")}</EmptyState>
       ) : (
         <>
-          <table className="w-full border-collapse bg-white text-sm">
+          <div className="table-wrap"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("name")}</th>
-                <th className="p-2">{t("phone")}</th>
-                <th className="p-2">{t("city")}</th>
-                <th className="p-2">{t("status")}</th>
-                <th className="p-2">{t("submitted")}</th>
-                <th className="p-2">{t("slaDue")}</th>
+              <tr>
+                <th >{t("name")}</th>
+                <th >{t("phone")}</th>
+                <th >{t("city")}</th>
+                <th >{t("status")}</th>
+                <th >{t("submitted")}</th>
+                <th >{t("slaDue")}</th>
               </tr>
             </thead>
             <tbody>
               {result.data.items.map((d) => {
                 return (
-                  <tr key={d.id} className="border-b border-border hover:bg-primary-container">
-                    <td className="p-2">
-                      <Link href={`/drivers/${d.id}`} className="text-primary underline">
+                  <tr key={d.id}>
+                    <td >
+                      <Link href={`/drivers/${d.id}`} className="link">
                         {d.full_name ?? t("noName")}
                       </Link>
                     </td>
-                    <td className="p-2 font-mono">{d.phone_masked}</td>
-                    <td className="p-2">{cityName.get(d.city_id) ?? "—"}</td>
-                    <td className="p-2">
+                    <td className="font-mono">{d.phone_masked}</td>
+                    <td >{cityName.get(d.city_id) ?? "—"}</td>
+                    <td >
                       <StatusChip status={d.status} />
                     </td>
-                    <td className="p-2">{formatDateTime(d.submitted_at)}</td>
-                    <td className={`p-2 ${overdue.has(d.id) ? "font-medium text-error" : ""}`}>
+                    <td >{formatDateTime(d.submitted_at)}</td>
+                    <td className={`${overdue.has(d.id) ? "font-medium text-error" : ""}`}>
                       {formatDateTime(d.sla_due_at)}
                       {overdue.has(d.id) && ` · ${t("overdue")}`}
                     </td>
@@ -116,7 +116,7 @@ export default async function DriversPage({ searchParams }: PageProps<"/drivers"
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
           <Pagination basePath="/drivers" query={{ tab, q }} offset={offset} limit={LIMIT} total={result.data.total} />
         </>
       )}

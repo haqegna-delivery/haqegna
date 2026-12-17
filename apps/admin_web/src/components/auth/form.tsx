@@ -3,13 +3,18 @@
 import { useTranslations } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 
+import { Icon, Mark } from "@/components/portal/icons";
 import { formatWait } from "@/lib/client/bff";
 import type { Problem } from "@/lib/shared/problem";
 
 export function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="w-full max-w-md rounded-xl border border-border bg-white p-8 shadow-sm">
-      <h1 className="mb-6 text-2xl font-semibold">{title}</h1>
+    <section className="card w-full max-w-md p-6 sm:p-8">
+      <div className="mb-6 flex items-center gap-3 lg:hidden">
+        <Mark className="h-9 w-9" />
+        <span className="text-base font-bold tracking-wide text-primary-deep">HAQEGNA</span>
+      </div>
+      <h1 className="mb-6 text-2xl font-bold tracking-tight">{title}</h1>
       {children}
     </section>
   );
@@ -21,14 +26,14 @@ export function Field({ label, error, hint, id, ...input }: FieldProps) {
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ");
   return (
     <div className="mb-4 flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="text-sm font-semibold text-ink">
         {label}
       </label>
       <input
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
-        className="rounded-md border border-border px-3 py-2 outline-none focus:border-primary focus:ring-2 focus:ring-primary-container aria-[invalid=true]:border-error"
+        className="field min-h-11 w-full text-base"
         {...input}
       />
       {hint && (
@@ -37,7 +42,8 @@ export function Field({ label, error, hint, id, ...input }: FieldProps) {
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-sm text-error">
+        <p id={`${id}-error`} className="flex items-center gap-1.5 text-sm font-medium text-error">
+          <Icon name="alert" className="h-4 w-4 shrink-0" />
           {error}
         </p>
       )}
@@ -51,7 +57,7 @@ export function SubmitButton({ busy, children, disabled }: { busy: boolean; chil
       type="submit"
       disabled={busy || disabled}
       aria-busy={busy}
-      className="w-full rounded-md bg-primary px-4 py-2.5 font-medium text-white hover:bg-primary-pressed disabled:opacity-50"
+      className="btn btn-primary min-h-11 w-full text-base"
     >
       {children}
     </button>
@@ -60,10 +66,11 @@ export function SubmitButton({ busy, children, disabled }: { busy: boolean; chil
 
 export function Alert({ children, tone = "error" }: { children: ReactNode; tone?: "error" | "info" }) {
   if (!children) return null;
-  const style = tone === "error" ? "border-error text-error" : "border-info text-info";
+  const style = tone === "error" ? "border-error/30 bg-red-50" : "border-info/30 bg-blue-50";
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={`mb-4 rounded-md border-l-4 bg-white px-3 py-2 text-sm ${style}`}>
-      {children}
+    <div role={tone === "error" ? "alert" : "status"} className={`mb-4 flex gap-2 rounded-lg border px-3 py-2.5 text-sm text-ink ${style}`}>
+      <Icon name={tone === "error" ? "alert" : "info"} className={`mt-0.5 h-4 w-4 shrink-0 ${tone === "error" ? "text-error" : "text-info"}`} />
+      <div>{children}</div>
     </div>
   );
 }

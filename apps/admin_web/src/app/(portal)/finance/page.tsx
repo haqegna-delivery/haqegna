@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { AdjustmentDecision, GenerateBatch, ProposeAdjustment } from "@/components/admin/finance-actions";
-import { Denied, Pagination, PageHeader, ProblemPanel, StatusChip, formatDate, formatDateTime, formatMoney, offsetParam, param } from "@/components/admin/ui";
+import { Denied, EmptyState, PageHeader, Pagination, ProblemPanel, StatusChip, formatDate, formatDateTime, formatMoney, offsetParam, param } from "@/components/admin/ui";
 import { adminGet } from "@/lib/server/admin-api";
 import { getAdmin } from "@/lib/server/session";
 import type { AdjustmentsOut, BatchesOut, CashReconciliationOut, PaymentsOut } from "@/lib/shared/finance-types";
@@ -29,13 +29,13 @@ export default async function FinancePage({ searchParams }: PageProps<"/finance"
   return (
     <div>
       <PageHeader title={t("title")} />
-      <nav aria-label={t("tabs")} className="mb-4 flex gap-1 border-b border-border">
+      <nav aria-label={t("tabs")} className="tabs">
         {TABS.map((key) => (
           <Link
             key={key}
             href={`/finance?tab=${key}`}
             aria-current={key === tab ? "page" : undefined}
-            className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm aria-[current=page]:border-primary aria-[current=page]:font-medium"
+            className="tab"
           >
             {t(`tab.${key}`)}
           </Link>
@@ -82,37 +82,37 @@ async function Batches({ offset, canGenerate }: { offset: number; canGenerate: b
       {!result.ok ? (
         <ProblemPanel problem={result.problem} />
       ) : result.data.items.length === 0 ? (
-        <p className="text-text-secondary">{t("noBatches")}</p>
+        <EmptyState>{t("noBatches")}</EmptyState>
       ) : (
         <>
-          <table className="w-full border-collapse bg-white text-sm">
+          <div className="table-wrap"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("period")}</th>
-                <th className="p-2">{t("status")}</th>
-                <th className="p-2 text-right">{t("payouts")}</th>
-                <th className="p-2 text-right">{t("total")}</th>
-                <th className="p-2">{t("created")}</th>
+              <tr>
+                <th >{t("period")}</th>
+                <th >{t("status")}</th>
+                <th className="text-right">{t("payouts")}</th>
+                <th className="text-right">{t("total")}</th>
+                <th >{t("created")}</th>
               </tr>
             </thead>
             <tbody>
               {result.data.items.map((b) => (
-                <tr key={b.id} className="border-b border-border hover:bg-primary-container">
-                  <td className="p-2">
-                    <Link href={`/finance/batches/${b.id}`} className="text-primary underline">
+                <tr key={b.id}>
+                  <td >
+                    <Link href={`/finance/batches/${b.id}`} className="link">
                       {formatDate(b.period_start)} – {formatDate(b.period_end)}
                     </Link>
                   </td>
-                  <td className="p-2">
+                  <td >
                     <StatusChip status={b.status} />
                   </td>
-                  <td className="p-2 text-right">{b.payout_count}</td>
-                  <td className="p-2 text-right">{formatMoney(b.total.amount)}</td>
-                  <td className="p-2">{formatDateTime(b.created_at)}</td>
+                  <td className="text-right">{b.payout_count}</td>
+                  <td className="text-right">{formatMoney(b.total.amount)}</td>
+                  <td >{formatDateTime(b.created_at)}</td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <Pagination basePath="/finance" query={{ tab: "payouts" }} offset={offset} limit={LIMIT} total={result.data.total} />
         </>
       )}
@@ -139,13 +139,13 @@ async function Adjustments({
   return (
     <>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
-        <nav aria-label={t("status")} className="flex gap-2 text-sm">
+        <nav aria-label={t("status")} className="tabs mb-0">
           {[undefined, "PROPOSED", "APPROVED", "REJECTED"].map((x) => (
             <Link
               key={x ?? "all"}
               href={x ? `/finance?tab=adjustments&status=${x}` : "/finance?tab=adjustments"}
               aria-current={x === s ? "page" : undefined}
-              className="rounded-md border border-border px-2 py-1 aria-[current=page]:bg-primary aria-[current=page]:text-white"
+              className="tab"
             >
               {x ? t(`adjustmentStatus.${x}`) : t("all")}
             </Link>
@@ -157,29 +157,29 @@ async function Adjustments({
       {!result.ok ? (
         <ProblemPanel problem={result.problem} />
       ) : result.data.items.length === 0 ? (
-        <p className="text-text-secondary">{t("noAdjustments")}</p>
+        <EmptyState>{t("noAdjustments")}</EmptyState>
       ) : (
         <>
-          <table className="w-full border-collapse bg-white text-sm">
+          <div className="table-wrap"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("created")}</th>
-                <th className="p-2">{t("account")}</th>
-                <th className="p-2">{t("userId")}</th>
-                <th className="p-2 text-right">{t("amount")}</th>
-                <th className="p-2">{t("reason")}</th>
-                <th className="p-2">{t("status")}</th>
-                <th className="p-2">{t("decision")}</th>
+              <tr>
+                <th >{t("created")}</th>
+                <th >{t("account")}</th>
+                <th >{t("userId")}</th>
+                <th className="text-right">{t("amount")}</th>
+                <th >{t("reason")}</th>
+                <th >{t("status")}</th>
+                <th >{t("decision")}</th>
               </tr>
             </thead>
             <tbody>
               {result.data.items.map((a) => (
-                <tr key={a.id} className="border-b border-border align-top">
-                  <td className="p-2">{formatDateTime(a.created_at)}</td>
-                  <td className="p-2">{t(`accounts.${a.account_type}`)}</td>
-                  <td className="p-2 font-mono text-xs">{a.user_id}</td>
-                  <td className="p-2 text-right">{formatMoney(a.amount)}</td>
-                  <td className="p-2">
+                <tr key={a.id} className="align-top">
+                  <td >{formatDateTime(a.created_at)}</td>
+                  <td >{t(`accounts.${a.account_type}`)}</td>
+                  <td className="font-mono text-xs">{a.user_id}</td>
+                  <td className="text-right">{formatMoney(a.amount)}</td>
+                  <td >
                     {a.reason}
                     {a.trip_id && (
                       <Link href={`/trips/${a.trip_id}`} className="ml-1 text-primary underline">
@@ -187,8 +187,8 @@ async function Adjustments({
                       </Link>
                     )}
                   </td>
-                  <td className="p-2">{t(`adjustmentStatus.${a.status}`)}</td>
-                  <td className="p-2">
+                  <td >{t(`adjustmentStatus.${a.status}`)}</td>
+                  <td >
                     {a.status === "PROPOSED" && canDecide && a.requested_by !== adminId ? (
                       <AdjustmentDecision adjustmentId={a.id} />
                     ) : a.status === "PROPOSED" ? (
@@ -203,7 +203,7 @@ async function Adjustments({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <Pagination basePath="/finance" query={{ tab: "adjustments", status: s }} offset={offset} limit={LIMIT} total={result.data.total} />
         </>
       )}
@@ -218,7 +218,7 @@ async function Payments({ offset, method, status }: { offset: number; method?: s
     <>
       <form action="/finance" className="mb-4 flex flex-wrap gap-2 text-sm" role="search">
         <input type="hidden" name="tab" value="payments" />
-        <select name="method" defaultValue={method ?? ""} className="rounded-md border border-border px-2 py-1.5" aria-label={t("method")}>
+        <select name="method" defaultValue={method ?? ""} className="field" aria-label={t("method")}>
           <option value="">{t("anyMethod")}</option>
           {["CASH", "CHAPA", "TELEBIRR", "MPESA"].map((m) => (
             <option key={m} value={m}>
@@ -226,7 +226,7 @@ async function Payments({ offset, method, status }: { offset: number; method?: s
             </option>
           ))}
         </select>
-        <select name="status" defaultValue={status ?? ""} className="rounded-md border border-border px-2 py-1.5" aria-label={t("status")}>
+        <select name="status" defaultValue={status ?? ""} className="field" aria-label={t("status")}>
           <option value="">{t("anyStatus")}</option>
           {["PENDING", "PROCESSING", "SUCCEEDED", "FAILED", "CANCELLED", "EXPIRED"].map((m) => (
             <option key={m} value={m}>
@@ -234,41 +234,41 @@ async function Payments({ offset, method, status }: { offset: number; method?: s
             </option>
           ))}
         </select>
-        <button type="submit" className="rounded-md border border-border px-3 py-1.5 hover:bg-primary-container">
+        <button type="submit" className="btn btn-plain">
           {t("filter")}
         </button>
       </form>
       {!result.ok ? (
         <ProblemPanel problem={result.problem} />
       ) : result.data.items.length === 0 ? (
-        <p className="text-text-secondary">{t("noPayments")}</p>
+        <EmptyState>{t("noPayments")}</EmptyState>
       ) : (
         <>
-          <table className="w-full border-collapse bg-white text-sm">
+          <div className="table-wrap"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("created")}</th>
-                <th className="p-2">{t("purpose")}</th>
-                <th className="p-2">{t("method")}</th>
-                <th className="p-2 text-right">{t("amount")}</th>
-                <th className="p-2">{t("status")}</th>
-                <th className="p-2">{t("trip")}</th>
+              <tr>
+                <th >{t("created")}</th>
+                <th >{t("purpose")}</th>
+                <th >{t("method")}</th>
+                <th className="text-right">{t("amount")}</th>
+                <th >{t("status")}</th>
+                <th >{t("trip")}</th>
               </tr>
             </thead>
             <tbody>
               {result.data.items.map((p) => (
-                <tr key={p.id} className="border-b border-border">
-                  <td className="p-2">{formatDateTime(p.created_at)}</td>
-                  <td className="p-2">{p.purpose}</td>
-                  <td className="p-2">{p.method}</td>
-                  <td className="p-2 text-right">{formatMoney(p.amount_santim)}</td>
-                  <td className="p-2">
+                <tr key={p.id}>
+                  <td >{formatDateTime(p.created_at)}</td>
+                  <td >{p.purpose}</td>
+                  <td >{p.method}</td>
+                  <td className="text-right">{formatMoney(p.amount_santim)}</td>
+                  <td >
                     {p.status}
                     {p.failure_code ? ` · ${p.failure_code}` : ""}
                   </td>
-                  <td className="p-2">
+                  <td >
                     {p.trip_id ? (
-                      <Link href={`/trips/${p.trip_id}`} className="text-primary underline">
+                      <Link href={`/trips/${p.trip_id}`} className="link">
                         {t("open")}
                       </Link>
                     ) : (
@@ -278,7 +278,7 @@ async function Payments({ offset, method, status }: { offset: number; method?: s
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <Pagination basePath="/finance" query={{ tab: "payments", method, status }} offset={offset} limit={LIMIT} total={result.data.total} />
         </>
       )}
@@ -294,12 +294,12 @@ async function Cash({ offset, from, to, state }: { offset: number; from?: string
       <form action="/finance" className="mb-4 flex flex-wrap items-center gap-2 text-sm" role="search">
         <input type="hidden" name="tab" value="cash" />
         <label>
-          {t("from")} <input type="date" name="from" defaultValue={from ?? ""} className="rounded-md border border-border px-2 py-1" />
+          {t("from")} <input type="date" name="from" defaultValue={from ?? ""} className="field" />
         </label>
         <label>
-          {t("to")} <input type="date" name="to" defaultValue={to ?? ""} className="rounded-md border border-border px-2 py-1" />
+          {t("to")} <input type="date" name="to" defaultValue={to ?? ""} className="field" />
         </label>
-        <select name="state" defaultValue={state ?? ""} className="rounded-md border border-border px-2 py-1.5" aria-label={t("walletState")}>
+        <select name="state" defaultValue={state ?? ""} className="field" aria-label={t("walletState")}>
           <option value="">{t("anyState")}</option>
           {["OK", "WARNING", "BLOCKED"].map((s) => (
             <option key={s} value={s}>
@@ -307,7 +307,7 @@ async function Cash({ offset, from, to, state }: { offset: number; from?: string
             </option>
           ))}
         </select>
-        <button type="submit" className="rounded-md border border-border px-3 py-1.5 hover:bg-primary-container">
+        <button type="submit" className="btn btn-plain">
           {t("filter")}
         </button>
       </form>
@@ -319,44 +319,44 @@ async function Cash({ offset, from, to, state }: { offset: number; from?: string
             {t("cashRange", { from: formatDateTime(result.data.start), to: formatDateTime(result.data.end) })}
           </p>
           {result.data.items.length === 0 ? (
-            <p className="text-text-secondary">{t("noCash")}</p>
+            <EmptyState>{t("noCash")}</EmptyState>
           ) : (
             <>
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse bg-white text-sm">
+                <div className="table-wrap"><table className="data-table">
                   <thead>
-                    <tr className="border-b border-border text-left">
-                      <th className="p-2">{t("driver")}</th>
-                      <th className="p-2 text-right">{t("cashTrips")}</th>
-                      <th className="p-2 text-right">{t("cashCollected")}</th>
-                      <th className="p-2 text-right">{t("commissionOnCash")}</th>
-                      <th className="p-2 text-right">{t("digitalEarnings")}</th>
-                      <th className="p-2 text-right">{t("payouts")}</th>
-                      <th className="p-2 text-right">{t("adjustments")}</th>
-                      <th className="p-2 text-right">{t("balance")}</th>
-                      <th className="p-2">{t("walletState")}</th>
+                    <tr>
+                      <th >{t("driver")}</th>
+                      <th className="text-right">{t("cashTrips")}</th>
+                      <th className="text-right">{t("cashCollected")}</th>
+                      <th className="text-right">{t("commissionOnCash")}</th>
+                      <th className="text-right">{t("digitalEarnings")}</th>
+                      <th className="text-right">{t("payouts")}</th>
+                      <th className="text-right">{t("adjustments")}</th>
+                      <th className="text-right">{t("balance")}</th>
+                      <th >{t("walletState")}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {result.data.items.map((r) => (
-                      <tr key={r.driver_id} className="border-b border-border">
-                        <td className="p-2">
-                          <Link href={`/drivers/${r.driver_id}`} className="text-primary underline">
+                      <tr key={r.driver_id}>
+                        <td >
+                          <Link href={`/drivers/${r.driver_id}`} className="link">
                             {r.full_name ?? r.phone}
                           </Link>
                         </td>
-                        <td className="p-2 text-right">{r.cash_trips}</td>
-                        <td className="p-2 text-right">{formatMoney(r.cash_collected.amount)}</td>
-                        <td className="p-2 text-right">{formatMoney(r.commission_on_cash_trips.amount)}</td>
-                        <td className="p-2 text-right">{formatMoney(r.digital_earnings.amount)}</td>
-                        <td className="p-2 text-right">{formatMoney(r.payouts.amount)}</td>
-                        <td className="p-2 text-right">{formatMoney(r.adjustments.amount)}</td>
+                        <td className="text-right">{r.cash_trips}</td>
+                        <td className="text-right">{formatMoney(r.cash_collected.amount)}</td>
+                        <td className="text-right">{formatMoney(r.commission_on_cash_trips.amount)}</td>
+                        <td className="text-right">{formatMoney(r.digital_earnings.amount)}</td>
+                        <td className="text-right">{formatMoney(r.payouts.amount)}</td>
+                        <td className="text-right">{formatMoney(r.adjustments.amount)}</td>
                         <td className={`p-2 text-right font-medium ${r.balance.amount < 0 ? "text-error" : ""}`}>{formatMoney(r.balance.amount)}</td>
-                        <td className="p-2">{t(`walletStates.${r.wallet_state}`)}</td>
+                        <td >{t(`walletStates.${r.wallet_state}`)}</td>
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
               <Pagination basePath="/finance" query={{ tab: "cash", from, to, state }} offset={offset} limit={100} total={result.data.total} />
             </>

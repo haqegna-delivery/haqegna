@@ -71,13 +71,10 @@ export function ErrorText({ children }: { children: ReactNode }) {
   );
 }
 
-export const input =
-  "rounded-md border border-border px-2 py-1.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-container";
-export const primaryButton =
-  "rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-primary-pressed disabled:opacity-50";
-export const dangerButton =
-  "rounded-md bg-error px-3 py-1.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50";
-export const plainButton = "rounded-md border border-border px-3 py-1.5 text-sm hover:bg-primary-container disabled:opacity-50";
+export const input = "field";
+export const primaryButton = "btn btn-primary";
+export const dangerButton = "btn btn-danger";
+export const plainButton = "btn btn-plain";
 
 function Labelled({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -174,7 +171,7 @@ export function DocumentReviewForm({
         </button>
       </div>
       {mode && (
-        <form onSubmit={submit} className="mt-3 flex flex-col gap-2 rounded-md border border-border p-3" noValidate>
+        <form onSubmit={submit} className="mt-3 flex flex-col gap-2 subcard" noValidate>
           {mode === "approve" ? (
             <>
               <p className="text-sm text-text-secondary">{t("confirmData")}</p>
@@ -258,7 +255,7 @@ export function VehicleReviewForm({ vehicle }: { vehicle: AdminVehicle }) {
         </button>
       </div>
       {mode && (
-        <form onSubmit={submit} className="mt-3 flex flex-col gap-2 rounded-md border border-border p-3" noValidate>
+        <form onSubmit={submit} className="mt-3 flex flex-col gap-2 subcard" noValidate>
           {mode === "approve" ? (
             <>
               <p className="text-sm text-text-secondary">{t("correctDeclared")}</p>
@@ -336,7 +333,7 @@ function ReasonAction({
         {label}
       </button>
       {open && (
-        <form onSubmit={submit} className="mt-3 flex max-w-lg flex-col gap-2 rounded-md border border-border p-3" noValidate>
+        <form onSubmit={submit} className="mt-3 flex max-w-lg flex-col gap-2 subcard" noValidate>
           {extra}
           <Labelled label={t("reason")}>
             <textarea name="reason" required minLength={minReason} maxLength={500} rows={3} className={input} />
@@ -412,7 +409,7 @@ export function ApplicationDecision({
       </div>
       {mayApprove && !canApprove && <p className="mt-2 text-sm text-text-secondary">{t("approveDisabled")}</p>}
       {mode && (
-        <form onSubmit={submit} className="mt-3 flex max-w-lg flex-col gap-2 rounded-md border border-border p-3" noValidate>
+        <form onSubmit={submit} className="mt-3 flex max-w-lg flex-col gap-2 subcard" noValidate>
           {mode === "changes" ? (
             <>
               <p className="text-sm text-text-secondary">{t("requestChangesHelp")}</p>
@@ -504,6 +501,19 @@ export function VehicleSuspend({ vehicleId }: { vehicleId: string }) {
   );
 }
 
+// Zoom and rotation as classes: the CSP (style-src with a nonce) blocks inline style attributes,
+// so a `style` transform was silently ignored. Class names are listed in full for Tailwind.
+const ZOOM_CLASS: Record<number, string> = {
+  1: "scale-100",
+  1.5: "scale-150",
+  2: "scale-200",
+  2.5: "scale-[2.5]",
+  3: "scale-300",
+  3.5: "scale-[3.5]",
+  4: "scale-400",
+};
+const ROTATE_CLASS: Record<number, string> = { 0: "rotate-0", 90: "rotate-90", 180: "rotate-180", 270: "rotate-270" };
+
 /** Document image viewer with zoom and rotate (AS-09 centre panel). */
 export function ImageViewer({ images }: { images: { label: string; url: string | null }[] }) {
   const t = useTranslations("review");
@@ -511,7 +521,7 @@ export function ImageViewer({ images }: { images: { label: string; url: string |
   const [rotation, setRotation] = useState(0);
   return (
     <div>
-      <div className="mb-2 flex gap-2" role="group" aria-label={t("viewerControls")}>
+      <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label={t("viewerControls")}>
         <button type="button" className={plainButton} onClick={() => setZoom((z) => Math.min(4, z + 0.5))}>
           {t("zoomIn")}
         </button>
@@ -524,8 +534,8 @@ export function ImageViewer({ images }: { images: { label: string; url: string |
       </div>
       <div className="flex flex-wrap gap-3">
         {images.map((image) => (
-          <figure key={image.label} className="w-72">
-            <div className="flex h-56 items-center justify-center overflow-auto rounded border border-border bg-gray-50">
+          <figure key={image.label} className="w-full max-w-72">
+            <div className="flex h-56 items-center justify-center overflow-auto rounded-lg border border-border bg-surface-variant">
               {image.url ? (
                 // Signed object-store links valid for 5 minutes; next/image would cache them.
                 // eslint-disable-next-line @next/next/no-img-element
@@ -533,14 +543,13 @@ export function ImageViewer({ images }: { images: { label: string; url: string |
                   src={image.url}
                   alt={image.label}
                   referrerPolicy="no-referrer"
-                  style={{ transform: `scale(${zoom}) rotate(${rotation}deg)` }}
-                  className="max-h-full max-w-full origin-center transition-transform"
+                  className={`max-h-full max-w-full origin-center transition-transform ${ZOOM_CLASS[zoom] ?? "scale-100"} ${ROTATE_CLASS[rotation] ?? "rotate-0"}`}
                 />
               ) : (
                 <span className="px-3 text-center text-sm text-text-secondary">{t("imageUnavailable")}</span>
               )}
             </div>
-            <figcaption className="mt-1 text-sm text-text-secondary">{image.label}</figcaption>
+            <figcaption className="mt-1.5 text-sm font-medium text-text-secondary">{image.label}</figcaption>
           </figure>
         ))}
       </div>

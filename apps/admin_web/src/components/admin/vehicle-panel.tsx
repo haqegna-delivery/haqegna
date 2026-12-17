@@ -27,7 +27,7 @@ export async function DocumentCard({
     ...extraImages,
   ];
   return (
-    <article className="mb-4 rounded-md border border-border p-4" aria-label={td.has(document.doc_type) ? td(document.doc_type) : document.doc_type}>
+    <article className="mb-4 subcard" aria-label={td.has(document.doc_type) ? td(document.doc_type) : document.doc_type}>
       <header className="mb-2 flex flex-wrap items-center gap-3">
         <h3 className="font-medium">{td.has(document.doc_type) ? td(document.doc_type) : document.doc_type}</h3>
         <StatusChip status={document.status} />

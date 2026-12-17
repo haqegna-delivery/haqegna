@@ -33,7 +33,7 @@ export default async function TicketPage({ params }: PageProps<"/support/[id]">)
   return (
     <div className="max-w-6xl">
       <p className="mb-2 text-sm">
-        <Link href="/support" className="text-primary underline">
+        <Link href="/support" className="link">
           {t("back")}
         </Link>
       </p>
@@ -48,7 +48,7 @@ export default async function TicketPage({ params }: PageProps<"/support/[id]">)
               [
                 t("trip"),
                 k.trip_id ? (
-                  <Link href={`/trips/${k.trip_id}`} className="font-mono text-primary underline">
+                  <Link href={`/trips/${k.trip_id}`} className="link font-mono">
                     {k.trip_reference ?? k.trip_id}
                   </Link>
                 ) : null,
@@ -88,20 +88,33 @@ export default async function TicketPage({ params }: PageProps<"/support/[id]">)
       )}
 
       <Panel title={t("thread")}>
-        <ol className="space-y-3">
-          {(k.messages ?? []).map((m) => (
-            <li key={m.id} className={`rounded-md border p-3 text-sm ${m.is_internal ? "border-warning bg-amber-50" : "border-border"}`}>
-              <p className="mb-1 text-xs text-text-secondary">
-                {m.author_type}
-                {m.is_internal && ` · ${t("internal")}`} · {formatDateTime(m.created_at)}
-                {m.attachment_file_ids.length > 0 && ` · ${t("files", { count: m.attachment_file_ids.length })}`}
-              </p>
-              <p className="whitespace-pre-wrap">{m.body}</p>
-            </li>
-          ))}
+        <ol className="flex flex-col gap-3">
+          {(k.messages ?? []).map((m) => {
+            const staff = m.author_type !== "USER";
+            return (
+              <li key={m.id} className={`flex ${staff ? "justify-end" : "justify-start"}`}>
+                <div
+                  className={`max-w-[42rem] rounded-2xl px-4 py-3 text-sm ${
+                    m.is_internal
+                      ? "border border-warning/40 bg-amber-50"
+                      : staff
+                        ? "rounded-br-md bg-primary-container"
+                        : "rounded-bl-md border border-border bg-white"
+                  }`}
+                >
+                  <p className="mb-1 text-xs font-medium text-text-secondary">
+                    {m.author_type}
+                    {m.is_internal && ` · ${t("internal")}`} · {formatDateTime(m.created_at)}
+                    {m.attachment_file_ids.length > 0 && ` · ${t("files", { count: m.attachment_file_ids.length })}`}
+                  </p>
+                  <p className="whitespace-pre-wrap text-ink">{m.body}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
         {can("support.manage") && k.status !== "CLOSED" && (
-          <div className="mt-4">
+          <div className="mt-5 border-t border-border pt-4">
             <TicketReply ticketId={k.id} />
           </div>
         )}

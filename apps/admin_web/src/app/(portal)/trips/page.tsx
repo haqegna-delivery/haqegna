@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
-import { Denied, Pagination, PageHeader, ProblemPanel, StatusChip, formatDateTime, formatMoney, offsetParam, param } from "@/components/admin/ui";
+import { Denied, EmptyState, PageHeader, Pagination, ProblemPanel, StatusChip, formatDateTime, formatMoney, offsetParam, param } from "@/components/admin/ui";
 import { activeCities, adminGet } from "@/lib/server/admin-api";
 import { getAdmin } from "@/lib/server/session";
 import type { AdminTripsOut } from "@/lib/shared/ops-types";
@@ -53,7 +53,7 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
             defaultValue={reference ?? ""}
             maxLength={40}
             placeholder={t("referencePlaceholder")}
-            className="w-48 rounded-md border border-border px-3 py-1.5 text-sm"
+            className="field w-48"
           />
           <label className="sr-only" htmlFor="trip-customer">
             {t("customer")}
@@ -65,20 +65,20 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
             minLength={2}
             maxLength={100}
             placeholder={t("customerPlaceholder")}
-            className="w-56 rounded-md border border-border px-3 py-1.5 text-sm"
+            className="field w-56"
           />
-          <button type="submit" className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-primary-container">
+          <button type="submit" className="btn btn-plain">
             {t("search")}
           </button>
         </form>
       </PageHeader>
-      <nav aria-label={t("tabs")} className="mb-4 flex flex-wrap gap-1 border-b border-border">
+      <nav aria-label={t("tabs")} className="tabs">
         {(Object.keys(TABS) as Tab[]).map((key) => (
           <Link
             key={key}
             href={`/trips?tab=${key}`}
             aria-current={key === tab ? "page" : undefined}
-            className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm aria-[current=page]:border-primary aria-[current=page]:font-medium"
+            className="tab"
           >
             {t(`tab.${key}`)}
           </Link>
@@ -87,47 +87,47 @@ export default async function TripsPage({ searchParams }: PageProps<"/trips">) {
       {!result.ok ? (
         <ProblemPanel problem={result.problem} />
       ) : result.data.items.length === 0 ? (
-        <p className="text-text-secondary">{t("empty")}</p>
+        <EmptyState>{t("empty")}</EmptyState>
       ) : (
         <>
-          <table className="w-full border-collapse bg-white text-sm">
+          <div className="table-wrap"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("reference")}</th>
-                <th className="p-2">{t("status")}</th>
-                <th className="p-2">{t("city")}</th>
-                <th className="p-2">{t("vehicle")}</th>
-                <th className="p-2">{t("customer")}</th>
-                <th className="p-2">{t("driver")}</th>
-                <th className="p-2">{t("payment")}</th>
-                <th className="p-2 text-right">{t("total")}</th>
-                <th className="p-2">{t("requested")}</th>
+              <tr>
+                <th >{t("reference")}</th>
+                <th >{t("status")}</th>
+                <th >{t("city")}</th>
+                <th >{t("vehicle")}</th>
+                <th >{t("customer")}</th>
+                <th >{t("driver")}</th>
+                <th >{t("payment")}</th>
+                <th className="text-right">{t("total")}</th>
+                <th >{t("requested")}</th>
               </tr>
             </thead>
             <tbody>
               {result.data.items.map((trip) => (
-                <tr key={trip.id} className="border-b border-border hover:bg-primary-container">
-                  <td className="p-2">
-                    <Link href={`/trips/${trip.id}`} className="font-mono text-primary underline">
+                <tr key={trip.id}>
+                  <td >
+                    <Link href={`/trips/${trip.id}`} className="link font-mono">
                       {trip.reference}
                     </Link>
                   </td>
-                  <td className="p-2">
+                  <td >
                     <StatusChip status={trip.status} />
                   </td>
-                  <td className="p-2">{cityName.get(trip.city_id) ?? "—"}</td>
-                  <td className="p-2">{trip.vehicle_category}</td>
-                  <td className="p-2">{trip.customer.full_name ?? trip.customer.phone}</td>
-                  <td className="p-2">{trip.driver ? (trip.driver.full_name ?? trip.driver.phone) : "—"}</td>
-                  <td className="p-2">
+                  <td >{cityName.get(trip.city_id) ?? "—"}</td>
+                  <td >{trip.vehicle_category}</td>
+                  <td >{trip.customer.full_name ?? trip.customer.phone}</td>
+                  <td >{trip.driver ? (trip.driver.full_name ?? trip.driver.phone) : "—"}</td>
+                  <td >
                     {trip.payment_method} · {trip.payment_status}
                   </td>
-                  <td className="p-2 text-right">{formatMoney(trip.total.amount)}</td>
-                  <td className="p-2">{formatDateTime(trip.requested_at)}</td>
+                  <td className="text-right">{formatMoney(trip.total.amount)}</td>
+                  <td >{formatDateTime(trip.requested_at)}</td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <Pagination basePath="/trips" query={query} offset={offset} limit={LIMIT} total={result.data.total} />
         </>
       )}
