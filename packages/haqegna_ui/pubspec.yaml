@@ -1,6 +1,6 @@
 name: haqegna_ui
-description: Haqegna design system for Flutter (DOC-14) — colours, spacing and themes.
-version: 0.1.0
+description: Haqegna design system for Flutter (DOC-14) — colours, type, spacing, themes and shared widgets.
+version: 0.2.0
 publish_to: none
 
 environment:
@@ -15,3 +15,22 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
+# Noto Sans + Noto Sans Ethiopic (SIL Open Font License 1.1, fonts/OFL.txt), bundled so
+# Amharic renders the same on every device (DOC-14 §4).
+flutter:
+  fonts:
+    - family: NotoSans
+      fonts:
+        - asset: fonts/NotoSans-Regular.ttf
+        - asset: fonts/NotoSans-SemiBold.ttf
+          weight: 600
+        - asset: fonts/NotoSans-Bold.ttf
+          weight: 700
+    - family: NotoSansEthiopic
+      fonts:
+        - asset: fonts/NotoSansEthiopic-Regular.ttf
+        - asset: fonts/NotoSansEthiopic-SemiBold.ttf
+          weight: 600
+        - asset: fonts/NotoSansEthiopic-Bold.ttf
+          weight: 700

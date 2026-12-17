@@ -29,7 +29,7 @@ export function InviteFlow() {
     return (
       <Card title={t("title")}>
         <Alert>{token === null ? t("noToken") : t("linkInvalid")}</Alert>
-        <Link href="/login" className="text-primary underline">
+        <Link href="/login" className="link">
           {tc("back")}
         </Link>
       </Card>
@@ -113,7 +113,7 @@ export function InviteFlow() {
       <div className="mb-4 flex gap-4 text-sm">
         <button
           type="button"
-          className="text-primary underline"
+          className="link"
           onClick={async () => {
             await navigator.clipboard.writeText(text);
             setCopied(true);
@@ -121,7 +121,7 @@ export function InviteFlow() {
         >
           {copied ? t("copied") : t("copy")}
         </button>
-        <a className="text-primary underline" download="haqegna-recovery-codes.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`}>
+        <a className="link" download="haqegna-recovery-codes.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(text)}`}>
           {t("download")}
         </a>
       </div>
@@ -130,11 +130,11 @@ export function InviteFlow() {
         {t("saved")}
       </label>
       {saved ? (
-        <Link href="/login" className="block w-full rounded-md bg-primary px-4 py-2.5 text-center font-medium text-white">
+        <Link href="/login" className="btn btn-primary min-h-11 w-full text-base">
           {t("finish")}
         </Link>
       ) : (
-        <span aria-disabled className="block w-full rounded-md bg-primary px-4 py-2.5 text-center font-medium text-white opacity-50">
+        <span aria-disabled className="btn btn-primary min-h-11 w-full text-base opacity-50">
           {t("finish")}
         </span>
       )}

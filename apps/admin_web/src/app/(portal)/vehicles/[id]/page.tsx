@@ -22,7 +22,7 @@ export default async function VehiclePage({ params }: PageProps<"/vehicles/[id]"
   return (
     <div className="max-w-6xl">
       <p className="mb-2 text-sm">
-        <Link href="/vehicles" className="text-primary underline">
+        <Link href="/vehicles" className="link">
           {t("back")}
         </Link>
       </p>

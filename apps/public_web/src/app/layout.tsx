@@ -1,12 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { connection } from "next/server";
+
+// Self-hosted fonts (DOC-14 §4): Next bundles these files and serves them from this origin, so
+// the CSP's font-src 'self' holds and no font is fetched from a third party.
+import "@fontsource/noto-sans/400.css";
+import "@fontsource/noto-sans/600.css";
+import "@fontsource/noto-sans/700.css";
+import "@fontsource/noto-sans-ethiopic/400.css";
+import "@fontsource/noto-sans-ethiopic/600.css";
+import "@fontsource/noto-sans-ethiopic/700.css";
 import "./globals.css";
 
-// Fonts: Noto Sans + Noto Sans Ethiopic are self-hosted with the first real pages (DOC-14 §4);
-// no font is fetched from third parties at build or run time.
 export const metadata: Metadata = {
   title: "Haqegna",
   description: "Send goods with the right vehicle",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#073d2d",
 };
 
 // Pages render per request (nonce CSP); no static shell is prerendered.

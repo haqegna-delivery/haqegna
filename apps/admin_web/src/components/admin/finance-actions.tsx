@@ -295,7 +295,7 @@ export function ProposeAdjustment() {
     }
   }
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-md border border-border bg-white p-4">
+    <form onSubmit={submit} className="space-y-3 subcard">
       <h3 className="font-medium">{t("proposeTitle")}</h3>
       <label className="block text-sm">
         {t("account")}

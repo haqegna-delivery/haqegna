@@ -45,7 +45,7 @@ export default async function DriverPage({ params }: PageProps<"/drivers/[id]">)
   return (
     <div className="max-w-6xl">
       <p className="mb-2 text-sm">
-        <Link href="/drivers" className="text-primary underline">
+        <Link href="/drivers" className="link">
           {t("back")}
         </Link>
       </p>

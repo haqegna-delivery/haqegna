@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
-import { Denied, PageHeader, ProblemPanel, formatDateTime } from "@/components/admin/ui";
+import { Denied, EmptyState, PageHeader, ProblemPanel, formatDateTime } from "@/components/admin/ui";
 import { activeCities, adminGet } from "@/lib/server/admin-api";
 import { getAdmin } from "@/lib/server/session";
 import type { LiveDriversOut } from "@/lib/shared/ops-types";
@@ -21,7 +21,7 @@ export default async function LivePage() {
   return (
     <div>
       <PageHeader title={t("title")}>
-        <Link href="/live-map" className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-primary-container">
+        <Link href="/live-map" className="btn btn-plain">
           {t("refresh")}
         </Link>
       </PageHeader>
@@ -29,53 +29,53 @@ export default async function LivePage() {
       {!result.ok ? (
         <ProblemPanel problem={result.problem} />
       ) : result.data.items.length === 0 ? (
-        <p className="text-text-secondary">{t("empty")}</p>
+        <EmptyState>{t("empty")}</EmptyState>
       ) : (
         <>
           <p className="mb-2 text-sm">{t("asOf", { at: formatDateTime(result.data.at), count: result.data.items.length })}</p>
-          <table className="w-full border-collapse bg-white text-sm">
+          <div className="table-wrap"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("driver")}</th>
-                <th className="p-2">{t("driverId")}</th>
-                <th className="p-2">{t("city")}</th>
-                <th className="p-2">{t("state")}</th>
-                <th className="p-2">{t("plate")}</th>
-                <th className="p-2">{t("position")}</th>
-                <th className="p-2">{t("lastFix")}</th>
+              <tr>
+                <th >{t("driver")}</th>
+                <th >{t("driverId")}</th>
+                <th >{t("city")}</th>
+                <th >{t("state")}</th>
+                <th >{t("plate")}</th>
+                <th >{t("position")}</th>
+                <th >{t("lastFix")}</th>
               </tr>
             </thead>
             <tbody>
               {result.data.items.map((d) => (
-                <tr key={d.driver_id} className={`border-b border-border ${d.stale ? "text-text-secondary" : ""}`}>
-                  <td className="p-2">
-                    <Link href={`/drivers/${d.driver_id}`} className="text-primary underline">
+                <tr key={d.driver_id} className={d.stale ? "text-text-secondary" : undefined}>
+                  <td >
+                    <Link href={`/drivers/${d.driver_id}`} className="link">
                       {d.full_name ?? d.phone}
                     </Link>
                   </td>
-                  <td className="p-2 font-mono text-xs">{d.driver_id}</td>
-                  <td className="p-2">{cityName.get(d.city_id) ?? "—"}</td>
-                  <td className="p-2">
+                  <td className="font-mono text-xs">{d.driver_id}</td>
+                  <td >{cityName.get(d.city_id) ?? "—"}</td>
+                  <td >
                     {t(`states.${d.state}`)}
                     {d.current_trip_id && (
                       <>
                         {" · "}
-                        <Link href={`/trips/${d.current_trip_id}`} className="text-primary underline">
+                        <Link href={`/trips/${d.current_trip_id}`} className="link">
                           {t("trip")}
                         </Link>
                       </>
                     )}
                   </td>
-                  <td className="p-2">{d.plate ?? "—"}</td>
-                  <td className="p-2 font-mono text-xs">{d.lat !== null && d.lng !== null ? `${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}` : "—"}</td>
-                  <td className="p-2">
+                  <td >{d.plate ?? "—"}</td>
+                  <td className="font-mono text-xs">{d.lat !== null && d.lng !== null ? `${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}` : "—"}</td>
+                  <td >
                     {formatDateTime(d.recorded_at)}
                     {d.stale && ` · ${t("stale")}`}
                   </td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </>
       )}
     </div>

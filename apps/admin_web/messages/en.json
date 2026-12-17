@@ -88,7 +88,13 @@
     "deniedBody": "Your role does not include access to this page. Ask a Super Admin if you need it.",
     "idleTitle": "Are you still there?",
     "idleBody": "You will be signed out in {seconds} seconds because of inactivity.",
-    "stay": "Stay signed in"
+    "stay": "Stay signed in",
+    "mainNav": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "appSubtitle": "Admin portal",
+    "brandTitle": "Operations portal",
+    "brandBody": "Trips, drivers, support and finance in one place."
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -549,7 +555,16 @@
     "openTickets": "Open tickets by priority",
     "daily": "By day",
     "day": "Day",
-    "none": "None"
+    "none": "None",
+    "groupTrips": "Trips",
+    "groupPeople": "Drivers and customers",
+    "groupMoney": "Money",
+    "severity": {
+      "CRITICAL": "Critical",
+      "HIGH": "High",
+      "MEDIUM": "Medium",
+      "LOW": "Low"
+    }
   },
   "trips": {
     "title": "Trips",

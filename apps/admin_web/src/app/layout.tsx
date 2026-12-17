@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { connection } from "next/server";
+// Self-hosted fonts (DOC-14 §4): bundled and served from this origin (CSP font-src 'self').
+import "@fontsource/noto-sans/400.css";
+import "@fontsource/noto-sans/600.css";
+import "@fontsource/noto-sans/700.css";
+import "@fontsource/noto-sans-ethiopic/400.css";
+import "@fontsource/noto-sans-ethiopic/600.css";
+import "@fontsource/noto-sans-ethiopic/700.css";
 import "./globals.css";
 
-// Fonts: Noto Sans + Noto Sans Ethiopic are self-hosted with the first real pages (DOC-14 §4);
-// no font is fetched from third parties at build or run time.
 export const metadata: Metadata = {
   title: "Haqegna Admin",
   description: "Haqegna operations portal",

@@ -19,11 +19,9 @@ import type { Problem } from "@/lib/shared/problem";
 
 import { useAdminProblemText } from "./review-actions";
 
-const input =
-  "rounded-md border border-border px-2 py-1 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-container";
-const button =
-  "rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary disabled:opacity-50";
-const secondary = "rounded-md border border-border px-3 py-1.5 text-sm disabled:opacity-50";
+const input = "field";
+const button = "btn btn-primary";
+const secondary = "btn btn-plain";
 
 /** ETB text ("12.50") to santim; null when it is not a non-negative amount with ≤ 2 decimals. */
 export function toSantim(text: string): number | null {
@@ -323,7 +321,7 @@ export function RuleSetEditor({
       <fieldset disabled={!editable || s.busy} className="flex flex-col gap-4">
         <p className="text-sm text-text-secondary">{t("gridHint")}</p>
         <div className="overflow-x-auto">
-          <table className="text-sm">
+          <div className="overflow-x-auto rounded-lg border border-border"><table className="data-table">
             <thead>
               <tr>
                 <th scope="col" className="px-1 text-left">
@@ -357,7 +355,7 @@ export function RuleSetEditor({
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </div>
         {editable && missing.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -376,7 +374,7 @@ export function RuleSetEditor({
         )}
 
         <h3 className="font-semibold">{t("adjustments")}</h3>
-        <table className="text-sm">
+        <div className="overflow-x-auto rounded-lg border border-border"><table className="data-table">
           <thead>
             <tr>
               <th scope="col" className="px-1 text-left">
@@ -423,7 +421,7 @@ export function RuleSetEditor({
               );
             })}
           </tbody>
-        </table>
+        </table></div>
 
         {editable && (
           <>
@@ -490,7 +488,7 @@ export function FeeItemsEditor({ ruleSet, etag, editable }: { ruleSet: RuleSet; 
       <fieldset disabled={!editable || s.busy} className="flex flex-col gap-3">
         {rows.length === 0 && <p className="text-sm text-text-secondary">{t("noFees")}</p>}
         {rows.map((f, i) => (
-          <div key={i} className="grid grid-cols-2 gap-2 rounded-md border border-border p-3 text-sm md:grid-cols-4">
+          <div key={i} className="grid grid-cols-2 gap-2 subcard text-sm md:grid-cols-4">
             <label className="flex flex-col gap-1">
               {t("fee.code")}
               <input name={`fee${i}:code`} defaultValue={f.code} required className={input} />
@@ -792,7 +790,7 @@ export function Simulator({ reference, ruleSetId }: { reference: Ref; ruleSetId?
             {field(t("sim.floorsDropoff"), <input name="floors_dropoff" type="number" min={0} max={50} defaultValue={0} className={input} />)}
           </div>
           {items.map((it, i) => (
-            <div key={i} className="grid grid-cols-2 gap-2 rounded-md border border-border p-2 md:grid-cols-8">
+            <div key={i} className="grid grid-cols-2 gap-2 subcard p-2 md:grid-cols-8">
               {field(
                 t("sim.cargo"),
                 <select value={it.cargo} onChange={(e) => update(i, { cargo: e.target.value })} className={input}>
@@ -857,7 +855,7 @@ export function Simulator({ reference, ruleSetId }: { reference: Ref; ruleSetId?
               source: result.route.distance_source,
             })}
           </p>
-          <table className="text-sm">
+          <div className="overflow-x-auto rounded-lg border border-border"><table className="data-table">
             <thead>
               <tr>
                 <th scope="col" className="px-2 text-left">
@@ -884,7 +882,7 @@ export function Simulator({ reference, ruleSetId }: { reference: Ref; ruleSetId?
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </div>

@@ -434,30 +434,70 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
                   ),
                 ),
               ),
-            Card(
-              child: SwitchListTile(
-                key: const Key('online'),
-                value: _online,
-                onChanged: _busy ? null : _toggle,
-                title: Text(_online ? l10n.youAreOnline : l10n.youAreOffline),
-                subtitle: Text(_online ? l10n.onlineHelp : l10n.offlineHelp),
-              ),
+            _OnlineCard(
+              online: _online,
+              busy: _busy,
+              onChanged: _toggle,
+              title: _online ? l10n.youAreOnline : l10n.youAreOffline,
+              subtitle: _online ? l10n.onlineHelp : l10n.offlineHelp,
             ),
             if (_online) ...[
               const SizedBox(height: HaqegnaSpacing.sm),
-              Text(l10n.trackingWhileOnline, style: text.bodySmall),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.my_location,
+                    size: 16,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: HaqegnaSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.trackingWhileOnline,
+                      style: text.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
             ],
-            if (_notice != null) Text(_notice!, key: const Key('work-notice')),
+            if (_notice != null) ...[
+              const SizedBox(height: HaqegnaSpacing.sm),
+              Text(_notice!, key: const Key('work-notice')),
+            ],
             if (_gpsProblem != null) ErrorMessage(_gpsProblem!),
             if (_reasons.isNotEmpty) ...[
               const SizedBox(height: HaqegnaSpacing.md),
-              Text(l10n.cannotGoOnline, style: text.titleSmall),
-              for (final r in _reasons)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.block, color: HaqegnaColors.error),
-                  title: Text(_ineligible(l10n, r)),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(HaqegnaSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.cannotGoOnline, style: text.titleMedium),
+                      const SizedBox(height: HaqegnaSpacing.sm),
+                      for (final r in _reasons)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: HaqegnaSpacing.xs,
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(
+                                Icons.block,
+                                color: HaqegnaColors.error,
+                                size: 20,
+                              ),
+                              const SizedBox(width: HaqegnaSpacing.md),
+                              Expanded(child: Text(_ineligible(l10n, r))),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
+              ),
             ],
             if (_error != null) ErrorMessage(_error!),
             const SizedBox(height: HaqegnaSpacing.lg),
@@ -470,11 +510,10 @@ class _WorkScreenState extends ConsumerState<WorkScreen>
                 onDecline: () => _decline(offer),
               )
             else if (_online)
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(HaqegnaSpacing.lg),
-                  child: Text(l10n.waitingForJobs, key: const Key('waiting')),
-                ),
+              EmptyState(
+                key: const Key('waiting'),
+                icon: Icons.radar,
+                message: l10n.waitingForJobs,
               ),
           ],
         ),
@@ -502,46 +541,89 @@ class _OfferCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final size = offer.largestCm.isEmpty ? null : offer.largestCm.join(' × ');
+    final scheme = Theme.of(context).colorScheme;
     return Card(
       key: const Key('offer'),
-      color: HaqegnaColors.primaryContainer,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(HaqegnaRadius.card),
+        side: BorderSide(color: scheme.primary, width: 2),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(HaqegnaSpacing.md),
+        padding: const EdgeInsets.all(HaqegnaSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
+                const IconBadge(Icons.local_shipping_outlined, size: 40),
+                const SizedBox(width: HaqegnaSpacing.md),
                 Expanded(child: Text(l10n.newJob, style: text.titleMedium)),
-                Text(
-                  l10n.secondsLeft(secondsLeft),
-                  key: const Key('offer-countdown'),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: HaqegnaSpacing.md,
+                    vertical: HaqegnaSpacing.xs,
+                  ),
+                  decoration: BoxDecoration(
+                    color: HaqegnaColors.accentContainer,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.timer_outlined,
+                        size: 16,
+                        color: HaqegnaColors.accentText,
+                      ),
+                      const SizedBox(width: HaqegnaSpacing.xs),
+                      Text(
+                        l10n.secondsLeft(secondsLeft),
+                        key: const Key('offer-countdown'),
+                        style: text.labelLarge?.copyWith(
+                          color: HaqegnaColors.accentText,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
-            const SizedBox(height: HaqegnaSpacing.sm),
+            const SizedBox(height: HaqegnaSpacing.lg),
             Text(
               formatEtb(offer.earningSantim),
               key: const Key('offer-earning'),
-              style: text.headlineSmall,
+              style: text.headlineMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: scheme.primary,
+              ),
             ),
-            Text(l10n.youEarnOf(formatEtb(offer.fareSantim))),
-            const Divider(),
             Text(
-              l10n.offerPickup(
+              l10n.youEarnOf(formatEtb(offer.fareSantim)),
+              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: HaqegnaSpacing.md),
+            const Divider(height: 1),
+            const SizedBox(height: HaqegnaSpacing.md),
+            _OfferRow(
+              icon: Icons.trip_origin,
+              color: scheme.primary,
+              text: l10n.offerPickup(
                 offer.pickupArea,
                 formatKm(offer.pickupDistanceM),
               ),
             ),
-            Text(
-              l10n.offerDropoff(
+            _OfferRow(
+              icon: Icons.place,
+              color: HaqegnaColors.accentText,
+              text: l10n.offerDropoff(
                 offer.dropoffArea,
                 formatKm(offer.tripDistanceM),
               ),
             ),
-            const SizedBox(height: HaqegnaSpacing.sm),
-            Text(
-              [
+            _OfferRow(
+              icon: Icons.inventory_2_outlined,
+              color: scheme.onSurfaceVariant,
+              text: [
                 l10n.pieces(offer.pieces),
                 '${(offer.weightG / 1000).toStringAsFixed(1)} kg',
                 if (size != null) '$size cm',
@@ -550,14 +632,25 @@ class _OfferCard extends StatelessWidget {
               ].join(' · '),
             ),
             if (offer.handling.isNotEmpty)
-              Text(
-                offer.handling.map((h) => handlingLabel(l10n, h)).join(', '),
+              _OfferRow(
+                icon: Icons.warning_amber_rounded,
+                color: HaqegnaColors.warning,
+                text: offer.handling
+                    .map((h) => handlingLabel(l10n, h))
+                    .join(', '),
               ),
             if (offer.orderReference != null)
-              Text(l10n.orderRef(offer.orderReference!)),
+              _OfferRow(
+                icon: Icons.tag,
+                color: scheme.onSurfaceVariant,
+                text: l10n.orderRef(offer.orderReference!),
+              ),
             if (offer.upgrade)
-              Text(l10n.categoryUpgrade, style: text.bodySmall),
-            const SizedBox(height: HaqegnaSpacing.md),
+              Padding(
+                padding: const EdgeInsets.only(top: HaqegnaSpacing.xs),
+                child: Text(l10n.categoryUpgrade, style: text.bodySmall),
+              ),
+            const SizedBox(height: HaqegnaSpacing.lg),
             PrimaryButton(
               key: const Key('accept'),
               label: l10n.accept,
@@ -565,7 +658,9 @@ class _OfferCard extends StatelessWidget {
               onPressed: onAccept,
             ),
             const SizedBox(height: HaqegnaSpacing.sm),
-            Center(
+            SizedBox(
+              width: double.infinity,
+              height: HaqegnaSize.button,
               child: TextButton(
                 key: const Key('decline'),
                 onPressed: busy ? null : onDecline,
@@ -573,6 +668,84 @@ class _OfferCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _OfferRow extends StatelessWidget {
+  const _OfferRow({
+    required this.icon,
+    required this.color,
+    required this.text,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.xs),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 20, color: color),
+        const SizedBox(width: HaqegnaSpacing.md),
+        Expanded(child: Text(text)),
+      ],
+    ),
+  );
+}
+
+/// The online switch: a large, high-contrast card while online.
+class _OnlineCard extends StatelessWidget {
+  const _OnlineCard({
+    required this.online,
+    required this.busy,
+    required this.onChanged,
+    required this.title,
+    required this.subtitle,
+  });
+
+  final bool online, busy;
+  final ValueChanged<bool> onChanged;
+  final String title, subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final fg = online ? Colors.white : null;
+    return Card(
+      color: online ? HaqegnaColors.primaryDeep : null,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.sm),
+        child: SwitchListTile(
+          key: const Key('online'),
+          value: online,
+          onChanged: busy ? null : onChanged,
+          secondary: online
+              ? const IconBadge(
+                  Icons.wifi_tethering,
+                  tone: HaqegnaColors.accent,
+                )
+              : const IconBadge(Icons.power_settings_new),
+          activeThumbColor: HaqegnaColors.primaryDeep,
+          activeTrackColor: HaqegnaColors.accent,
+          title: Text(
+            title,
+            style: text.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: fg,
+            ),
+          ),
+          subtitle: Text(
+            subtitle,
+            style: text.bodyMedium?.copyWith(
+              color: online ? Colors.white.withValues(alpha: 0.8) : null,
+            ),
+          ),
         ),
       ),
     );

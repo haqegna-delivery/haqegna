@@ -116,78 +116,177 @@ class _TripScreenState extends ConsumerState<TripScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
                 children: [
-                  Text(
-                    statusLabel(l10n, t.status),
-                    key: const Key('trip-status'),
-                    style: text.headlineSmall,
-                  ),
-                  if (t.status == 'SEARCHING') ...[
-                    const SizedBox(height: HaqegnaSpacing.md),
-                    const LinearProgressIndicator(),
-                    const SizedBox(height: HaqegnaSpacing.sm),
-                    Text(l10n.searchingBody),
-                  ],
-                  if (t.status == 'NO_DRIVER_FOUND') Text(l10n.noDriverBody),
-                  if (_updatedAt != null && !t.isFinished)
-                    Text(
-                      l10n.updatedAt(
-                        TimeOfDay.fromDateTime(_updatedAt!).format(context),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(HaqegnaSpacing.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              IconBadge(
+                                _statusIcon(t.status),
+                                size: 48,
+                                tone: tripTone(t.status) == StatusTone.error
+                                    ? HaqegnaColors.error
+                                    : HaqegnaColors.primary,
+                              ),
+                              const SizedBox(width: HaqegnaSpacing.md),
+                              Expanded(
+                                child: Text(
+                                  statusLabel(l10n, t.status),
+                                  key: const Key('trip-status'),
+                                  style: text.headlineSmall,
+                                ),
+                              ),
+                            ],
+                          ),
+                          if (_stage(t.status) != null &&
+                              t.status != 'SEARCHING') ...[
+                            const SizedBox(height: HaqegnaSpacing.lg),
+                            _StageBar(stage: _stage(t.status)!),
+                          ],
+                          if (t.status == 'SEARCHING') ...[
+                            const SizedBox(height: HaqegnaSpacing.md),
+                            const LinearProgressIndicator(),
+                            const SizedBox(height: HaqegnaSpacing.sm),
+                            Text(l10n.searchingBody),
+                          ],
+                          if (t.status == 'NO_DRIVER_FOUND') ...[
+                            const SizedBox(height: HaqegnaSpacing.sm),
+                            Text(l10n.noDriverBody),
+                          ],
+                          if (_updatedAt != null && !t.isFinished) ...[
+                            const SizedBox(height: HaqegnaSpacing.sm),
+                            Text(
+                              l10n.updatedAt(
+                                TimeOfDay.fromDateTime(_updatedAt!)
+                                    .format(context),
+                              ),
+                              style: text.bodySmall,
+                            ),
+                          ],
+                        ],
                       ),
-                      style: text.bodySmall,
                     ),
+                  ),
                   if (_error != null) ErrorMessage(_error),
                   if (t.driver != null && t.vehicle != null) ...[
-                    const SizedBox(height: HaqegnaSpacing.lg),
+                    const SizedBox(height: HaqegnaSpacing.sm),
                     Card(
                       child: Padding(
                         padding: const EdgeInsets.all(HaqegnaSpacing.lg),
-                        child: Column(
+                        child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              t.driver!.rating == null
-                                  ? t.driver!.firstName
-                                  : '${t.driver!.firstName} · ★ ${t.driver!.rating!.toStringAsFixed(1)}',
-                              style: text.titleMedium,
-                            ),
-                            Text(
-                              '${t.vehicle!.colour} ${t.vehicle!.make} ${t.vehicle!.model}',
-                            ),
-                            const SizedBox(height: HaqegnaSpacing.sm),
-                            Text(
-                              t.vehicle!.plate,
-                              key: const Key('plate'),
-                              style: text.headlineMedium,
-                            ),
-                            if (t.allowedActions.contains('CALL_DRIVER'))
-                              SelectableText(
-                                l10n.driverPhone(
-                                  displayEtPhone(t.driver!.phone),
+                            CircleAvatar(
+                              radius: 24,
+                              backgroundColor: HaqegnaColors.primaryContainer,
+                              child: Text(
+                                t.driver!.firstName.isEmpty
+                                    ? '?'
+                                    : t.driver!.firstName.characters.first,
+                                style: text.titleLarge?.copyWith(
+                                  color: HaqegnaColors.primary,
                                 ),
                               ),
+                            ),
+                            const SizedBox(width: HaqegnaSpacing.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    t.driver!.rating == null
+                                        ? t.driver!.firstName
+                                        : '${t.driver!.firstName} · ★ ${t.driver!.rating!.toStringAsFixed(1)}',
+                                    style: text.titleMedium,
+                                  ),
+                                  Text(
+                                    '${t.vehicle!.colour} ${t.vehicle!.make} ${t.vehicle!.model}',
+                                    style: text.bodySmall,
+                                  ),
+                                  const SizedBox(height: HaqegnaSpacing.sm),
+                                  DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: HaqegnaColors.accentContainer,
+                                      borderRadius: BorderRadius.circular(8),
+                                      border: Border.all(
+                                        color: HaqegnaColors.accent,
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 2,
+                                      ),
+                                      child: Text(
+                                        t.vehicle!.plate,
+                                        key: const Key('plate'),
+                                        style: text.titleLarge?.copyWith(
+                                          letterSpacing: 1,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  if (t.allowedActions.contains('CALL_DRIVER'))
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        top: HaqegnaSpacing.sm,
+                                      ),
+                                      child: SelectableText(
+                                        l10n.driverPhone(
+                                          displayEtPhone(t.driver!.phone),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
                           ],
                         ),
                       ),
                     ),
                   ],
                   if (t.deliveryCode != null) ...[
-                    const SizedBox(height: HaqegnaSpacing.lg),
+                    const SizedBox(height: HaqegnaSpacing.sm),
                     Card(
-                      color: HaqegnaColors.primaryContainer,
-                      child: ListTile(
-                        title: Text(l10n.deliveryCode),
-                        subtitle: Text(l10n.deliveryCodeNote),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
+                      color: HaqegnaColors.primaryDeep,
+                      child: Padding(
+                        padding: const EdgeInsets.all(HaqegnaSpacing.lg),
+                        child: Row(
                           children: [
-                            Text(
-                              t.deliveryCode!,
-                              key: const Key('delivery-code'),
-                              style: text.headlineMedium,
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.deliveryCode,
+                                    style: text.titleSmall?.copyWith(
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  Text(
+                                    t.deliveryCode!,
+                                    key: const Key('delivery-code'),
+                                    style: text.displaySmall?.copyWith(
+                                      color: HaqegnaColors.accent,
+                                      letterSpacing: 6,
+                                    ),
+                                  ),
+                                  Text(
+                                    l10n.deliveryCodeNote,
+                                    style: text.bodySmall?.copyWith(
+                                      color: Colors.white70,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                             IconButton(
                               tooltip: l10n.copy,
-                              icon: const Icon(Icons.copy),
+                              color: Colors.white,
+                              icon: const Icon(Icons.copy_rounded),
                               onPressed: () => Clipboard.setData(
                                 ClipboardData(text: t.deliveryCode!),
                               ),
@@ -197,35 +296,56 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                       ),
                     ),
                   ],
-                  const SizedBox(height: HaqegnaSpacing.lg),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.trip_origin),
-                    title: Text(t.pickup.addressText),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.place),
-                    title: Text(t.dropoff.addressText),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.local_shipping_outlined),
-                    title: Text(localName(lang, t.vehicleEn, t.vehicleAm)),
-                    subtitle: t.orderReference == null
-                        ? null
-                        : Text(l10n.orderReferenceValue(t.orderReference!)),
-                  ),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.payments_outlined),
-                    title: Text(
-                      formatEtb(t.finalTotalSantim ?? t.quotedTotalSantim),
-                    ),
-                    subtitle: Text(
-                      t.finalTotalSantim == null
-                          ? l10n.estimatedTotal
-                          : l10n.finalTotal,
+                  const SizedBox(height: HaqegnaSpacing.sm),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: HaqegnaSpacing.sm,
+                      ),
+                      child: Column(
+                        children: [
+                          ListTile(
+                            leading: const Icon(
+                              Icons.trip_origin_rounded,
+                              color: HaqegnaColors.primary,
+                            ),
+                            title: Text(t.pickup.addressText),
+                          ),
+                          ListTile(
+                            leading: const Icon(
+                              Icons.place_rounded,
+                              color: HaqegnaColors.accentText,
+                            ),
+                            title: Text(t.dropoff.addressText),
+                          ),
+                          const Divider(indent: 16, endIndent: 16),
+                          ListTile(
+                            leading: const Icon(Icons.local_shipping_outlined),
+                            title: Text(
+                              localName(lang, t.vehicleEn, t.vehicleAm),
+                            ),
+                            subtitle: t.orderReference == null
+                                ? null
+                                : Text(
+                                    l10n.orderReferenceValue(t.orderReference!),
+                                  ),
+                          ),
+                          ListTile(
+                            leading: const Icon(Icons.payments_outlined),
+                            title: Text(
+                              formatEtb(
+                                t.finalTotalSantim ?? t.quotedTotalSantim,
+                              ),
+                              style: text.titleMedium,
+                            ),
+                            subtitle: Text(
+                              t.finalTotalSantim == null
+                                  ? l10n.estimatedTotal
+                                  : l10n.finalTotal,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   if (t.canRate) _Rate(tripId: t.id, onDone: _load),
@@ -236,6 +356,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                       key: const Key('cancel-trip'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: HaqegnaColors.error,
+                        side: const BorderSide(color: HaqegnaColors.error),
                       ),
                       onPressed: _cancel,
                       child: Text(l10n.cancelTrip),
@@ -411,4 +532,54 @@ class _RateState extends ConsumerState<_Rate> {
       ),
     );
   }
+}
+
+/// Five stages of a delivery shown as a bar (presentation only).
+int? _stage(String status) => switch (status) {
+  'SEARCHING' => 0,
+  'DRIVER_ASSIGNED' || 'ARRIVED_AT_PICKUP' => 1,
+  'LOADING' => 2,
+  'IN_TRANSIT' || 'ARRIVED_AT_DROPOFF' => 3,
+  'DELIVERED' || 'COMPLETED' => 4,
+  _ => null,
+};
+
+IconData _statusIcon(String status) => switch (status) {
+  'SEARCHING' => Icons.search_rounded,
+  'DRIVER_ASSIGNED' || 'ARRIVED_AT_PICKUP' => Icons.two_wheeler_rounded,
+  'LOADING' => Icons.inventory_2_rounded,
+  'IN_TRANSIT' || 'ARRIVED_AT_DROPOFF' => Icons.local_shipping_rounded,
+  'DELIVERED' || 'COMPLETED' => Icons.check_circle_rounded,
+  'CANCELLED' || 'DELIVERY_FAILED' => Icons.cancel_rounded,
+  _ => Icons.info_outline_rounded,
+};
+
+class _StageBar extends StatelessWidget {
+  const _StageBar({required this.stage});
+
+  final int stage;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Row(
+      children: [
+        for (var i = 0; i < 5; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          Expanded(
+            child: Container(
+              height: 6,
+              decoration: BoxDecoration(
+                color: i < stage || stage == 4
+                    ? HaqegnaColors.primary
+                    : i == stage
+                    ? HaqegnaColors.accent
+                    : HaqegnaColors.border,
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
 }

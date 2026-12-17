@@ -27,7 +27,7 @@ export function CustomerStatusAction({ customerId, status }: { customerId: strin
     if (ok) setOpen(false);
   }
   return (
-    <form onSubmit={submit} className="space-y-2 rounded-md border border-border p-3">
+    <form onSubmit={submit} className="space-y-2 subcard">
       <label className="block text-sm">
         {t("reason")}
         <textarea className={`${input} mt-1 block w-full`} value={reason} onChange={(e) => setReason(e.target.value)} minLength={MIN_REASON} maxLength={500} required />

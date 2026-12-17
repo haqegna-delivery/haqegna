@@ -35,7 +35,7 @@ export default async function BatchPage({ params }: PageProps<"/finance/batches/
   return (
     <div className="max-w-6xl">
       <p className="mb-2 text-sm">
-        <Link href="/finance?tab=payouts" className="text-primary underline">
+        <Link href="/finance?tab=payouts" className="link">
           {t("back")}
         </Link>
       </p>
@@ -65,32 +65,32 @@ export default async function BatchPage({ params }: PageProps<"/finance/batches/
         {b.payouts.length === 0 ? (
           <p className="text-sm text-text-secondary">{t("none")}</p>
         ) : (
-          <table className="w-full border-collapse text-sm">
+          <div className="-mx-5 overflow-x-auto border-y border-border"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("driver")}</th>
-                <th className="p-2">{t("account")}</th>
-                <th className="p-2 text-right">{t("amount")}</th>
-                <th className="p-2">{t("status")}</th>
-                <th className="p-2">{t("result")}</th>
+              <tr>
+                <th >{t("driver")}</th>
+                <th >{t("account")}</th>
+                <th className="text-right">{t("amount")}</th>
+                <th >{t("status")}</th>
+                <th >{t("result")}</th>
               </tr>
             </thead>
             <tbody>
               {b.payouts.map((p) => (
-                <tr key={p.id} className="border-b border-border align-top">
-                  <td className="p-2">
-                    <Link href={`/drivers/${p.driver_id}`} className="text-primary underline">
+                <tr key={p.id} className="align-top">
+                  <td >
+                    <Link href={`/drivers/${p.driver_id}`} className="link">
                       {p.driver_name ?? p.driver_id.slice(0, 8)}
                     </Link>
                   </td>
-                  <td className="p-2">
+                  <td >
                     {p.method.method_type} {p.method.bank_code ?? ""} · {p.method.account_name} · ••••{p.method.account_last4}
                   </td>
-                  <td className="p-2 text-right">{formatMoney(p.amount.amount)}</td>
-                  <td className="p-2">
+                  <td className="text-right">{formatMoney(p.amount.amount)}</td>
+                  <td >
                     <StatusChip status={p.status} />
                   </td>
-                  <td className="p-2">
+                  <td >
                     {p.status === "PROCESSING" && canPay ? (
                       <PayoutResult payoutId={p.id} />
                     ) : (
@@ -100,7 +100,7 @@ export default async function BatchPage({ params }: PageProps<"/finance/batches/
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Panel>
     </div>

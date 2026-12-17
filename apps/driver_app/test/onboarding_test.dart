@@ -10,6 +10,8 @@ import 'package:haqegna_driver/onboarding/onboarding_api.dart';
 
 import 'onboarding_fake.dart';
 
+import 'shot.dart';
+
 final _config = AppConfig.parse(flavor: 'dev');
 
 class _Env {
@@ -135,6 +137,7 @@ void main() {
       // DS-06 selfie.
       await _tap(tester, find.byKey(const Key('step-selfie')));
       expect((await _button(tester, 'save-selfie')).onPressed, isNull);
+      await shot(tester, '10-selfie');
       await _tap(tester, find.byKey(const Key('take-selfie')));
       await _tap(tester, find.byKey(const Key('save-selfie')));
       expect(fake.selfie, isTrue);
@@ -145,6 +148,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('national_id-front')));
       await _tap(tester, find.byKey(const Key('save-identity')));
       expect(find.textContaining('Take this photo.'), findsOneWidget);
+      await shot(tester, '11-identity-missing-photo');
       expect(fake.docs, isEmpty);
       await _tap(tester, find.byKey(const Key('national_id-back')));
       await _tap(tester, find.byKey(const Key('save-identity')));
@@ -163,6 +167,7 @@ void main() {
       await _tap(tester, find.byKey(const Key('licence-expiry')));
       await _confirmDate(tester);
       await _tap(tester, find.byKey(const Key('save-licence')));
+      await shot(tester, '12-identity-licence');
       expect(fake.docs['DRIVING_LICENCE'], 'PENDING');
       final licence = fake.backend.bodies['/v1/driver/documents']!;
       expect(licence['licence_class'], '4');
@@ -183,6 +188,7 @@ void main() {
       await _enter(tester, 'height', '150');
       await _tap(tester, find.byKey(const Key('save-vehicle')));
       expect(find.text('At most 1000.'), findsOneWidget);
+      await shot(tester, '13-vehicle-error');
       expect(fake.vehicle, isNull);
       await _enter(tester, 'capacity', '900');
       await _tap(tester, find.byKey(const Key('save-vehicle')));
@@ -201,11 +207,13 @@ void main() {
         await _tap(tester, find.byKey(Key('photo-$angle')));
       }
       expect(fake.photos, OnboardingFake.pickupPhotos.toSet());
+      await shot(tester, '14-vehicle-files');
       await _back(tester);
 
       // DS-11 review and submit.
       await _tap(tester, find.byKey(const Key('review-submit')));
       expect((await _button(tester, 'submit-application')).onPressed, isNull);
+      await shot(tester, '15-review-submit');
       await _tap(tester, find.byKey(const Key('truthful-checkbox')));
       await _tap(tester, find.byKey(const Key('goods-checkbox')));
       await _tap(tester, find.byKey(const Key('submit-application')));
@@ -218,6 +226,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const Key('review-submit')), findsNothing);
+      await shot(tester, '16-pending-review');
       // Every upload went to storage before being attached.
       expect(fake.calls.where((c) => c == 'PUT storage').length, 1 + 4 + 3 + 5);
     },
@@ -228,6 +237,7 @@ void main() {
     await _tap(tester, find.byKey(const Key('step-identity')));
     await _tap(tester, find.byKey(const Key('national_id-front')));
     expect(find.text('Photo looks blurry'), findsOneWidget);
+    await shot(tester, '17-blurry-photo');
     await _tap(tester, find.byKey(const Key('retake')));
     expect(env.camera.taken, 2);
     expect(find.text('Photo looks blurry'), findsNothing);
@@ -251,6 +261,7 @@ void main() {
       find.text('The photo is blurry. — Retake in daylight.'),
       findsOneWidget,
     );
+    await shot(tester, '18-changes-requested');
   });
 
   testWidgets('a taken plate is explained (TC-DRV-005)', (tester) async {
@@ -293,6 +304,7 @@ void main() {
     expect(find.text('Support: +251911000000'), findsOneWidget);
     expect(find.byKey(const Key('step-selfie')), findsOneWidget);
     expect(find.byKey(const Key('review-submit')), findsNothing);
+    await shot(tester, '19-rejected');
   });
 
   test('sharpness separates sharp edges from flat images', () {

@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
-/* DOC-14 §3 colour tokens [PROPOSED] */
+/*
+ * Haqegna design tokens (docs/design/README.md; DOC-14 §3), shared with the public site and
+ * the apps. Measured contrast on white unless noted: primary 6.25:1 (white text on it),
+ * muted 6.05:1, field border 3.18:1 (WCAG 1.4.11), success/warning/error/info >= 5.4:1.
+ * Amber is a fill colour only; white text on it is 2.01:1 and is never used.
+ */
 :root {
-  --background: #ffffff;
+  --background: #f5f6f7;
   --foreground: #1a1a1a;
 }
 
@@ -11,15 +16,24 @@
   --color-foreground: var(--foreground);
   --color-primary: #0b6e4f;
   --color-primary-pressed: #095c42;
-  --color-primary-container: #e8f5ef;
+  --color-primary-deep: #073d2d;
+  --color-primary-container: #e8f5ee;
+  --color-on-primary: #ffffff;
   --color-accent: #f2a900;
+  --color-accent-text: #8a6100;
+  --color-accent-container: #fff4d6;
+  --color-ink: #1a1a1a;
   --color-text-secondary: #5f6368;
+  --color-surface-variant: #f5f6f7;
   --color-border: #dadce0;
+  --color-field: #8c9196;
   --color-success: #1b5e20;
   --color-warning: #b54708;
   --color-error: #c62828;
   --color-info: #0b5394;
   --font-sans: "Noto Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --shadow-raised: 0 1px 2px rgb(16 24 40 / 0.05), 0 4px 12px rgb(16 24 40 / 0.06);
 }
 
 body {
@@ -27,4 +41,106 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.5; /* Amharic needs >= 1.5 (DOC-14 §4) */
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-primary);
+  width: 1.125rem;
+  height: 1.125rem;
+  vertical-align: -0.2em;
+}
+
+/* Browsers give fieldsets min-width: min-content, which pushed wide pricing grids past the page. */
+fieldset {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* One visible focus style for every control (WCAG 2.4.7). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.on-dark :where(a, button):focus-visible {
+  outline-color: var(--color-accent);
+}
+
+@layer components {
+  /* Buttons: 40 px tall on desktop (WCAG 2.5.8 needs 24). */
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-white shadow-sm hover:bg-primary-pressed;
+  }
+  .btn-danger {
+    @apply bg-error text-white shadow-sm hover:bg-[#a51f1f];
+  }
+  .btn-plain {
+    @apply border border-field bg-white text-ink hover:border-primary hover:bg-primary-container hover:text-primary;
+  }
+  .btn-quiet {
+    @apply px-2 text-primary underline-offset-4 hover:underline;
+  }
+
+  /* Text fields and selects. */
+  .field {
+    @apply min-h-10 rounded-lg border border-field bg-white px-3 text-sm text-ink outline-none placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-2 aria-[invalid=true]:border-error;
+  }
+  textarea.field {
+    @apply py-2;
+  }
+
+  /* Cards and panels. */
+  .card {
+    @apply rounded-xl border border-border bg-white shadow-[var(--shadow-raised)];
+  }
+  .subcard {
+    @apply rounded-lg border border-border bg-white p-4;
+  }
+
+  /* Status filter tabs (links with aria-current). */
+  .tabs {
+    @apply mb-5 flex flex-wrap gap-1 rounded-xl border border-border bg-white p-1 shadow-[var(--shadow-raised)];
+  }
+  .tab {
+    @apply inline-flex min-h-9 items-center rounded-lg px-3 text-sm font-medium text-text-secondary hover:bg-surface-variant hover:text-ink aria-[current=page]:bg-primary aria-[current=page]:text-white aria-[current=page]:shadow-sm;
+  }
+
+  /* Data tables: horizontal scroll inside the card instead of the page (WCAG 1.4.10). */
+  .table-wrap {
+    @apply overflow-x-auto rounded-xl border border-border bg-white shadow-[var(--shadow-raised)];
+  }
+  .data-table {
+    @apply w-full border-collapse text-sm tabular-nums;
+  }
+  .data-table thead tr {
+    @apply border-b border-border bg-surface-variant text-left;
+  }
+  .data-table th {
+    @apply px-3 py-2.5 text-xs font-semibold tracking-wide whitespace-nowrap text-text-secondary uppercase;
+  }
+  .data-table td {
+    @apply px-3 py-3 align-middle;
+  }
+  .data-table tbody tr {
+    @apply border-b border-border last:border-b-0 hover:bg-primary-container/60;
+  }
+  .data-table td a {
+    @apply font-medium whitespace-nowrap;
+  }
+
+  /* Inline link in tables and facts. */
+  .link {
+    @apply font-medium text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary;
+  }
 }

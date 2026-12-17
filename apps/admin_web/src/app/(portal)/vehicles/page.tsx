@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
-import { Denied, Pagination, PageHeader, ProblemPanel, StatusChip, formatDate, offsetParam, param } from "@/components/admin/ui";
+import { Denied, EmptyState, PageHeader, Pagination, ProblemPanel, StatusChip, formatDate, offsetParam, param } from "@/components/admin/ui";
 import { adminGet } from "@/lib/server/admin-api";
 import { getAdmin } from "@/lib/server/session";
 import type { AdminVehicle, Page } from "@/lib/shared/admin-types";
@@ -40,7 +40,7 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/vehicle
       <form action="/vehicles" className="mb-4 flex flex-wrap items-end gap-3 text-sm" role="search">
         <label className="flex flex-col gap-1">
           {t("status")}
-          <select name="status" defaultValue={status ?? ""} className="rounded-md border border-border px-2 py-1.5">
+          <select name="status" defaultValue={status ?? ""} className="field">
             <option value="">{t("any")}</option>
             {STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -51,11 +51,11 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/vehicle
         </label>
         <label className="flex flex-col gap-1">
           {t("category")}
-          <input name="category" defaultValue={category ?? ""} maxLength={40} className="rounded-md border border-border px-2 py-1.5" />
+          <input name="category" defaultValue={category ?? ""} maxLength={40} className="field" />
         </label>
         <label className="flex flex-col gap-1">
           {t("plate")}
-          <input name="plate" defaultValue={plate ?? ""} maxLength={20} className="rounded-md border border-border px-2 py-1.5" />
+          <input name="plate" defaultValue={plate ?? ""} maxLength={20} className="field" />
         </label>
         <label className="flex flex-col gap-1">
           {t("expiringWithin")}
@@ -65,49 +65,49 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/vehicle
             min={0}
             max={365}
             defaultValue={expiring ?? ""}
-            className="w-28 rounded-md border border-border px-2 py-1.5"
+            className="field w-28"
           />
         </label>
-        <button type="submit" className="rounded-md border border-border px-3 py-1.5 hover:bg-primary-container">
+        <button type="submit" className="btn btn-plain">
           {t("filter")}
         </button>
       </form>
       {!result.ok ? (
         <ProblemPanel problem={result.problem} />
       ) : result.data.items.length === 0 ? (
-        <p className="text-text-secondary">{t("empty")}</p>
+        <EmptyState>{t("empty")}</EmptyState>
       ) : (
         <>
-          <table className="w-full border-collapse bg-white text-sm">
+          <div className="table-wrap"><table className="data-table">
             <thead>
-              <tr className="border-b border-border text-left">
-                <th className="p-2">{t("plate")}</th>
-                <th className="p-2">{t("vehicle")}</th>
-                <th className="p-2">{t("category")}</th>
-                <th className="p-2">{t("status")}</th>
-                <th className="p-2">{t("nextExpiry")}</th>
-                <th className="p-2">{t("driver")}</th>
+              <tr>
+                <th >{t("plate")}</th>
+                <th >{t("vehicle")}</th>
+                <th >{t("category")}</th>
+                <th >{t("status")}</th>
+                <th >{t("nextExpiry")}</th>
+                <th >{t("driver")}</th>
               </tr>
             </thead>
             <tbody>
               {result.data.items.map((v) => (
-                <tr key={v.id} className="border-b border-border hover:bg-primary-container">
-                  <td className="p-2">
-                    <Link href={`/vehicles/${v.id}`} className="font-mono text-primary underline">
+                <tr key={v.id}>
+                  <td >
+                    <Link href={`/vehicles/${v.id}`} className="link font-mono">
                       {v.plate_region} {v.plate_code} {v.plate_number}
                     </Link>
                   </td>
-                  <td className="p-2">
+                  <td >
                     {v.make} {v.model}
                   </td>
-                  <td className="p-2">{v.category_code}</td>
-                  <td className="p-2">
+                  <td >{v.category_code}</td>
+                  <td >
                     <StatusChip status={v.status} />
                   </td>
-                  <td className="p-2">{formatDate(v.next_expiry)}</td>
-                  <td className="p-2">
+                  <td >{formatDate(v.next_expiry)}</td>
+                  <td >
                     {admin.permissions.includes("drivers.view") ? (
-                      <Link href={`/drivers/${v.driver_id}`} className="text-primary underline">
+                      <Link href={`/drivers/${v.driver_id}`} className="link">
                         {t("openDriver")}
                       </Link>
                     ) : (
@@ -117,7 +117,7 @@ export default async function VehiclesPage({ searchParams }: PageProps<"/vehicle
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <Pagination
             basePath="/vehicles"
             query={{ status, category, plate, expiring: expiring === undefined ? undefined : String(expiring) }}

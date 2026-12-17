@@ -179,7 +179,7 @@ export function AssignTrip({ tripId, reassign }: { tripId: string; reassign: boo
     }
   }
   return (
-    <form onSubmit={submit} onChange={w.changed} className="space-y-3 rounded-md border border-border p-4">
+    <form onSubmit={submit} onChange={w.changed} className="space-y-3 subcard">
       <h3 className="font-medium">{reassign ? t("reassignTitle") : t("assignTitle")}</h3>
       <label className="block text-sm">
         {t("driverId")}

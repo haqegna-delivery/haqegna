@@ -45,7 +45,7 @@ export function MfaForm() {
     return (
       <Card title={t("title")}>
         <Alert>{t("restart")}</Alert>
-        <Link href="/login" className="text-primary underline">
+        <Link href="/login" className="link">
           {tc("back")}
         </Link>
       </Card>

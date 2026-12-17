@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
+import { Denied, EmptyState, PageHeader } from "@/components/admin/ui";
+import type { IconName } from "@/components/portal/icons";
 import { getAdmin } from "@/lib/server/session";
 import { sectionBySlug } from "@/lib/shared/navigation";
 
@@ -16,17 +18,12 @@ export default async function SectionPage({ params }: PageProps<"/[section]">) {
   if (!admin) redirect("/login?reason=expired");
   const t = await getTranslations();
   if (!admin.permissions.includes(section.permission)) {
-    return (
-      <div role="alert" className="max-w-xl">
-        <h1 className="mb-2 text-2xl font-semibold">{t("portal.denied")}</h1>
-        <p>{t("portal.deniedBody")}</p>
-      </div>
-    );
+    return <Denied />;
   }
   return (
-    <div className="max-w-xl">
-      <h1 className="mb-2 text-2xl font-semibold">{t(`nav.${section.key}`)}</h1>
-      <p className="text-text-secondary">{t("portal.notBuilt")}</p>
+    <div>
+      <PageHeader title={t(`nav.${section.key}`)} />
+      <EmptyState icon={section.key as IconName}>{t("portal.notBuilt")}</EmptyState>
     </div>
   );
 }

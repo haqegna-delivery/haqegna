@@ -20,8 +20,7 @@ export type FieldSpec =
 
 type Values = Record<string, unknown>;
 
-const input =
-  "rounded-md border border-border px-2 py-1.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-container";
+const input = "field";
 
 function same(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
@@ -144,7 +143,7 @@ export function PatchForm({
           setOpen(!open);
           setDone(false);
         }}
-        className="rounded-md border border-border px-3 py-1 text-sm hover:bg-primary-container"
+        className="btn btn-plain"
       >
         {open ? t("close") : t("edit")}
       </button>
@@ -154,7 +153,7 @@ export function PatchForm({
         </span>
       )}
       {open && (
-        <form onSubmit={submit} noValidate className="mt-3 grid gap-3 rounded-md border border-border bg-white p-4 md:grid-cols-2">
+        <form onSubmit={submit} noValidate className="mt-3 grid gap-3 subcard md:grid-cols-2">
           {warning && <p className="text-sm text-warning md:col-span-2">{warning}</p>}
           {fields.map((spec) => (
             <Field key={spec.name} spec={spec} original={original} />
@@ -173,7 +172,7 @@ export function PatchForm({
               type="submit"
               disabled={busy}
               aria-busy={busy}
-              className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-primary-pressed disabled:opacity-50"
+              className="btn btn-primary"
             >
               {t("save")}
             </button>
@@ -309,7 +308,7 @@ export function FitMatrixEditor({ matrix }: { matrix: FitMatrix }) {
   return (
     <form onSubmit={submit} noValidate>
       <div className="overflow-auto">
-        <table className="border-collapse bg-white text-xs">
+        <div className="overflow-x-auto rounded-lg border border-border"><table className="data-table text-xs">
           <caption className="sr-only">{t("fitCaption")}</caption>
           <thead>
             <tr>
@@ -345,7 +344,7 @@ export function FitMatrixEditor({ matrix }: { matrix: FitMatrix }) {
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p className="mt-2 text-sm text-text-secondary">{t("fillFactorLater")}</p>
       <label className="mt-4 flex max-w-xl flex-col gap-1 text-sm">
@@ -366,7 +365,7 @@ export function FitMatrixEditor({ matrix }: { matrix: FitMatrix }) {
         type="submit"
         disabled={busy}
         aria-busy={busy}
-        className="mt-3 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-primary-pressed disabled:opacity-50"
+        className="btn btn-primary mt-3"
       >
         {t("saveMatrix")}
       </button>
