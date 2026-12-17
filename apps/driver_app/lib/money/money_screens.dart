@@ -324,33 +324,67 @@ class WalletScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
             children: [
-              Text(
-                formatEtb(w.balance),
-                key: const Key('wallet-balance'),
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: owed ? HaqegnaColors.success : HaqegnaColors.error,
-                ),
-              ),
-              Text(owed ? l10n.walletOwedToYou : l10n.walletYouOwe),
-              if (w.state != 'OK')
-                Padding(
-                  padding: const EdgeInsets.only(top: HaqegnaSpacing.sm),
-                  child: ErrorMessage(
-                    w.state == 'BLOCKED'
-                        ? l10n.walletBlocked
-                        : l10n.walletWarning,
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(HaqegnaSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          IconBadge(
+                            Icons.account_balance_wallet_outlined,
+                            tone: owed
+                                ? HaqegnaColors.primary
+                                : HaqegnaColors.error,
+                          ),
+                          const SizedBox(width: HaqegnaSpacing.md),
+                          Expanded(
+                            child: Text(
+                              owed ? l10n.walletOwedToYou : l10n.walletYouOwe,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: HaqegnaSpacing.md),
+                      Text(
+                        formatEtb(w.balance),
+                        key: const Key('wallet-balance'),
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: owed
+                                  ? HaqegnaColors.success
+                                  : HaqegnaColors.error,
+                            ),
+                      ),
+                      if (w.state != 'OK')
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            top: HaqegnaSpacing.sm,
+                          ),
+                          child: ErrorMessage(
+                            w.state == 'BLOCKED'
+                                ? l10n.walletBlocked
+                                : l10n.walletWarning,
+                          ),
+                        ),
+                      const SizedBox(height: HaqegnaSpacing.sm),
+                      const Divider(height: 1),
+                      const SizedBox(height: HaqegnaSpacing.sm),
+                      _Row(l10n.warningLimit, formatEtb(w.warningLimit)),
+                      _Row(l10n.blockingLimit, formatEtb(w.blockingLimit)),
+                    ],
                   ),
                 ),
-              const SizedBox(height: HaqegnaSpacing.sm),
-              _Row(l10n.warningLimit, formatEtb(w.warningLimit)),
-              _Row(l10n.blockingLimit, formatEtb(w.blockingLimit)),
+              ),
               const SizedBox(height: HaqegnaSpacing.md),
               OutlinedButton(
                 key: const Key('top-up'),
                 onPressed: null,
                 child: Text(l10n.topUpUnavailable),
               ),
-              const Divider(),
+              const SizedBox(height: HaqegnaSpacing.lg),
               Text(
                 l10n.statement,
                 style: Theme.of(context).textTheme.titleSmall,

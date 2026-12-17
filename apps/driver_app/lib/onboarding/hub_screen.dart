@@ -147,7 +147,10 @@ class _HubState extends ConsumerState<OnboardingHubScreen> {
     final checklist = _checklist;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.appTitle),
+        title: Semantics(
+          label: l10n.appTitle,
+          child: const ExcludeSemantics(child: HaqegnaBrand(size: 32)),
+        ),
         actions: [
           IconButton(
             tooltip: AuthLocalizations.of(context).logout,
