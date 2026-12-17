@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:haqegna_auth/haqegna_auth.dart';
 import 'package:haqegna_core/haqegna_core.dart';
+import 'package:haqegna_ui/haqegna_ui.dart';
 
 import '../l10n/app_localizations.dart';
 
@@ -151,4 +152,36 @@ String statusLabel(AppLocalizations l10n, String status) => switch (status) {
   'RETURNING' => l10n.statusReturning,
   'RETURNED' => l10n.statusReturned,
   _ => status,
+};
+
+/// Icon for a service type code; a generic box for codes added later.
+IconData serviceIcon(String code) => switch (code) {
+  'EXPRESS' => Icons.bolt_rounded,
+  'FURNITURE' => Icons.chair_rounded,
+  'APPLIANCE' => Icons.kitchen_rounded,
+  'BUSINESS' => Icons.storefront_rounded,
+  'HOUSEHOLD_ITEMS' || 'MOVING' => Icons.home_rounded,
+  'DOCUMENTS' => Icons.description_rounded,
+  'MARKET' => Icons.shopping_basket_rounded,
+  'CONSTRUCTION' => Icons.construction_rounded,
+  _ => Icons.inventory_2_rounded,
+};
+
+/// Tone of a trip status pill.
+StatusTone tripTone(String status) => switch (status) {
+  'DELIVERED' || 'COMPLETED' => StatusTone.success,
+  'CANCELLED' || 'DELIVERY_FAILED' => StatusTone.error,
+  'NO_DRIVER_FOUND' || 'RETURNING' || 'RETURNED' => StatusTone.warning,
+  _ => StatusTone.progress,
+};
+
+/// Icon for a vehicle category code.
+IconData vehicleIcon(String code) => switch (code) {
+  'MOTORCYCLE' => Icons.two_wheeler_rounded,
+  'SEDAN' => Icons.directions_car_rounded,
+  'SUV_WAGON' => Icons.airport_shuttle_rounded,
+  'CARGO_THREE_WHEELER' => Icons.electric_rickshaw_rounded,
+  'PICKUP' => Icons.local_shipping_rounded,
+  'TRUCK_SMALL' || 'TRUCK_MEDIUM' => Icons.fire_truck_rounded,
+  _ => Icons.local_shipping_rounded,
 };

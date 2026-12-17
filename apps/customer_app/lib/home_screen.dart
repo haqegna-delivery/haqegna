@@ -63,27 +63,6 @@ Future<void> openTrip(BuildContext context, String id) =>
     Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => TripScreen(tripId: id)));
 
-/// Icon for a service type code; a generic box for codes added later.
-IconData serviceIcon(String code) => switch (code) {
-  'EXPRESS' => Icons.bolt_rounded,
-  'FURNITURE' => Icons.chair_rounded,
-  'APPLIANCE' => Icons.kitchen_rounded,
-  'BUSINESS' => Icons.storefront_rounded,
-  'HOUSEHOLD_ITEMS' || 'MOVING' => Icons.home_rounded,
-  'DOCUMENTS' => Icons.description_rounded,
-  'MARKET' => Icons.shopping_basket_rounded,
-  'CONSTRUCTION' => Icons.construction_rounded,
-  _ => Icons.inventory_2_rounded,
-};
-
-/// Tone of a trip status pill.
-StatusTone tripTone(String status) => switch (status) {
-  'DELIVERED' || 'COMPLETED' => StatusTone.success,
-  'CANCELLED' || 'DELIVERY_FAILED' => StatusTone.error,
-  'NO_DRIVER_FOUND' || 'RETURNING' || 'RETURNED' => StatusTone.warning,
-  _ => StatusTone.progress,
-};
-
 class _Book extends ConsumerWidget {
   const _Book();
 
@@ -269,10 +248,13 @@ class _Trips extends ConsumerWidget {
                           children: [
                             Row(
                               children: [
-                                StatusPill(
-                                  label: statusLabel(l10n, t.status),
-                                  tone: tripTone(t.status),
+                                Flexible(
+                                  child: StatusPill(
+                                    label: statusLabel(l10n, t.status),
+                                    tone: tripTone(t.status),
+                                  ),
                                 ),
+                                const SizedBox(width: HaqegnaSpacing.sm),
                                 const Spacer(),
                                 Text(
                                   formatEtb(t.totalSantim),

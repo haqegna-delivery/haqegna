@@ -123,21 +123,53 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
           if (q != null && q.placeholderPrices)
             Container(
               padding: const EdgeInsets.all(HaqegnaSpacing.md),
-              color: HaqegnaColors.surfaceVariant,
-              child: Text(
-                l10n.placeholderPrices,
-                style: const TextStyle(color: HaqegnaColors.warning),
+              decoration: BoxDecoration(
+                color: HaqegnaColors.accentContainer,
+                borderRadius: BorderRadius.circular(HaqegnaRadius.control),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.info_outline_rounded,
+                    color: HaqegnaColors.warning,
+                  ),
+                  const SizedBox(width: HaqegnaSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      l10n.placeholderPrices,
+                      style: const TextStyle(
+                        color: HaqegnaColors.warning,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           if (q != null)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.sm),
-              child: Text(
-                q.estimatedDistance
-                    ? l10n.distanceEstimated(
-                        (q.distanceM / 1000).toStringAsFixed(1),
-                      )
-                    : l10n.distance((q.distanceM / 1000).toStringAsFixed(1)),
+              padding: const EdgeInsets.symmetric(vertical: HaqegnaSpacing.md),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.route_rounded,
+                    size: 20,
+                    color: HaqegnaColors.primary,
+                  ),
+                  const SizedBox(width: HaqegnaSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      q.estimatedDistance
+                          ? l10n.distanceEstimated(
+                              (q.distanceM / 1000).toStringAsFixed(1),
+                            )
+                          : l10n.distance(
+                              (q.distanceM / 1000).toStringAsFixed(1),
+                            ),
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
               ),
             ),
           if (_error != null) ErrorRetry(message: _error!, onRetry: _quote),
@@ -154,10 +186,26 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
                 children: [
                   for (final o in q.options)
                     Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(HaqegnaRadius.card),
+                        side: BorderSide(
+                          color: o.categoryCode == _selected
+                              ? HaqegnaColors.primary
+                              : HaqegnaColors.border,
+                          width: o.categoryCode == _selected ? 2 : 1,
+                        ),
+                      ),
+                      color: o.suitable ? null : HaqegnaColors.surfaceVariant,
                       child: RadioListTile<String>(
                         key: Key('vehicle-${o.categoryCode}'),
                         value: o.categoryCode,
                         enabled: o.suitable && !_loading,
+                        secondary: IconBadge(
+                          vehicleIcon(o.categoryCode),
+                          tone: o.suitable
+                              ? HaqegnaColors.primary
+                              : HaqegnaColors.textSecondary,
+                        ),
                         title: Row(
                           children: [
                             Expanded(child: Text(o.name(lang))),
@@ -169,6 +217,11 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
                           ],
                         ),
                         subtitle: Text(
+                          style: o.suitable
+                              ? Theme.of(context).textTheme.titleSmall?.copyWith(
+                                  color: HaqegnaColors.primary,
+                                )
+                              : Theme.of(context).textTheme.bodySmall,
                           o.suitable
                               ? [
                                   if (o.totalSantim != null)
@@ -199,7 +252,15 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
                   ),
               ],
             ),
-          const Divider(height: HaqegnaSpacing.xl),
+          const SizedBox(height: HaqegnaSpacing.sm),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HaqegnaSpacing.lg,
+                vertical: HaqegnaSpacing.xs,
+              ),
+              child: Column(
+                children: [
           if (d.service.offersHelpers)
             CountStepper(
               label: l10n.helpers,
@@ -223,6 +284,10 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
             min: 0,
             max: 50,
             onChanged: (v) => _changed(() => d.floorsDropoff = v),
+          ),
+                ],
+              ),
+            ),
           ),
           const SizedBox(height: HaqegnaSpacing.lg),
           PrimaryButton(

@@ -62,7 +62,7 @@ jobs:
       - name: Commit results
         run: |
           mkdir -p docs/design/ci
-          mv analyze.log tests.log screenshots.log docs/design/ci/ 2>/dev/null || true
+          for f in analyze tests screenshots; do [ -f $f.log ] && mv $f.log docs/design/ci/$f.txt; done
           echo "analyze=${{ steps.analyze.outcome }} tests=${{ steps.tests.outcome }}" > docs/design/ci/status.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

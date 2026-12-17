@@ -50,7 +50,6 @@ class AuthScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: title == null ? null : Text(title!),
         automaticallyImplyLeading: false,
         leading: onBack == null ? null : BackButton(onPressed: onBack),
       ),
@@ -70,6 +69,16 @@ class AuthScaffold extends StatelessWidget {
                 child: HaqegnaBrand(size: 44),
               ),
               const SizedBox(height: HaqegnaSpacing.xl),
+              if (title != null) ...[
+                Semantics(
+                  header: true,
+                  child: Text(
+                    title!,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ),
+                const SizedBox(height: HaqegnaSpacing.lg),
+              ],
               ...children,
             ],
           ),
