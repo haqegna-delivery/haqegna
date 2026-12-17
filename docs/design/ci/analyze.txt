@@ -1,7 +1,7 @@
 Analyzing haqegna_ui...                                         
-No issues found! (ran in 9.2s)
+No issues found! (ran in 6.4s)
 Analyzing haqegna_auth...                                       
-No issues found! (ran in 12.2s)
+No issues found! (ran in 8.5s)
 Resolving dependencies...
 Downloading packages...
   cross_file 0.3.5+5 (0.4.0 available)
@@ -30,7 +30,7 @@ Got dependencies!
 22 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
 Analyzing customer_app...                                       
-No issues found! (ran in 12.9s)
+No issues found! (ran in 8.4s)
 Resolving dependencies...
 Downloading packages...
   cross_file 0.3.5+5 (0.4.0 available)
@@ -60,10 +60,6 @@ Got dependencies!
 Try `flutter pub outdated` for more information.
 Analyzing driver_app...                                         
 
-  error • The await expression can only be used in an async function. Try marking the function body with either 'async' or 'async*' • test/app_test.dart:102:3 • await_in_wrong_context
-  error • Undefined name 'tester'. Try correcting the name to one that is defined, or defining the name • test/app_test.dart:102:14 • undefined_identifier
-  error • The await expression can only be used in an async function. Try marking the function body with either 'async' or 'async*' • test/onboarding_test.dart:308:3 • await_in_wrong_context
-  error • Undefined name 'tester'. Try correcting the name to one that is defined, or defining the name • test/onboarding_test.dart:308:14 • undefined_identifier
    info • Angle brackets will be interpreted as HTML. Try using backticks around the content with angle brackets, or try replacing `<` with `&lt;` and `>` with `&gt;` • test/shot.dart:43:50 • unintended_html_in_doc_comment
 
-5 issues found. (ran in 13.5s)
+1 issue found. (ran in 8.7s)

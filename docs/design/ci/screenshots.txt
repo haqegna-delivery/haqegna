@@ -14,12 +14,12 @@ To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to 
 ✅ trips and profile
 
 Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but last): [
-  Scrollable-[GlobalKey#40711](axisDirection: right, physics: null, restorationId: "editable", dependencies: [InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#4db6d]], state: ScrollableState#b64cf(position: ScrollPositionWithSingleContext#2453b(offset: 0.0, range: 0.0..0.0, viewport: 256.0, ScrollableState, ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#45642, ScrollDirection.idle), effective physics: ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+  Scrollable-[GlobalKey#db0af](axisDirection: right, physics: null, restorationId: "editable", dependencies: [InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#3e6de]], state: ScrollableState#1d6ce(position: ScrollPositionWithSingleContext#7e793(offset: 0.0, range: 0.0..0.0, viewport: 256.0, ScrollableState, ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#1f5af, ScrollDirection.idle), effective physics: ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
 ]" derived an Offset (Offset(180.0, 1024.0)) that would not hit test on the specified widget.
 Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
 Indeed, Offset(180.0, 1024.0) is outside the bounds of the root of the render tree, Size(360.0, 780.0).
-The finder corresponds to this RenderBox: RenderPointerListener#a6ce1 relayoutBoundary=up24
-The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#9c5a2(_ReusableRenderView#41573), HitTestEntry<HitTestTarget>#ff9c4(<AutomatedTestWidgetsFlutterBinding>))
+The finder corresponds to this RenderBox: RenderPointerListener#9f42b relayoutBoundary=up24
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#0cc9f(_ReusableRenderView#a7a38), HitTestEntry<HitTestTarget>#5b8c6(<AutomatedTestWidgetsFlutterBinding>))
 #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
 #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
 #2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
@@ -38,43 +38,43 @@ To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to 
 ::endgroup::
 
 🎉 5 tests passed.
-  material_ui 1.12.0 (1.14.0 available)
-  permission_handler_windows 0.2.7 (0.2.8 available)
-  test_api 0.7.14 (0.7.16 available)
   uuid 4.6.0 (4.7.0 available)
   vector_math 2.4.3 (2.4.4 available)
 Got dependencies!
 22 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
 
-test/app_test.dart:102:14: Error: Undefined name 'tester'.
-  await shot(tester, '04-onboarding-hub');
-             ^^^^^^
-test/app_test.dart:102:3: Error: 'await' can only be used in 'async' or 'async*' methods.
-  await shot(tester, '04-onboarding-hub');
-  ^^^^^
-test/onboarding_test.dart:308:14: Error: Undefined name 'tester'.
-  await shot(tester, '19-rejected');
-             ^^^^^^
-test/onboarding_test.dart:308:3: Error: 'await' can only be used in 'async' or 'async*' methods.
-  await shot(tester, '19-rejected');
-  ^^^^^
-::group::❌ loading /home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart (failed)
-Failed to load "/home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart":
-Compilation failed for testPath=/home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart: test/app_test.dart:102:14: Error: Undefined name 'tester'.
-  await shot(tester, '04-onboarding-hub');
-             ^^^^^^
-test/app_test.dart:102:3: Error: 'await' can only be used in 'async' or 'async*' methods.
-  await shot(tester, '04-onboarding-hub');
-  ^^^^^
-test/onboarding_test.dart:308:14: Error: Undefined name 'tester'.
-  await shot(tester, '19-rejected');
-             ^^^^^^
-test/onboarding_test.dart:308:3: Error: 'await' can only be used in 'async' or 'async*' methods.
-  await shot(tester, '19-rejected');
-  ^^^^^
-.
-
+::group::✅ Passing tests
+✅ driver signs in and registers personal details (DS-03/04/06)
+✅ Amharic strings
+✅ registered driver opens the onboarding checklist
+✅ driver completes onboarding and submits (DS-05…09, DS-11, DS-12)
+✅ blurry photos can be retaken (DS-07)
+✅ changes requested shows the reasons (DS-12)
+✅ a taken plate is explained (TC-DRV-005)
+✅ rejected application shows the reason and support
+✅ sharpness separates sharp edges from flat images
+✅ cash job: online, offer, geofence, pickup photos, code, cash, rating
+✅ decline with a reason; no-show needs two logged calls
+✅ a different cash amount needs a note and goes to support
+✅ location permission off: cannot go online
+✅ no GPS fix yet: online anyway, and the problem is shown
+✅ steps taken without network are kept, in order, and sent once
+✅ saved steps survive the app being closed
+✅ reopened with no network: the open job and saved steps are there
+✅ log out asks first; staying keeps the session
+✅ log out warns about an open job and unsent steps
+✅ log out: a refused step is not counted as waiting
+✅ reopened on a job: online again and sharing location
+✅ reopened on a job with location refused: shown, then recovers
+✅ a saved step the server refuses is shown with support
+✅ location: consent first, then shared on and off a job
+✅ 30 minutes without moving: asked, then offline
+✅ location service starts before the server call; refused, it restarts when the app is back in front
+✅ earnings by period with the per-trip breakdown
+✅ wallet: owed balance, blocked state, statement, no top-up
+✅ payouts: add a method with a code, cooling, then request once
+✅ performance and job history
 ::endgroup::
 
-::error::0 tests passed, 1 failed.
+🎉 30 tests passed.
