@@ -40,7 +40,7 @@ Future<void> loadShotFonts() async {
   }
 }
 
-/// Saves the current screen as test/screenshots/<name>.png (SCREENSHOTS=1).
+/// Saves the current screen as `test/screenshots/<name>.png` (SCREENSHOTS=1).
 Future<void> shot(WidgetTester tester, String name) async {
   if (!screenshotsOn) return;
   await tester.pump(const Duration(milliseconds: 400));

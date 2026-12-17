@@ -580,6 +580,11 @@ class _JobScreenState extends ConsumerState<JobScreen> {
                 subtitle: Text(toPickup ? j.customerPhone : j.receiverPhone),
                 trailing: IconButton.filled(
                   key: const Key('call'),
+                  style: IconButton.styleFrom(
+                    backgroundColor: HaqegnaColors.primary,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(48, 48),
+                  ),
                   tooltip: l10n.callTooltip,
                   icon: const Icon(Icons.call),
                   onPressed: () =>
@@ -790,8 +795,13 @@ class _ProofSheetState extends ConsumerState<ProofSheet> {
     return SafeArea(
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.all(HaqegnaSpacing.screenMargin),
-        children: [
+        padding: const EdgeInsets.fromLTRB(
+          HaqegnaSpacing.screenMargin,
+          HaqegnaSpacing.sm,
+          HaqegnaSpacing.screenMargin,
+          HaqegnaSpacing.screenMargin,
+        ),
+        children: _spaced([
           Text(widget.title, style: Theme.of(context).textTheme.titleLarge),
           if (widget.warning != null) Text(widget.warning!),
           if (widget.reasons != null)
@@ -859,7 +869,7 @@ class _ProofSheetState extends ConsumerState<ProofSheet> {
             busy: _busy,
             onPressed: _ready ? _submit : null,
           ),
-        ],
+        ]),
       ),
     );
   }
@@ -910,10 +920,10 @@ class _CashCardState extends State<CashCard> {
     return Card(
       color: HaqegnaColors.primaryContainer,
       child: Padding(
-        padding: const EdgeInsets.all(HaqegnaSpacing.md),
+        padding: const EdgeInsets.all(HaqegnaSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: _spaced([
             Text(
               l10n.collectCash(formatEtb(widget.expectedSantim)),
               style: Theme.of(context).textTheme.titleMedium,
@@ -961,7 +971,7 @@ class _CashCardState extends State<CashCard> {
                     }
                   : null,
             ),
-          ],
+          ]),
         ),
       ),
     );
@@ -1165,3 +1175,11 @@ class _StageBar extends StatelessWidget {
     ],
   );
 }
+
+/// Children of a form, [HaqegnaSpacing.md] apart.
+List<Widget> _spaced(List<Widget> children) => [
+  for (var i = 0; i < children.length; i++) ...[
+    if (i > 0) const SizedBox(height: HaqegnaSpacing.md),
+    children[i],
+  ],
+];
