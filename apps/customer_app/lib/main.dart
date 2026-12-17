@@ -75,7 +75,6 @@ class _CustomerAppState extends State<CustomerApp> {
         builder: (context, _) {
           final chosen = widget.controller.language;
           return MaterialApp.router(
-            debugShowCheckedModeBanner: false,
             onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
             theme: HaqegnaTheme.light(),
             locale: widget.locale ?? (chosen == null ? null : Locale(chosen)),

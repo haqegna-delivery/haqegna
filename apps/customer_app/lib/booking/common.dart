@@ -36,15 +36,26 @@ class ErrorRetry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.all(HaqegnaSpacing.xl),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(message, textAlign: TextAlign.center),
-        const SizedBox(height: 12),
-        OutlinedButton(
+        const Icon(
+          Icons.cloud_off_rounded,
+          size: 40,
+          color: HaqegnaColors.textSecondary,
+        ),
+        const SizedBox(height: HaqegnaSpacing.md),
+        Text(
+          message,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyLarge,
+        ),
+        const SizedBox(height: HaqegnaSpacing.lg),
+        OutlinedButton.icon(
           onPressed: onRetry,
-          child: Text(AppLocalizations.of(context).retry),
+          icon: const Icon(Icons.refresh_rounded),
+          label: Text(AppLocalizations.of(context).retry),
         ),
       ],
     ),
