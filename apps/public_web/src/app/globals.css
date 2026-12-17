@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
-/* DOC-14 §3 colour tokens [PROPOSED] */
+/*
+ * Haqegna design tokens (design decisions doc, 2026-12; DOC-14 §3). The same values live in
+ * packages/haqegna_ui for the apps. Contrast ratios are measured against white unless noted:
+ * primary 6.25:1 (white text on it), muted 6.05:1, field border 3.18:1 (WCAG 1.4.11),
+ * amber is a fill colour only (white on amber is 2.01:1); amber-text 5.54:1.
+ */
 :root {
   --background: #ffffff;
   --foreground: #1a1a1a;
@@ -11,15 +16,43 @@
   --color-foreground: var(--foreground);
   --color-primary: #0b6e4f;
   --color-primary-pressed: #095c42;
-  --color-primary-container: #e8f5ef;
+  --color-primary-deep: #073d2d;
+  --color-primary-container: #e8f5ee;
   --color-accent: #f2a900;
+  --color-accent-text: #8a6100;
+  --color-accent-container: #fff4d6;
+  --color-ink: #1a1a1a;
   --color-text-secondary: #5f6368;
+  --color-surface-variant: #f5f6f7;
   --color-border: #dadce0;
+  --color-field: #8c9196;
   --color-success: #1b5e20;
   --color-warning: #b54708;
   --color-error: #c62828;
   --color-info: #0b5394;
   --font-sans: "Noto Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --radius-card: 12px;
+  --radius-hero: 16px;
+  --shadow-raised: 0 1px 2px rgb(16 24 40 / 0.06), 0 8px 24px rgb(16 24 40 / 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchored sections stop below the sticky header. */
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
@@ -27,4 +60,15 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.5; /* Amharic needs >= 1.5 (DOC-14 §4) */
+  font-variant-numeric: tabular-nums;
+}
+
+/* One visible focus style for every control (WCAG 2.4.7). */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.on-dark :where(a, button, input):focus-visible {
+  outline-color: var(--color-accent);
 }
