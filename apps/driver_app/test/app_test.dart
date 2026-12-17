@@ -6,6 +6,8 @@ import 'package:haqegna_driver/main.dart';
 
 import 'onboarding_fake.dart';
 
+import 'shot.dart';
+
 final _config = AppConfig.parse(flavor: 'dev');
 
 Future<FakeBackend> _launch(
@@ -57,10 +59,12 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2400);
     addTearDown(tester.view.resetPhysicalSize);
     final fake = await _launch(tester);
+    await shot(tester, '01-phone');
     await tester.enterText(find.byKey(const Key('phone-field')), '0911234567');
     await _settle(tester);
     await _tap(tester, find.widgetWithText(FilledButton, 'Continue'));
     expect(fake.bodies['/v1/auth/otp/request']!['app'], 'DRIVER');
+    await shot(tester, '02-code');
     await tester.enterText(find.byKey(const Key('code-field')), '123456');
     await _settle(tester);
 
@@ -70,6 +74,7 @@ void main() {
     expect(find.text('Choose your date of birth.'), findsOneWidget);
     expect(find.text('Enter an Ethiopian mobile number.'), findsOneWidget);
     expect(fake.bodies.containsKey('/v1/driver/profile'), isFalse);
+    await shot(tester, '03-personal-details-errors');
 
     await tester.enterText(find.byKey(const Key('name-field')), 'ሰላም ተስፋዬ');
     await tester.enterText(
@@ -94,6 +99,7 @@ void main() {
     // DS-05: the onboarding checklist is the next step.
     expect(find.byKey(const Key('status-REGISTERED')), findsOneWidget);
   });
+    await shot(tester, '04-onboarding-hub');
 
   testWidgets('Amharic strings', (tester) async {
     await _launch(tester, locale: const Locale('am'));

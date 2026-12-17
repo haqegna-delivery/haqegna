@@ -7,6 +7,8 @@ import 'package:haqegna_driver/main.dart';
 import 'money_fake.dart';
 import 'onboarding_fake.dart';
 
+import 'shot.dart';
+
 final _config = AppConfig.parse(flavor: 'dev');
 
 /// An approved driver on the welcome screen with its account menu.
@@ -74,7 +76,9 @@ bool _enabled(WidgetTester tester, String key) =>
 void main() {
   testWidgets('earnings by period with the per-trip breakdown', (tester) async {
     final money = await _launch(tester);
+    await shot(tester, '40-profile-menu');
     await _tap(tester, find.byKey(const Key('menu-earnings')));
+    await shot(tester, '41-earnings-today');
     expect(find.text('807.50 ETB'), findsWidgets);
     expect(money.earningsQueries.single['period'], 'today');
     await _tap(tester, find.text('This week'));
@@ -83,9 +87,11 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('earnings-net'))).data,
       '1,190.00 ETB',
     );
+    await shot(tester, '42-earnings-week');
     await _tap(tester, find.text('TL-24-000123'));
     expect(find.text('− 142.50 ETB'), findsWidgets);
     expect(find.textContaining('Cash trip'), findsOneWidget);
+    await shot(tester, '43-earnings-trip');
   });
 
   testWidgets('wallet: owed balance, blocked state, statement, no top-up', (
@@ -107,6 +113,7 @@ void main() {
       isNull,
     );
     expect(find.text('Commission TL-24-000123'), findsOneWidget);
+    await shot(tester, '44-wallet-blocked');
   });
 
   testWidgets('payouts: add a method with a code, cooling, then request once', (
@@ -116,6 +123,7 @@ void main() {
     await _tap(tester, find.byKey(const Key('menu-payouts')));
     expect(find.text('Add a payout method first.'), findsOneWidget);
     expect(_enabled(tester, 'request-payout'), isFalse);
+    await shot(tester, '45-payouts-empty');
 
     await _tap(tester, find.byKey(const Key('add-method')));
     await _enter(tester, 'account-name', 'Selam Tesfaye');
@@ -125,6 +133,7 @@ void main() {
     await _enter(tester, 'method-code', '000000');
     await _tap(tester, find.byKey(const Key('save-method')));
     expect(find.text('The code is not correct.'), findsOneWidget);
+    await shot(tester, '46-add-method-error');
     await _enter(tester, 'method-code', '123456');
     await _tap(tester, find.byKey(const Key('save-method')));
 
@@ -133,6 +142,7 @@ void main() {
     expect(find.textContaining('••4567'), findsOneWidget);
     expect(find.textContaining('Usable from'), findsOneWidget);
     expect(find.textContaining('24 hours after it was added'), findsOneWidget);
+    await shot(tester, '47-payouts-cooling');
 
     // A day later the payout can be requested, once.
     money.methods.single['usable_from'] = DateTime.now()
@@ -148,6 +158,7 @@ void main() {
     expect(money.payoutKeys, hasLength(1));
     expect(find.text('1,200.00 ETB · Requested'), findsOneWidget);
     expect(find.text('You can request one payout a day.'), findsOneWidget);
+    await shot(tester, '48-payout-requested');
   });
 
   testWidgets('performance and job history', (tester) async {
@@ -156,10 +167,12 @@ void main() {
     expect(find.text('★ 4.55'), findsOneWidget);
     expect(find.text('90%'), findsOneWidget);
     expect(find.textContaining('You cancel many jobs'), findsOneWidget);
+    await shot(tester, '49-performance');
     await tester.pageBack();
     await _settle(tester);
     await _tap(tester, find.byKey(const Key('menu-jobs')));
     expect(find.text('Merkato → Saris'), findsOneWidget);
     expect(find.text('807.50 ETB'), findsOneWidget);
+    await shot(tester, '50-job-history');
   });
 }
