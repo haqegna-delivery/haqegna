@@ -14,12 +14,12 @@ To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to 
 ✅ trips and profile
 
 Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but last): [
-  Scrollable-[GlobalKey#f278c](axisDirection: right, physics: null, restorationId: "editable", dependencies: [InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#6c601]], state: ScrollableState#e5eb2(position: ScrollPositionWithSingleContext#124e4(offset: 0.0, range: 0.0..0.0, viewport: 256.0, ScrollableState, ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#f8d18, ScrollDirection.idle), effective physics: ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
+  Scrollable-[GlobalKey#40711](axisDirection: right, physics: null, restorationId: "editable", dependencies: [InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#4db6d]], state: ScrollableState#b64cf(position: ScrollPositionWithSingleContext#2453b(offset: 0.0, range: 0.0..0.0, viewport: 256.0, ScrollableState, ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#45642, ScrollDirection.idle), effective physics: ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
 ]" derived an Offset (Offset(180.0, 1024.0)) that would not hit test on the specified widget.
 Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
 Indeed, Offset(180.0, 1024.0) is outside the bounds of the root of the render tree, Size(360.0, 780.0).
-The finder corresponds to this RenderBox: RenderPointerListener#75a8b relayoutBoundary=up24
-The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#4a911(_ReusableRenderView#fbc9e), HitTestEntry<HitTestTarget>#ca174(<AutomatedTestWidgetsFlutterBinding>))
+The finder corresponds to this RenderBox: RenderPointerListener#a6ce1 relayoutBoundary=up24
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#9c5a2(_ReusableRenderView#41573), HitTestEntry<HitTestTarget>#ff9c4(<AutomatedTestWidgetsFlutterBinding>))
 #0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
 #1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
 #2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
@@ -38,3 +38,43 @@ To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to 
 ::endgroup::
 
 🎉 5 tests passed.
+  material_ui 1.12.0 (1.14.0 available)
+  permission_handler_windows 0.2.7 (0.2.8 available)
+  test_api 0.7.14 (0.7.16 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+22 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+test/app_test.dart:102:14: Error: Undefined name 'tester'.
+  await shot(tester, '04-onboarding-hub');
+             ^^^^^^
+test/app_test.dart:102:3: Error: 'await' can only be used in 'async' or 'async*' methods.
+  await shot(tester, '04-onboarding-hub');
+  ^^^^^
+test/onboarding_test.dart:308:14: Error: Undefined name 'tester'.
+  await shot(tester, '19-rejected');
+             ^^^^^^
+test/onboarding_test.dart:308:3: Error: 'await' can only be used in 'async' or 'async*' methods.
+  await shot(tester, '19-rejected');
+  ^^^^^
+::group::❌ loading /home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart (failed)
+Failed to load "/home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart":
+Compilation failed for testPath=/home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart: test/app_test.dart:102:14: Error: Undefined name 'tester'.
+  await shot(tester, '04-onboarding-hub');
+             ^^^^^^
+test/app_test.dart:102:3: Error: 'await' can only be used in 'async' or 'async*' methods.
+  await shot(tester, '04-onboarding-hub');
+  ^^^^^
+test/onboarding_test.dart:308:14: Error: Undefined name 'tester'.
+  await shot(tester, '19-rejected');
+             ^^^^^^
+test/onboarding_test.dart:308:3: Error: 'await' can only be used in 'async' or 'async*' methods.
+  await shot(tester, '19-rejected');
+  ^^^^^
+.
+
+::endgroup::
+
+::error::0 tests passed, 1 failed.

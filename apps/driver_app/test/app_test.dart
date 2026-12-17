@@ -99,7 +99,7 @@ void main() {
     // DS-05: the onboarding checklist is the next step.
     expect(find.byKey(const Key('status-REGISTERED')), findsOneWidget);
   });
-    await shot(tester, '04-onboarding-hub');
+  await shot(tester, '04-onboarding-hub');
 
   testWidgets('Amharic strings', (tester) async {
     await _launch(tester, locale: const Locale('am'));
