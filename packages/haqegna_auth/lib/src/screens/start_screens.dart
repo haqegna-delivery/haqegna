@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,7 +36,9 @@ class SplashScreen extends ConsumerWidget {
             backgroundColor: HaqegnaBrandColors.ink,
             body: Semantics(
               label: appName,
-              child: SafeArea(
+              // Not a SafeArea: centred on the whole screen like the native
+              // splash, so nothing moves when Flutter takes over.
+              child: SizedBox.expand(
                 child: Stack(
                   children: [
                     const Center(child: HaqegnaSplashLogo()),
@@ -80,10 +84,14 @@ class SplashScreen extends ConsumerWidget {
                               ),
                       ),
                     ),
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: 24),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: math.max(
+                        48,
+                        MediaQuery.paddingOf(context).bottom + 12,
+                      ),
+                      child: Center(
                         child: Text(
                           'Trust in every delivery',
                           style: TextStyle(
