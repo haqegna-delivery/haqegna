@@ -49,6 +49,72 @@ class HaqegnaBrand extends StatelessWidget {
   );
 }
 
+/// Bilingual stacked logo in reverse colours, for the splash on Ink
+/// (brand book p. 10 form 2b, p. 16). Sizes match the native splash images
+/// made by scripts/brand/generate.py, so the hand-over is seamless.
+class HaqegnaSplashLogo extends StatelessWidget {
+  const HaqegnaSplashLogo({super.key});
+
+  static const symbolWidth = 96.0;
+  static const wordmarkWidth = 1.95 * symbolWidth;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Haqegna ሀቀኛ',
+    child: ExcludeSemantics(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const HaqegnaMark(size: symbolWidth * 80 / 100, reverse: true),
+          const SizedBox(height: 22),
+          CustomPaint(
+            size: Size(
+              wordmarkWidth,
+              _WordmarkPainter.heightFor(wordmarkWidth),
+            ),
+            painter: _WordmarkPainter(),
+          ),
+          const SizedBox(height: 14),
+          const Text(
+            'ሀቀኛ',
+            style: TextStyle(
+              fontFamily: 'NotoSansEthiopic',
+              package: 'haqegna_ui',
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              height: 1.1,
+              color: HaqegnaBrandColors.adey,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The wordmark alone in Cotton, scaled to its width (cap top to descender).
+class _WordmarkPainter extends CustomPainter {
+  static Rect get _bounds => _LogoPainter._word.getBounds();
+
+  static double heightFor(double width) =>
+      width * _bounds.height / _bounds.width;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final b = _bounds;
+    final k = size.width / b.width;
+    canvas
+      ..save()
+      ..scale(k)
+      ..translate(-b.left, -b.top)
+      ..drawPath(_LogoPainter._word, Paint()..color = HaqegnaBrandColors.cotton)
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_WordmarkPainter old) => false;
+}
+
 class _LogoPainter extends CustomPainter {
   _LogoPainter({required this.reverse, required this.wordmark});
 
