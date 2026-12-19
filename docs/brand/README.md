@@ -7,6 +7,9 @@ Do not edit these files by hand. Regenerate everything (these SVGs, the web and 
 ```sh
 pip install fonttools uharfbuzz cairosvg
 python3 scripts/brand/generate.py
+# then format the generated web files
+(cd apps/public_web && npx prettier --write src/components/logo-geometry.ts)
+(cd apps/admin_web && npx prettier --write src/components/portal/logo-geometry.ts)
 ```
 
 | File | Use |

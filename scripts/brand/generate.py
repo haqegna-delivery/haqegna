@@ -310,8 +310,8 @@ def dart_geometry(geo: dict) -> str:
         f"const goodsRect = <double>[{_f(g['x'])}, {_f(g['y'])}, {_f(g['size'])}, {_f(g['r'])}];\n"
         "\n/// Sora Bold \"Haqegna\" outlines, baseline at y = 0.\n"
         + lit("wordmarkPath", geo["wordmark"])
-        + f"\n/// Where the wordmark sits in the horizontal lockup.\nconst wordmarkX = {geo['wordmarkX']};\n"
-        f"const wordmarkBaseline = {_f(geo['baseline'])};\n"
+        + f"\n/// Where the wordmark sits in the horizontal lockup.\nconst wordmarkX = {float(geo['wordmarkX'])};\n"
+        f"const wordmarkBaseline = {float(geo['baseline'])};\n"
         "\n/// Horizontal lockup box: left, top, width, height.\n"
         f"const horizontalBox = <double>[{', '.join(_f(v) for v in box)}];\n"
     )

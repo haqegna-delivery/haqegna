@@ -88,7 +88,7 @@ const wordmarkPath =
 
 /// Where the wordmark sits in the horizontal lockup.
 const wordmarkX = 80.11;
-const wordmarkBaseline = 38;
+const wordmarkBaseline = 38.0;
 
 /// Horizontal lockup box: left, top, width, height.
 const horizontalBox = <double>[-50, -30, 484.52, 84.72];
