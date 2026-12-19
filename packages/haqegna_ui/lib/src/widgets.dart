@@ -68,7 +68,10 @@ class HaqegnaSplashLogo extends StatelessWidget {
           const HaqegnaMark(size: symbolWidth * 80 / 100, reverse: true),
           const SizedBox(height: 22),
           CustomPaint(
-            size: Size(wordmarkWidth, _WordmarkPainter.heightFor(wordmarkWidth)),
+            size: Size(
+              wordmarkWidth,
+              _WordmarkPainter.heightFor(wordmarkWidth),
+            ),
             painter: _WordmarkPainter(),
           ),
           const SizedBox(height: 14),
