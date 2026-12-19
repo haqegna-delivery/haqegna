@@ -230,11 +230,6 @@ def main() -> None:
                 f"{symbol_svg(cradle, goods, x=54, y=54 - 10 * 0.54, k=0.54)}</svg>"
             )
             png(fg, fg_px, res / f"mipmap-{dens}/ic_launcher_foreground.png")
-            # Splash symbol (drawn at 96 dp).
-            splash = svg_doc(SYM_BOX, symbol_svg(cradle if app == "driver_app" else INK, goods if app == "driver_app" else ADEY))
-            data = cairosvg.svg2png(bytestring=splash.encode(), output_width=px * 2)
-            (res / f"drawable-{dens}").mkdir(parents=True, exist_ok=True)
-            Image.open(io.BytesIO(data)).save(res / f"drawable-{dens}/splash_symbol.png")
         write(
             res / "mipmap-anydpi-v26/ic_launcher.xml",
             '<?xml version="1.0" encoding="utf-8"?>\n'
@@ -247,22 +242,9 @@ def main() -> None:
             res / "values/ic_launcher_background.xml",
             '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
             f'    <color name="ic_launcher_background">{bg}</color>\n'
-            f'    <color name="splash_background">{COTTON if app == "customer_app" else bg}</color>\n'
+            f'    <color name="splash_background">{INK}</color>\n'
             "</resources>\n",
         )
-        splash_xml = (
-            '<?xml version="1.0" encoding="utf-8"?>\n'
-            "<!-- Splash: the Haqegna symbol, centred (brand book page 16). -->\n"
-            '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\n'
-            '    <item android:drawable="@color/splash_background" />\n'
-            "    <item>\n"
-            '        <bitmap android:gravity="center" android:src="@drawable/splash_symbol" />\n'
-            "    </item>\n"
-            "</layer-list>\n"
-        )
-        write(res / "drawable/launch_background.xml", splash_xml)
-        write(res / "drawable-v21/launch_background.xml", splash_xml)
-
         # iOS: opaque full-bleed squares; iOS applies its own mask.
         ios = base / "ios/Runner/Assets.xcassets/AppIcon.appiconset"
         if ios.exists():
@@ -274,12 +256,6 @@ def main() -> None:
                 pt = float(img["size"].split("x")[0])
                 scale = int(img["scale"].rstrip("x"))
                 png(square, round(pt * scale), ios / img["filename"], opaque=True)
-        launch = base / "ios/Runner/Assets.xcassets/LaunchImage.imageset"
-        if launch.exists():
-            sym = svg_doc(SYM_BOX, symbol_svg(INK if app == "customer_app" else cradle, ADEY if app == "customer_app" else goods))
-            for name, px in {"LaunchImage.png": 96, "LaunchImage@2x.png": 192, "LaunchImage@3x.png": 288}.items():
-                data = cairosvg.svg2png(bytestring=sym.encode(), output_width=px)
-                Image.open(io.BytesIO(data)).save(launch / name)
 
 
 def dart_geometry(geo: dict) -> str:
@@ -317,5 +293,209 @@ def dart_geometry(geo: dict) -> str:
     )
 
 
+# --- Splash (brand book p. 16: bilingual stacked logo on Ink) ------------------------------
+# Sizes in dp; the Flutter start screen (haqegna_auth SplashScreen) uses the same numbers.
+UI_FONTS = ROOT / "packages/haqegna_ui/fonts"
+SPLASH_SYMBOL_W = 96.0  # symbol width
+SPLASH_WORD_W = 1.95 * SPLASH_SYMBOL_W  # wordmark width
+SPLASH_GAP_1 = 22.0  # symbol bottom -> wordmark cap top
+SPLASH_GAP_2 = 18.0  # wordmark descender -> Amharic name
+SPLASH_AM_SIZE = 22.0  # Amharic name, font size
+TAGLINE = "Trust in every delivery"
+TAGLINE_SIZE = 13.0
+
+
+def text_path(text: str, font_path: Path, size: float) -> tuple[str, tuple[float, float, float, float], float]:
+    """Outline of a line of text at a font size (px), baseline y=0; returns d, bounds, advance."""
+    from fontTools.pens.boundsPen import BoundsPen
+
+    font = TTFont(font_path)
+    scale = size / font["head"].unitsPerEm
+    hbfont = hb.Font(hb.Face(hb.Blob.from_file_path(str(font_path))))
+    buf = hb.Buffer()
+    buf.add_str(text)
+    buf.guess_segment_properties()
+    hb.shape(hbfont, buf)
+    glyphs = font.getGlyphSet()
+    order = font.getGlyphOrder()
+    pen = SVGPathPen(glyphs, ntos=lambda v: _f(v))
+    bp = BoundsPen(glyphs)
+    x = 0.0
+    for info, pos in zip(buf.glyph_infos, buf.glyph_positions, strict=True):
+        tr = (scale, 0, 0, -scale, (x + pos.x_offset) * scale, 0)
+        glyphs[order[info.codepoint]].draw(TransformPen(pen, tr))
+        glyphs[order[info.codepoint]].draw(TransformPen(bp, tr))
+        x += pos.x_advance
+    return pen.getCommands(), bp.bounds, x * scale
+
+
+def splash_svg(*, scale: float = 1.0) -> tuple[str, float, float]:
+    """Stacked bilingual reverse logo (transparent), in dp x scale."""
+    k_sym = SPLASH_SYMBOL_W / 100
+    wm_w = WM_BOUNDS[2] - WM_BOUNDS[0]
+    k_wm = SPLASH_WORD_W / wm_w
+    cap = CAP * k_wm
+    w = max(SPLASH_WORD_W, SPLASH_SYMBOL_W) + 8
+    cx = w / 2
+    sym_h = 80 * k_sym
+    base = sym_h + SPLASH_GAP_1 + cap
+    desc = WM_BOUNDS[3] * k_wm
+    am_d, am_b, _ = text_path("ሀቀኛ", UI_FONTS / "NotoSansEthiopic-Bold.ttf", SPLASH_AM_SIZE)
+    am_top = base + desc + SPLASH_GAP_2
+    am_base = am_top - am_b[1]
+    am_x = cx - (am_b[0] + am_b[2]) / 2
+    h = am_base + am_b[3] + 4
+    body = (
+        symbol_svg(COTTON, ADEY, x=cx, y=30 * k_sym, k=k_sym)
+        + f'<path transform="translate({_f(cx - SPLASH_WORD_W / 2 - WM_BOUNDS[0] * k_wm)} {_f(base)}) '
+        f'scale({_f(k_wm)})" d="{WM_D}" fill="{COTTON}"/>'
+        + f'<path transform="translate({_f(am_x)} {_f(am_base)})" d="{am_d}" fill="{ADEY}"/>'
+    )
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{_f(w * scale)}" height="{_f(h * scale)}" '
+        f'viewBox="0 0 {_f(w)} {_f(h)}">{body}</svg>'
+    )
+    return svg, w, h
+
+
+def tagline_svg(*, scale: float = 1.0) -> str:
+    d, b, adv = text_path(TAGLINE, UI_FONTS / "NotoSans-Regular.ttf", TAGLINE_SIZE)
+    w, h = adv + 4, TAGLINE_SIZE * 1.6
+    base = TAGLINE_SIZE * 1.15
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{_f(w * scale)}" height="{_f(h * scale)}" '
+        f'viewBox="0 0 {_f(w)} {_f(h)}"><path transform="translate(2 {_f(base)})" d="{d}" '
+        f'fill="{COTTON}" fill-opacity="0.75"/></svg>'
+    )
+
+
+def splash_assets() -> None:
+    write(OUT / "splash-logo.svg", splash_svg()[0] + "\n")
+    densities = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
+    for app in ("customer_app", "driver_app"):
+        base = ROOT / "apps" / app
+        res = base / "android/app/src/main/res"
+        for dens, sc in densities.items():
+            d = res / f"drawable-{dens}"
+            d.mkdir(parents=True, exist_ok=True)
+            Image.open(io.BytesIO(cairosvg.svg2png(bytestring=splash_svg(scale=sc)[0].encode()))).save(
+                d / "splash_logo.png"
+            )
+            Image.open(io.BytesIO(cairosvg.svg2png(bytestring=tagline_svg(scale=sc).encode()))).save(
+                d / "splash_tagline.png"
+            )
+            # Android 12+ system splash: symbol inside the 288 dp icon canvas (inner 192 dp circle).
+            k = 120 / 100
+            icon = (
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="{_f(288 * sc)}" height="{_f(288 * sc)}" '
+                f'viewBox="0 0 288 288">{symbol_svg(COTTON, ADEY, x=144, y=144 - 10 * k, k=k)}</svg>'
+            )
+            Image.open(io.BytesIO(cairosvg.svg2png(bytestring=icon.encode()))).save(d / "splash_icon.png")
+            old = d / "splash_symbol.png"
+            if old.exists():
+                old.unlink()
+        layer = (
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            "<!-- Splash (brand book p. 16): bilingual stacked logo on Ink, brand line at the bottom.\n"
+            "     Generated by scripts/brand/generate.py. -->\n"
+            '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\n'
+            '    <item android:drawable="@color/splash_background" />\n'
+            "    <item>\n"
+            '        <bitmap android:gravity="center" android:src="@drawable/splash_logo" />\n'
+            "    </item>\n"
+            '    <item android:bottom="48dp">\n'
+            '        <bitmap android:gravity="bottom|center_horizontal" android:src="@drawable/splash_tagline" />\n'
+            "    </item>\n"
+            "</layer-list>\n"
+        )
+        write(res / "drawable/launch_background.xml", layer)
+        write(res / "drawable-v21/launch_background.xml", layer)
+        colors = (res / "values/ic_launcher_background.xml").read_text()
+        import re as _re
+
+        colors = _re.sub(r'(<color name="splash_background">)[^<]*', rf"\g<1>{INK}", colors)
+        write(res / "values/ic_launcher_background.xml", colors)
+        v31 = (
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            "<!-- Android 12+ draws its own splash: the symbol on Ink, the brand line below.\n"
+            "     Generated by scripts/brand/generate.py. -->\n"
+            "<resources>\n"
+            '    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">\n'
+            '        <item name="android:windowBackground">@drawable/launch_background</item>\n'
+            '        <item name="android:windowSplashScreenBackground">@color/splash_background</item>\n'
+            '        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>\n'
+            '        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_tagline</item>\n'
+            "    </style>\n"
+            "</resources>\n"
+        )
+        write(res / "values-v31/styles.xml", v31)
+        write(res / "values-night-v31/styles.xml", v31)
+
+        launch = base / "ios/Runner/Assets.xcassets/LaunchImage.imageset"
+        tag = base / "ios/Runner/Assets.xcassets/LaunchTagline.imageset"
+        tag.mkdir(parents=True, exist_ok=True)
+        for folder, make in ((launch, lambda sc: splash_svg(scale=sc)[0]), (tag, lambda sc: tagline_svg(scale=sc))):
+            names = {1: "{}.png", 2: "{}@2x.png", 3: "{}@3x.png"}
+            stem = folder.name.split(".")[0]
+            images = []
+            for sc, pat in names.items():
+                fn = pat.format(stem)
+                Image.open(io.BytesIO(cairosvg.svg2png(bytestring=make(sc).encode()))).save(folder / fn)
+                images.append({"idiom": "universal", "filename": fn, "scale": f"{sc}x"})
+            write(folder / "Contents.json", json.dumps({"images": images, "info": {"version": 1, "author": "xcode"}}, indent=2) + "\n")
+        _, lw, lh = splash_svg()
+        tw = float(_re.search(r'width="([\d.]+)"', tagline_svg()).group(1))
+        th = float(_re.search(r'height="([\d.]+)"', tagline_svg()).group(1))
+        write(base / "ios/Runner/Base.lproj/LaunchScreen.storyboard", storyboard(lw, lh, tw, th))
+
+
+def storyboard(lw: float, lh: float, tw: float, th: float) -> str:
+    r, g, b = (int(INK[i : i + 2], 16) / 255 for i in (1, 3, 5))
+    return f"""<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="12121" systemVersion="16G29" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12089"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController id="01J-lp-oVM" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="Ydg-fD-yQy"/>
+                        <viewControllerLayoutGuide type="bottom" id="xbc-2k-c8Z"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" image="LaunchImage" translatesAutoresizingMaskIntoConstraints="NO" id="YRO-k0-Ey4">
+                            </imageView>
+                            <imageView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" image="LaunchTagline" translatesAutoresizingMaskIntoConstraints="NO" id="Tg1-aB-c9D">
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" red="{r:.4f}" green="{g:.4f}" blue="{b:.4f}" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="YRO-k0-Ey4" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="1a2-6s-vTC"/>
+                            <constraint firstItem="YRO-k0-Ey4" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="4X2-HB-R7a"/>
+                            <constraint firstItem="Tg1-aB-c9D" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="Tg2-aB-c9D"/>
+                            <constraint firstItem="xbc-2k-c8Z" firstAttribute="top" secondItem="Tg1-aB-c9D" secondAttribute="bottom" constant="48" id="Tg3-aB-c9D"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="53" y="375"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="LaunchImage" width="{_f(lw)}" height="{_f(lh)}"/>
+        <image name="LaunchTagline" width="{_f(tw)}" height="{_f(th)}"/>
+    </resources>
+</document>
+"""
+
+
 if __name__ == "__main__":
     main()
+    splash_assets()

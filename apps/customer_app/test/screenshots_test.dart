@@ -130,6 +130,11 @@ void main() {
     await tester.pumpWidget(
       CustomerApp(config: _config, controller: controller),
     );
+    await tester.pump(const Duration(milliseconds: 300));
+    await expectLater(
+      find.byType(CustomerApp),
+      matchesGoldenFile('screenshots/00-splash.png'),
+    );
     await tester.runAsync(controller.start);
     await _shot(tester, '01-language');
     await _tap(tester, find.text('English'));
