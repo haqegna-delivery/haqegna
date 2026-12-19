@@ -92,9 +92,10 @@ class _LogoPainter extends CustomPainter {
 
 /// Parses the absolute SVG path commands the logo uses (M L H V Q C A Z).
 Path parseSvgPath(String d) {
-  final tokens = RegExp(
-    r'[MLHVQCAZ]|-?\d*\.?\d+',
-  ).allMatches(d).map((m) => m.group(0)!).toList();
+  final tokens = RegExp(r'[MLHVQCAZ]|-?\d*\.?\d+')
+      .allMatches(d)
+      .map((m) => m.group(0)!)
+      .toList();
   final path = Path();
   var i = 0;
   var cmd = 'M';

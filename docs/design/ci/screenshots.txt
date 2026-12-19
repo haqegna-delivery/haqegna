@@ -1,80 +1,80 @@
-#3      _tap (file:///home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart:95:16)
-<asynchronous suspension>
-#4      main.<anonymous closure> (file:///home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart:230:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-To silence this warning, pass "warnIfMissed: false" to "tap()".
-To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
-
-✅ trips and profile
-
-Warning: A call to drag() with finder "Found 1 widget with type "Scrollable" (ignoring all but last): [
-  Scrollable-[GlobalKey#4ec5b](axisDirection: right, physics: null, restorationId: "editable", dependencies: [InheritedCupertinoTheme, MediaQuery, UnmanagedRestorationScope, _InheritedTheme, _LocalizationsScope-[GlobalKey#92480]], state: ScrollableState#171de(position: ScrollPositionWithSingleContext#8a836(offset: 0.0, range: 0.0..0.0, viewport: 256.0, ScrollableState, ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics, IdleScrollActivity#00e44, ScrollDirection.idle), effective physics: ClampingScrollPhysics -> RangeMaintainingScrollPhysics -> ClampingScrollPhysics -> RangeMaintainingScrollPhysics)),
-]" derived an Offset (Offset(180.0, 1024.0)) that would not hit test on the specified widget.
-Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
-Indeed, Offset(180.0, 1024.0) is outside the bounds of the root of the render tree, Size(360.0, 780.0).
-The finder corresponds to this RenderBox: RenderPointerListener#f4cd7 relayoutBoundary=up24
-The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#fc5a0(_ReusableRenderView#42602), HitTestEntry<HitTestTarget>#cb6ab(<AutomatedTestWidgetsFlutterBinding>))
-#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
-#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
-#2      WidgetController.drag (package:flutter_test/src/controller.dart:1603:7)
-#3      _top (file:///home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart:111:16)
-#4      main.<anonymous closure> (file:///home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart:310:11)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
-<asynchronous suspension>
-#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
-<asynchronous suspension>
-To silence this warning, pass "warnIfMissed: false" to "drag()".
-To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
-
-::endgroup::
-
-🎉 5 tests passed.
+  geolocator_android 5.2.1 (5.3.1 available)
+  geolocator_apple 2.4.4 (2.5.0 available)
+  geolocator_linux 0.2.6 (0.3.0 available)
+  geolocator_platform_interface 4.4.1 (4.5.0 available)
+  geolocator_web 4.1.4 (4.2.0 available)
+  geolocator_windows 0.2.5 (0.3.1 available)
+  go_router 18.1.5 (18.2.1 available)
+  gsettings 0.2.8 (0.2.9 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.12.0 (1.14.0 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  test_api 0.7.14 (0.7.16 available)
   uuid 4.6.0 (4.7.0 available)
   vector_math 2.4.3 (2.4.4 available)
 Got dependencies!
-22 packages have newer versions incompatible with dependency constraints.
+27 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
 
-::group::✅ Passing tests
-✅ driver signs in and registers personal details (DS-03/04/06)
-✅ Amharic strings
-✅ registered driver opens the onboarding checklist
-✅ driver completes onboarding and submits (DS-05…09, DS-11, DS-12)
-✅ blurry photos can be retaken (DS-07)
-✅ changes requested shows the reasons (DS-12)
-✅ a taken plate is explained (TC-DRV-005)
-✅ rejected application shows the reason and support
-✅ sharpness separates sharp edges from flat images
-✅ cash job: online, offer, geofence, pickup photos, code, cash, rating
-✅ decline with a reason; no-show needs two logged calls
-✅ a different cash amount needs a note and goes to support
-✅ location permission off: cannot go online
-✅ no GPS fix yet: online anyway, and the problem is shown
-✅ steps taken without network are kept, in order, and sent once
-✅ saved steps survive the app being closed
-✅ reopened with no network: the open job and saved steps are there
-✅ log out asks first; staying keeps the session
-✅ log out warns about an open job and unsent steps
-✅ log out: a refused step is not counted as waiting
-✅ reopened on a job: online again and sharing location
-✅ reopened on a job with location refused: shown, then recovers
-✅ a saved step the server refuses is shown with support
-✅ location: consent first, then shared on and off a job
-✅ 30 minutes without moving: asked, then offline
-✅ location service starts before the server call; refused, it restarts when the app is back in front
-✅ earnings by period with the per-trip breakdown
-✅ wallet: owed balance, blocked state, statement, no top-up
-✅ payouts: add a method with a code, cooling, then request once
-✅ performance and job history
+../../packages/haqegna_ui/lib/src/widgets.dart:81:45: Error: The argument type 'int' can't be assigned to the parameter type 'double'.
+        _word.shift(const Offset(wordmarkX, wordmarkBaseline)),
+                                            ^
+::group::❌ loading /home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart (failed)
+Failed to load "/home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart":
+Compilation failed for testPath=/home/runner/work/haqegna/haqegna/apps/customer_app/test/screenshots_test.dart: ../../packages/haqegna_ui/lib/src/widgets.dart:81:45: Error: The argument type 'int' can't be assigned to the parameter type 'double'.
+        _word.shift(const Offset(wordmarkX, wordmarkBaseline)),
+                                            ^
+.
+
 ::endgroup::
 
-🎉 30 tests passed.
+::error::0 tests passed, 1 failed.
+  geolocator_android 5.2.1 (5.3.1 available)
+  geolocator_apple 2.4.4 (2.5.0 available)
+  geolocator_linux 0.2.6 (0.3.0 available)
+  geolocator_web 4.1.4 (4.2.0 available)
+  geolocator_windows 0.2.5 (0.3.1 available)
+  go_router 18.1.5 (18.2.1 available)
+  gsettings 0.2.8 (0.2.9 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.12.0 (1.14.0 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  permission_handler_windows 0.2.7 (0.2.8 available)
+  test_api 0.7.14 (0.7.16 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+27 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+../../packages/haqegna_ui/lib/src/widgets.dart:81:45: Error: The argument type 'int' can't be assigned to the parameter type 'double'.
+        _word.shift(const Offset(wordmarkX, wordmarkBaseline)),
+                                            ^
+::group::❌ loading /home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart (failed)
+Failed to load "/home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart":
+Compilation failed for testPath=/home/runner/work/haqegna/haqegna/apps/driver_app/test/screenshots_test.dart: ../../packages/haqegna_ui/lib/src/widgets.dart:81:45: Error: The argument type 'int' can't be assigned to the parameter type 'double'.
+        _word.shift(const Offset(wordmarkX, wordmarkBaseline)),
+                                            ^
+.
+
+::endgroup::
+
+::error::0 tests passed, 1 failed.
