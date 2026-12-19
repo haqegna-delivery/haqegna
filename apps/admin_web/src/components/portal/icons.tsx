@@ -1,7 +1,14 @@
+import { LOGO } from "./logo-geometry";
+
 /** Line icons (24×24, 1.75 stroke). Decorative: aria-hidden; the text label names the item. */
 type P = { className?: string };
 
-function Svg({ className = "h-5 w-5", children }: P & { children: React.ReactNode }) {
+const C = LOGO.colors;
+
+function Svg({
+  className = "h-5 w-5",
+  children,
+}: P & { children: React.ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -201,20 +208,82 @@ export const icons = {
 
 export type IconName = keyof typeof icons;
 
-export function Icon({ name, className }: { name: IconName; className?: string }) {
+export function Icon({
+  name,
+  className,
+}: {
+  name: IconName;
+  className?: string;
+}) {
   const C = icons[name];
   return <C className={className} />;
 }
 
 /** The Haqegna mark (same drawing as the public site). */
-export function Mark({ className = "h-9 w-9" }: { className?: string }) {
+/**
+ * The Haqegna symbol, "The Keeper" (brand book v1.0, p. 8–10): the fidel ሀ as a cradle holding the
+ * goods. Drawn inline so it needs no image request (CSP img-src stays 'self'). `reverse` is the
+ * version for dark backgrounds (Cotton cradle, Adey goods).
+ */
+export function Mark({
+  className = "h-9 w-9",
+  title,
+  reverse = false,
+}: {
+  className?: string;
+  title?: string;
+  reverse?: boolean;
+}) {
+  const [x, y, w, h] = LOGO.symbolBox;
+  const g = LOGO.goods;
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <path d="M32 3 57 17.5 32 32 7 17.5Z" fill="#13a06f" />
-      <path d="M7 17.5 32 32v29L7 46.5Z" fill="#0b6e4f" />
-      <path d="M57 17.5 32 32v29l25-14.5Z" fill="#0a5a41" />
-      <path d="M32 21.5 41.5 27v11L32 43.5 22.5 38V27Z" fill="#f2a900" />
-      <path d="M32 21.5 41.5 27 32 32.5 22.5 27Z" fill="#ffd25c" />
+    <svg
+      viewBox={`${x} ${y} ${w} ${h}`}
+      className={className}
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+    >
+      {title ? <title>{title}</title> : null}
+      <path d={LOGO.cradle} fill={reverse ? C.cotton : C.ink} />
+      <rect
+        x={g.x}
+        y={g.y}
+        width={g.size}
+        height={g.size}
+        rx={g.r}
+        fill={C.adey}
+      />
+    </svg>
+  );
+}
+
+/** Primary horizontal logo: symbol + Sora Bold wordmark as outlines (brand book p. 10, form 1 / 8–9). */
+export function Logo({
+  className = "h-8 w-auto",
+  reverse = false,
+}: {
+  className?: string;
+  reverse?: boolean;
+}) {
+  const [x, y, w, h] = LOGO.horizontalBox;
+  const g = LOGO.goods;
+  const ink = reverse ? C.cotton : C.ink;
+  return (
+    <svg viewBox={`${x} ${y} ${w} ${h}`} className={className} aria-hidden>
+      <path d={LOGO.cradle} fill={ink} />
+      <rect
+        x={g.x}
+        y={g.y}
+        width={g.size}
+        height={g.size}
+        rx={g.r}
+        fill={C.adey}
+      />
+      <path
+        d={LOGO.wordmark}
+        transform={`translate(${LOGO.wordmarkX} ${LOGO.baseline})`}
+        fill={ink}
+      />
     </svg>
   );
 }
