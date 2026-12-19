@@ -1,40 +1,86 @@
 import Link from "next/link";
 
+import { LOGO } from "./logo-geometry";
+
+const C = LOGO.colors;
+
 /**
- * The Haqegna mark: a hexagonal box (three green faces) around an amber core. Drawn as SVG so it
- * needs no image request (CSP img-src stays 'self') and scales cleanly. Decorative next to the
- * wordmark, so it is hidden from assistive technology there.
+ * The Haqegna symbol, "The Keeper" (brand book v1.0, p. 8–10): the fidel ሀ as a cradle holding the
+ * goods. Drawn inline so it needs no image request (CSP img-src stays 'self'). `reverse` is the
+ * version for dark backgrounds (Cotton cradle, Adey goods).
  */
-export function Mark({ className = "h-9 w-9", title }: { className?: string; title?: string }) {
+export function Mark({
+  className = "h-9 w-9",
+  title,
+  reverse = false,
+}: {
+  className?: string;
+  title?: string;
+  reverse?: boolean;
+}) {
+  const [x, y, w, h] = LOGO.symbolBox;
+  const g = LOGO.goods;
   return (
-    <svg viewBox="0 0 64 64" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
+    <svg
+      viewBox={`${x} ${y} ${w} ${h}`}
+      className={className}
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+    >
       {title ? <title>{title}</title> : null}
-      {/* Top face */}
-      <path d="M32 3 57 17.5 32 32 7 17.5Z" fill="#13a06f" />
-      {/* Left face */}
-      <path d="M7 17.5 32 32v29L7 46.5Z" fill="#0b6e4f" />
-      {/* Right face */}
-      <path d="M57 17.5 32 32v29l25-14.5Z" fill="#073d2d" />
-      {/* Amber core */}
-      <path d="M32 21.5 41.5 27v11L32 43.5 22.5 38V27Z" fill="#f2a900" />
-      <path d="M32 21.5 41.5 27 32 32.5 22.5 27Z" fill="#ffd25c" />
+      <path d={LOGO.cradle} fill={reverse ? C.cotton : C.ink} />
+      <rect
+        x={g.x}
+        y={g.y}
+        width={g.size}
+        height={g.size}
+        rx={g.r}
+        fill={C.adey}
+      />
     </svg>
   );
 }
 
-/** Mark + bilingual wordmark, linking home. */
-export function Brand({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  const name = tone === "light" ? "text-white" : "text-primary-deep";
-  const am = tone === "light" ? "text-accent" : "text-primary";
+/** Primary horizontal logo: symbol + Sora Bold wordmark as outlines (brand book p. 10, form 1 / 8–9). */
+export function Logo({
+  className = "h-8 w-auto",
+  reverse = false,
+}: {
+  className?: string;
+  reverse?: boolean;
+}) {
+  const [x, y, w, h] = LOGO.horizontalBox;
+  const g = LOGO.goods;
+  const ink = reverse ? C.cotton : C.ink;
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5 rounded-md" aria-label="Haqegna ሀቀኛ — home">
-      <Mark />
-      <span className="flex flex-col leading-none">
-        <span className={`text-lg font-bold tracking-wide ${name}`}>HAQEGNA</span>
-        <span lang="am" className={`text-sm font-semibold ${am}`}>
-          ሀቀኛ
-        </span>
-      </span>
+    <svg viewBox={`${x} ${y} ${w} ${h}`} className={className} aria-hidden>
+      <path d={LOGO.cradle} fill={ink} />
+      <rect
+        x={g.x}
+        y={g.y}
+        width={g.size}
+        height={g.size}
+        rx={g.r}
+        fill={C.adey}
+      />
+      <path
+        d={LOGO.wordmark}
+        transform={`translate(${LOGO.wordmarkX} ${LOGO.baseline})`}
+        fill={ink}
+      />
+    </svg>
+  );
+}
+
+/** The primary logo, linking home. */
+export function Brand({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  return (
+    <Link
+      href="/"
+      className="inline-flex items-center rounded-md py-1"
+      aria-label="Haqegna ሀቀኛ — home"
+    >
+      <Logo className="h-8 w-auto sm:h-9" reverse={tone === "light"} />
     </Link>
   );
 }

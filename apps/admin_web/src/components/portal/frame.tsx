@@ -4,15 +4,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { Icon, Mark, type IconName } from "./icons";
+import { Icon, Logo, type IconName } from "./icons";
 
 export type NavItem = { href: string; label: string; icon: IconName };
 
 function isActive(pathname: string, href: string): boolean {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  return href === "/"
+    ? pathname === "/"
+    : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function NavList({ items, pathname, onNavigate }: { items: NavItem[]; pathname: string; onNavigate?: () => void }) {
+function NavList({
+  items,
+  pathname,
+  onNavigate,
+}: {
+  items: NavItem[];
+  pathname: string;
+  onNavigate?: () => void;
+}) {
   return (
     <ul className="flex flex-col gap-0.5">
       {items.map((item) => {
@@ -40,12 +50,13 @@ function NavList({ items, pathname, onNavigate }: { items: NavItem[]; pathname: 
 
 function Brand({ appName }: { appName: string }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5 rounded-lg px-1">
-      <Mark className="h-9 w-9 shrink-0" />
-      <span className="flex flex-col leading-tight">
-        <span className="text-base font-bold tracking-wide text-white">HAQEGNA</span>
-        <span className="text-xs font-semibold text-accent">{appName}</span>
-      </span>
+    <Link
+      href="/"
+      className="flex flex-col gap-1.5 rounded-lg px-1 py-1"
+      aria-label={`Haqegna — ${appName}`}
+    >
+      <Logo className="h-7 w-auto self-start" reverse />
+      <span className="text-xs font-semibold text-accent">{appName}</span>
     </Link>
   );
 }
@@ -93,8 +104,18 @@ export function Frame({
       </aside>
 
       {open && (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={navLabel}>
-          <button type="button" aria-label={closeLabel} className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
+        <div
+          className="fixed inset-0 z-40 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label={navLabel}
+        >
+          <button
+            type="button"
+            aria-label={closeLabel}
+            className="absolute inset-0 bg-black/40"
+            onClick={() => setOpen(false)}
+          />
           <div className="on-dark relative flex h-full w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto bg-primary-deep px-3 py-5 shadow-xl">
             <div className="flex items-center justify-between">
               <Brand appName={appName} />
@@ -108,7 +129,11 @@ export function Frame({
               </button>
             </div>
             <nav aria-label={navLabel}>
-              <NavList items={items} pathname={pathname} onNavigate={() => setOpen(false)} />
+              <NavList
+                items={items}
+                pathname={pathname}
+                onNavigate={() => setOpen(false)}
+              />
             </nav>
           </div>
         </div>
@@ -126,12 +151,19 @@ export function Frame({
             <Icon name="menu" />
           </button>
           <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-text-secondary">
-            {current && <Icon name={current.icon} className="h-5 w-5 shrink-0 text-primary" />}
+            {current && (
+              <Icon
+                name={current.icon}
+                className="h-5 w-5 shrink-0 text-primary"
+              />
+            )}
             <span className="truncate">{current?.label}</span>
           </p>
           <div className="ml-auto flex items-center gap-3">{account}</div>
         </header>
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          {children}
+        </main>
       </div>
     </div>
   );
