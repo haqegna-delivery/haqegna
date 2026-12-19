@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:haqegna_core/haqegna_core.dart';
@@ -7,7 +10,9 @@ import '../auth_controller.dart';
 import '../l10n/auth_localizations.dart';
 import '../widgets.dart';
 
-/// CS-01 / DS-01: splash while app-config and the session load; retry on failure.
+/// CS-01 / DS-01: splash while app-config and the session load; retry on
+/// failure. Same design as the native splash (brand book p. 16): the
+/// bilingual stacked logo on Ink, the brand line at the bottom.
 class SplashScreen extends ConsumerWidget {
   const SplashScreen({super.key, required this.appName});
 
@@ -21,34 +26,81 @@ class SplashScreen extends ConsumerWidget {
       builder: (context, _) {
         final failed = controller.stage == AuthStage.startFailed;
         final l10n = AuthLocalizations.of(context);
-        return Scaffold(
-          body: SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(HaqegnaSpacing.xl),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
+        const cotton = HaqegnaBrandColors.cotton;
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light.copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: HaqegnaBrandColors.ink,
+          ),
+          child: Scaffold(
+            backgroundColor: HaqegnaBrandColors.ink,
+            body: Semantics(
+              label: appName,
+              // Not a SafeArea: centred on the whole screen like the native
+              // splash, so nothing moves when Flutter takes over.
+              child: SizedBox.expand(
+                child: Stack(
                   children: [
-                    Text(
-                      appName,
-                      style: Theme.of(context).textTheme.displaySmall,
+                    const Center(child: HaqegnaSplashLogo()),
+                    Align(
+                      alignment: const Alignment(0, 0.62),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: HaqegnaSpacing.xl,
+                        ),
+                        child: failed
+                            ? Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    l10n.startErrorTitle,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(color: cotton),
+                                  ),
+                                  const SizedBox(height: HaqegnaSpacing.sm),
+                                  Text(
+                                    l10n.errorOffline,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: cotton.withValues(alpha: 0.8),
+                                    ),
+                                  ),
+                                  const SizedBox(height: HaqegnaSpacing.lg),
+                                  PrimaryButton(
+                                    label: l10n.retry,
+                                    onPressed: controller.start,
+                                  ),
+                                ],
+                              )
+                            : const SizedBox.square(
+                                dimension: 24,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.5,
+                                  color: HaqegnaBrandColors.adey,
+                                ),
+                              ),
+                      ),
                     ),
-                    const SizedBox(height: HaqegnaSpacing.xxl),
-                    if (!failed)
-                      const CircularProgressIndicator()
-                    else ...[
-                      Text(
-                        l10n.startErrorTitle,
-                        style: Theme.of(context).textTheme.titleMedium,
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: math.max(
+                        48,
+                        MediaQuery.paddingOf(context).bottom + 12,
                       ),
-                      const SizedBox(height: HaqegnaSpacing.sm),
-                      Text(l10n.errorOffline, textAlign: TextAlign.center),
-                      const SizedBox(height: HaqegnaSpacing.xl),
-                      PrimaryButton(
-                        label: l10n.retry,
-                        onPressed: controller.start,
+                      child: Center(
+                        child: Text(
+                          'Trust in every delivery',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: cotton.withValues(alpha: 0.75),
+                          ),
+                        ),
                       ),
-                    ],
+                    ),
                   ],
                 ),
               ),
@@ -60,7 +112,6 @@ class SplashScreen extends ConsumerWidget {
   }
 }
 
-/// CS-02 / DS-02: Amharic or English. Applied immediately.
 class LanguageScreen extends ConsumerWidget {
   const LanguageScreen({super.key});
 
