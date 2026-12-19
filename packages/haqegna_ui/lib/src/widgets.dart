@@ -1,104 +1,138 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'logo_geometry.dart';
 import 'tokens.dart';
 
-/// The Haqegna mark: a hexagonal box with an amber core (same drawing as the web).
-class HaqegnaMark extends StatelessWidget {
-  const HaqegnaMark({super.key, this.size = 40});
+/// Brand colours of the logo (brand book v1.0, p. 11).
+abstract final class HaqegnaBrandColors {
+  static const ink = Color(0xFF0E3B43);
+  static const adey = Color(0xFFF5A623);
+  static const cotton = Color(0xFFF7F5F0);
+}
 
+/// The Haqegna symbol, "The Keeper": the fidel ሀ as a cradle holding the
+/// goods (brand book p. 8-10). [reverse] is the version for dark backgrounds.
+class HaqegnaMark extends StatelessWidget {
+  const HaqegnaMark({super.key, this.size = 40, this.reverse = false});
+
+  /// Height of the symbol; it is 1.25 times as wide.
   final double size;
+  final bool reverse;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(size: Size.square(size), painter: _MarkPainter()),
+    child: CustomPaint(
+      size: Size(size * 100 / 80, size),
+      painter: _LogoPainter(reverse: reverse, wordmark: false),
+    ),
   );
 }
 
-class _MarkPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final k = size.width / 64;
-    Path poly(List<double> xy) {
-      final p = Path()..moveTo(xy[0] * k, xy[1] * k);
-      for (var i = 2; i < xy.length; i += 2) {
-        p.lineTo(xy[i] * k, xy[i + 1] * k);
-      }
-      return p..close();
-    }
-
-    void fill(List<double> xy, Color c) =>
-        canvas.drawPath(poly(xy), Paint()..color = c);
-    fill([32, 3, 57, 17.5, 32, 32, 7, 17.5], const Color(0xFF13A06F));
-    fill([7, 17.5, 32, 32, 32, 61, 7, 46.5], HaqegnaColors.primary);
-    fill([57, 17.5, 32, 32, 32, 61, 57, 46.5], const Color(0xFF0A5A41));
-    fill([
-      32,
-      21.5,
-      41.5,
-      27,
-      41.5,
-      38,
-      32,
-      43.5,
-      22.5,
-      38,
-      22.5,
-      27,
-    ], HaqegnaColors.accent);
-    fill([32, 21.5, 41.5, 27, 32, 32.5, 22.5, 27], const Color(0xFFFFD25C));
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Mark + bilingual wordmark.
+/// The primary horizontal logo: symbol + Sora Bold wordmark, drawn as
+/// outlines so no font is needed (brand book p. 10, form 1 and 8-9).
 class HaqegnaBrand extends StatelessWidget {
   const HaqegnaBrand({super.key, this.size = 40, this.onDark = false});
 
+  /// Height of the logo.
   final double size;
   final bool onDark;
 
   @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    return Semantics(
-      label: 'Haqegna',
-      child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            HaqegnaMark(size: size),
-            const SizedBox(width: HaqegnaSpacing.sm),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'HAQEGNA',
-                  style: t.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1,
-                    height: 1.1,
-                    color: onDark ? Colors.white : HaqegnaColors.primaryDeep,
-                  ),
-                ),
-                Text(
-                  'ሀቀኛ',
-                  style: t.labelMedium?.copyWith(
-                    height: 1.2,
-                    color: onDark
-                        ? HaqegnaColors.accent
-                        : HaqegnaColors.primary,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+  Widget build(BuildContext context) => Semantics(
+    label: 'Haqegna',
+    child: ExcludeSemantics(
+      child: CustomPaint(
+        size: Size(size * horizontalBox[2] / horizontalBox[3], size),
+        painter: _LogoPainter(reverse: onDark, wordmark: true),
       ),
+    ),
+  );
+}
+
+class _LogoPainter extends CustomPainter {
+  _LogoPainter({required this.reverse, required this.wordmark});
+
+  final bool reverse;
+  final bool wordmark;
+
+  static final _cradle = parseSvgPath(cradlePath);
+  static final _word = parseSvgPath(wordmarkPath);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = wordmark ? horizontalBox : const <double>[-50, -30, 100, 80];
+    final k = size.height / box[3];
+    canvas
+      ..save()
+      ..scale(k)
+      ..translate(-box[0], -box[1]);
+    final ink = Paint()
+      ..color = reverse ? HaqegnaBrandColors.cotton : HaqegnaBrandColors.ink;
+    canvas.drawPath(_cradle, ink);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(goodsRect[0], goodsRect[1], goodsRect[2], goodsRect[2]),
+        Radius.circular(goodsRect[3]),
+      ),
+      Paint()..color = HaqegnaBrandColors.adey,
     );
+    if (wordmark) {
+      canvas.drawPath(
+        _word.shift(const Offset(wordmarkX, wordmarkBaseline)),
+        ink,
+      );
+    }
+    canvas.restore();
   }
+
+  @override
+  bool shouldRepaint(_LogoPainter old) =>
+      old.reverse != reverse || old.wordmark != wordmark;
+}
+
+/// Parses the absolute SVG path commands the logo uses (M L H V Q C A Z).
+Path parseSvgPath(String d) {
+  final tokens = RegExp(r'[MLHVQCAZ]|-?\d*\.?\d+')
+      .allMatches(d)
+      .map((m) => m.group(0)!)
+      .toList();
+  final path = Path();
+  var i = 0;
+  var cmd = 'M';
+  var x = 0.0, y = 0.0;
+  double n() => double.parse(tokens[i++]);
+  while (i < tokens.length) {
+    if (RegExp(r'^[A-Z]$').hasMatch(tokens[i])) cmd = tokens[i++];
+    switch (cmd) {
+      case 'M':
+        path.moveTo(x = n(), y = n());
+        cmd = 'L';
+      case 'L':
+        path.lineTo(x = n(), y = n());
+      case 'H':
+        path.lineTo(x = n(), y);
+      case 'V':
+        path.lineTo(x, y = n());
+      case 'Q':
+        path.quadraticBezierTo(n(), n(), x = n(), y = n());
+      case 'C':
+        path.cubicTo(n(), n(), n(), n(), x = n(), y = n());
+      case 'A':
+        final rx = n(), ry = n(), rot = n(), large = n(), sweep = n();
+        path.arcToPoint(
+          Offset(x = n(), y = n()),
+          radius: Radius.elliptical(rx, ry),
+          rotation: rot,
+          largeArc: large == 1,
+          clockwise: sweep == 1,
+        );
+      case 'Z':
+        path.close();
+      default:
+        throw FormatException('Unsupported path command $cmd');
+    }
+  }
+  return path;
 }
 
 /// Tone of a status: icon + word + colour, never colour alone (WCAG 1.4.1).
