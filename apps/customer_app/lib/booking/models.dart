@@ -224,10 +224,17 @@ class ItemDraft {
     'description': description.trim(),
     'quantity': quantity,
     'weight_per_piece_g': weightG,
-    if (lengthCm != null) 'length_cm': lengthCm,
-    if (widthCm != null) 'width_cm': widthCm,
-    if (heightCm != null) 'height_cm': heightCm,
-    if (preset != null) 'size_preset': preset,
+    // API-037 takes either a size preset or measured dimensions, never both.
+    // A preset also fills the dimensions locally (for display), so send only
+    // the preset code when one is chosen. Categories that must be measured
+    // (requires_dimensions) send the dimensions instead.
+    if (preset != null && !category.requiresDimensions)
+      'size_preset': preset
+    else ...{
+      if (lengthCm != null) 'length_cm': lengthCm,
+      if (widthCm != null) 'width_cm': widthCm,
+      if (heightCm != null) 'height_cm': heightCm,
+    },
     'fragile': fragile,
     'keep_upright': keepUpright,
     'keep_dry': keepDry,

@@ -1,0 +1,114 @@
+# Render Blueprint: a DEMO/TEST environment of Haqegna (infra/render/README.md).
+#
+# The backend runs with HAQEGNA_ENV=local because staging/production are deliberately blocked
+# until the field-encryption provider, breached-password list and SMS/email providers are
+# chosen (PRODUCTION-READINESS). OTP codes and emails go to the Mailpit inbox, not to phones.
+# Do not put real customer data here. Everything is on free plans: services sleep after
+# 15 idle minutes (scheduled jobs pause too) and the free database expires after 30 days.
+#
+# The public URLs below assume Render gives each service its own name as the subdomain
+# (haqegna-api.onrender.com, ...). If a name is taken, Render adds a suffix: update the URLs
+# in the haqegna-backend group and on haqegna-web to match.
+
+envVarGroups:
+  - name: haqegna-backend
+    envVars:
+      - key: HAQEGNA_ENV
+        value: local
+      # One random seed; OTP_PEPPER, JWT_SIGNING_KEYS and FIELD_ENCRYPTION_LOCAL_KEY are
+      # derived from it by haqegna.entrypoints.render (set them explicitly to override).
+      - key: RENDER_SECRET_SEED
+        generateValue: true
+      - key: HAQEGNA_APP_PASSWORD
+        generateValue: true
+      - key: HAQEGNA_MIGRATOR_PASSWORD
+        generateValue: true
+      - key: SMS_PROVIDER
+        value: local_mailpit
+      - key: EMAIL_PROVIDER
+        value: local_mailpit
+      - key: EMAIL_FROM
+        value: Haqegna <no-reply@haqegna.local>
+      # Render's proxy is the only way in, so client addresses come from X-Forwarded-For.
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://haqegna-web.onrender.com
+      - key: ADMIN_WEB_BASE_URL
+        value: https://haqegna-web.onrender.com/admin
+      - key: PUBLIC_TRACKING_BASE_URL
+        value: https://haqegna-web.onrender.com/t
+      - key: REALTIME_PUBLIC_URL
+        value: wss://haqegna-realtime.onrender.com/v1/ws
+      - key: GEOAPIFY_API_KEY
+        sync: false
+
+databases:
+  - name: haqegna-db
+    plan: free
+    postgresMajorVersion: "16"
+    databaseName: haqegna
+    ipAllowList: []
+
+services:
+  - type: keyvalue
+    name: haqegna-redis
+    plan: free
+    ipAllowList: []
+
+  # Free plan: API + Celery worker/beat + Mailpit inbox (https://<api>/mail/) in one service.
+  # Each start creates the database roles/extensions and runs migrations first.
+  - type: web
+    name: haqegna-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/render/api.Dockerfile
+    dockerContext: ./apps/backend
+    healthCheckPath: /healthz
+    envVars:
+      - fromGroup: haqegna-backend
+      - key: RENDER_DB_OWNER_URL
+        fromDatabase: {name: haqegna-db, property: connectionString}
+      - key: REDIS_URL
+        fromService: {type: keyvalue, name: haqegna-redis, property: connectionString}
+      # "user:password" for the Mailpit inbox, e.g. tester:some-long-password
+      - key: MP_UI_AUTH
+        sync: false
+      # First Super Admin: the invite link is printed in this service's logs on first start.
+      - key: RENDER_BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: RENDER_BOOTSTRAP_ADMIN_NAME
+        sync: false
+
+  - type: web
+    name: haqegna-realtime
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/backend/Dockerfile
+    dockerContext: ./apps/backend
+    dockerCommand: tini -- python -m haqegna.entrypoints.render
+    healthCheckPath: /healthz
+    envVars:
+      - fromGroup: haqegna-backend
+      - key: HAQEGNA_PROCESS
+        value: realtime
+      - key: RENDER_DB_OWNER_URL
+        fromDatabase: {name: haqegna-db, property: connectionString}
+      - key: REDIS_URL
+        fromService: {type: keyvalue, name: haqegna-redis, property: connectionString}
+
+  # Public website (/) and admin portal (/admin) in one service (root Dockerfile).
+  - type: web
+    name: haqegna-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_API_URL
+        value: https://haqegna-api.onrender.com
+      - key: PUBLIC_API_URL
+        value: https://haqegna-api.onrender.com
+      - key: ADMIN_WEB_ORIGIN
+        value: https://haqegna-web.onrender.com
